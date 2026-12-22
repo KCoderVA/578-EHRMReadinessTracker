@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 SAMPLE_TAG = "SAMPLE-DELETE-AFTER-IMPORT"
-MODEL_VERSION = "0.1.0"
+MODEL_VERSION = "0.1.1"
 
 # suffix -> (SharePoint column type, Excel import wizard type, Excel number format)
 TYPES = {
@@ -97,21 +97,30 @@ def C(name, req=False, desc="", ch=None, default=None, idx=False, multi=False, a
 LISTS: list[SpList] = []
 
 LISTS.append(SpList(
-    "EhrmServices", "Service name (department / service line)",
-    "Roster of the ~50 reporting services with the accountable Service Chief. Drives the Service drop-down and the 'who has not attested' dashboard.",
-    "~50 rows", "Read: all app users. Edit: App Owner only.",
+    "EhrmServices", "Service name (top level) or 'Service - Section' (sub-units)",
+    "Org roster: every service line, its sections and sub-sections, each with one accountable chief, backups and the supervisor it reports to. Drives the Service drop-down and the 'who has not attested' dashboard. Seeded from the cleaned Service Line Leadership roster (buildServiceRoster.py).",
+    "~45 service lines + ~100 sections", "Read: all app users. Edit: App Owner only.",
     [
-        C("ServiceKey_text", True, "Stable short key used by every other list, e.g. SVC-001.", idx=True, action="Enforce unique values"),
-        C("ServiceChiefName_text", False, "Display name of the current Service Chief (denormalized for fast display)."),
-        C("ServiceChief_person", False, "Service Chief account. Leave blank in the import; fill after import.", action="Set Person column to people only"),
-        C("AssistantManagers_person", False, "1-2 assistant managers who may submit on the chief's behalf.", multi=True, action="Allow multiple selections"),
+        C("ServiceKey_text", True, "Stable key used by every other list: SVC-### (service line), SVC-###-## (section), SVC-###-##-## (sub-section).", idx=True, action="Enforce unique values"),
+        C("ServiceChiefName_text", False, "Display name of the current chief / manager of this unit (denormalized for fast display)."),
+        C("ServiceChiefTitle_text", False, "Position title of the chief as listed in the leadership roster."),
+        C("ServiceChiefEmail_text", False, "Chief's work email. Used to match User().Email and to fill ServiceChief_person.", idx=True),
+        C("ChiefIsActing_bool", False, "TRUE when the chief is serving in an acting capacity.", default="FALSE"),
+        C("ServiceChief_person", False, "Chief account. Leave blank in the import; fill after import from ServiceChiefEmail_text.", action="Set Person column to people only"),
+        C("AssistantManagerNames_text", False, "Backups / deputies who may submit on the chief's behalf (semicolon-separated)."),
+        C("AssistantManagerEmails_text", False, "Emails of the backups, same order as AssistantManagerNames_text."),
+        C("AssistantManagers_person", False, "Backup accounts. Fill after import from AssistantManagerEmails_text.", multi=True, action="Allow multiple selections"),
         C("ServiceLine_choice", False, "Grouping used for roll-up reporting.", "ServiceLine"),
-        C("ParentDepartment_text", False, "Parent department / executive portfolio."),
+        C("OrgLevel_num", False, "1 = service line, 2 = section, 3 = sub-section."),
+        C("ParentServiceKey_text", False, "ServiceKey_text of the unit this one reports to (blank for service lines).", idx=True),
+        C("ReportsToEmail_text", False, "Email of the parent unit's chief (the supervisor of this unit's chief)."),
+        C("ParentDepartment_text", False, "Name of the top-level service line this unit belongs to."),
         C("ExecutiveSponsor_text", False, "Executive Leadership member the service rolls up to (role or name)."),
-        C("ReportingRequired_bool", True, "FALSE excludes the service from non-attestation tracking.", default="TRUE"),
+        C("ReportingRequired_bool", True, "TRUE = required (critical) reporter tracked for non-attestation. FALSE = listed for hierarchy and routing only.", default="TRUE"),
         C("IsActive_bool", True, "Soft delete. Never remove rows that have history.", default="TRUE", idx=True),
-        C("SortOrder_num", False, "Display order in drop-downs."),
-        C("Notes_mtext", False, "Admin notes."),
+        C("SortOrder_num", False, "Display order in drop-downs (hierarchy order)."),
+        C("NeedsReview_bool", False, "TRUE when the roster row contains an inference or source ambiguity to confirm.", default="FALSE"),
+        C("Notes_mtext", False, "Admin notes (acting status, details, inferences)."),
     ],
     sample={"Title": "Sample Service (delete after import)", "ServiceKey_text": "SVC-000",
             "ServiceChiefName_text": SAMPLE_TAG, "ServiceLine_choice": "Clinical",
@@ -431,9 +440,14 @@ def config_rows() -> list[dict]:
              "Description_text": d, "IsActive_bool": True} for k, v, g, t, d in r]
 
 
+def service_rows() -> list[dict]:
+    from buildServiceRoster import build_units  # deferred: buildServiceRoster imports this module
+    return [u.to_sp_row() for u in build_units()]
+
+
 def seeded(lst: SpList) -> list[dict]:
     return {"EhrmChecklistCatalog": catalog_rows, "EhrmReportingPeriods": period_rows,
-            "EhrmAppConfig": config_rows}.get(lst.name, lambda: [])()
+            "EhrmAppConfig": config_rows, "EhrmServices": service_rows}.get(lst.name, lambda: [])()
 
 
 def rows_for(lst: SpList) -> list[dict]:
@@ -458,7 +472,12 @@ def validate() -> list[str]:
         if len(set(names)) != len(names):
             errs.append(f"{lst.name} duplicate columns")
         for r in rows_for(lst):
-            for k in r:
+            for k, v in r.items():
                 if k not in names:
                     errs.append(f"{lst.name} row has unknown column {k}")
+                elif isinstance(v, str) and len(v) > 255 and not k.endswith("_mtext"):
+                    errs.append(f"{lst.name}.{k} value exceeds 255 chars: {r.get('Title')}")
+        keys = [r.get("Title") for r in rows_for(lst)]
+        if lst.name == "EhrmServices" and len(set(keys)) != len(keys):
+            errs.append("EhrmServices has duplicate Title values")
     return errs

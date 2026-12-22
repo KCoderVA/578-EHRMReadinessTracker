@@ -23,7 +23,6 @@
 		"search.exclude": {
 			"archive/**": true,
 			"src/powerApps/.msapp/**": true,
-			"src/powerApps/.unpacked/**": true,
 			"src/powerApps/.unzipped/**": true,
 			"src/powerApps/.zip/**": true,
 			"**/node_modules/**": true

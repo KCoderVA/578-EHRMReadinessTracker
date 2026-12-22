@@ -2,7 +2,7 @@
 
 Thanks for your interest in contributing to the **578 EHRM Readiness Tracker**.
 
-This repository contains the source-controlled Microsoft Power Platform artifacts (canvas app, SharePoint data model, Power Automate flows, Power BI) for the tracker, along with documentation and developer tooling. Read [AGENTS.md](../AGENTS.md) and the [project conventions](../docs/project/v0.1.0_ProjectConventions.md) before changing anything.
+This repository contains the source-controlled Microsoft Power Platform artifacts (canvas app, SharePoint data model, Power Automate flows, Power BI) for the tracker, along with documentation and developer tooling. Read [AGENTS.md](../AGENTS.md) and the [project conventions](../docs/project/v0.1.1_ProjectConventions.md) before changing anything.
 
 ## Before you start
 
@@ -17,7 +17,7 @@ This repository contains the source-controlled Microsoft Power Platform artifact
 - `assets/` — branding/images used by docs
 - `tests/` — Python and manual test assets
 
-Local-only (git-ignored): `dist/`, `tmp/`, `archive/`, `**/local/` (including `docs/local/`), raw canvas exports under `src/powerApps/`, and `docs/release-notes/releaseTemplates/`.
+Local-only (git-ignored): `dist/`, `tmp/`, `archive/`, `**/local/` (including `docs/local/`), raw canvas exports under `src/powerApps/` (`.msapp/`, `.zip/`, `.unzipped/`; the unpacked source in `.unpacked/` is tracked), and `docs/release-notes/releaseTemplates/`.
 
 ## Development workflow (Power Platform)
 
@@ -26,7 +26,7 @@ Because the Power Platform authoring experience is environment-backed, the repo 
 1. Make changes in your Dev environment (preferably inside a Solution).
 2. Export artifacts locally to `dist/release/` (git-ignored).
 3. Unpack into reviewable source:
-   - Canvas app → `src/powerApps/.unpacked/`
+   - Canvas app → save the export as `src/powerApps/.msapp/vX.Y.Z_578EHRMReadinessTracker.msapp`, then unpack it into `src/powerApps/.unpacked/layoutSourceCode/` and `layoutDefault/` (see [src/powerApps/README.md](../src/powerApps/README.md))
    - Flow / solution exports → sanitized designs under `src/powerAutomate/` (raw exports stay in `src/powerAutomate/exports/`, git-ignored)
 4. Review diffs and sanitize environment-specific values.
 5. Update documentation and release notes.
@@ -39,7 +39,7 @@ VS Code tasks for the export/unpack workflow are defined in [.vscode/tasks.json]
 Do **not** commit:
 
 - Secrets, credentials, tokens, connection strings, or PII
-- Export artifacts (`.msapp`, Solution `.zip`) — keep under `dist/` (git-ignored)
+- Export artifacts (`.msapp`, Solution `.zip`) — keep under `dist/` or `src/powerApps/.msapp|.zip/` (git-ignored)
 - Local notes/snapshots under `docs/local/` and `archive/` (git-ignored)
 - Local environment configuration or notes under any `local/` folder (git-ignored)
 - Staff names or email addresses, or internal SharePoint/tenant URLs

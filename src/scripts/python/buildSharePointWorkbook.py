@@ -18,6 +18,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
+import buildServiceRoster
 import spModel as m
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -55,6 +56,7 @@ def build():
     errs = m.validate()
     if errs:
         sys.exit("Model errors:\n" + "\n".join(errs))
+    buildServiceRoster.write_workbook()
     wb = Workbook()
     wb.remove(wb.active)
 
@@ -64,10 +66,11 @@ def build():
         ["How to import", "On the SharePoint site: New > List > From Excel. Upload this file, select the ONE table (tblXxx) for the list, set the list name to the sheet name, and map each column to the type in column 'Wizard import type' on the ColumnDictionary sheet. Repeat for each of the 10 sheets."],
         ["Naming", "Columns are PascalCaseName_typeSuffix (<=32 chars). Do not rename after import: SharePoint keeps the first name as the internal name used by Power Apps and Power Automate."],
         ["Choice columns", "Excel import cannot create Choice columns with a fixed value set. Import as single line of text, then convert to Choice and paste values from the Choices sheet (or run the provisioning script when added)."],
-        ["Person columns", "Left blank on purpose. Import as Person or Group only if you populate valid accounts; otherwise add after import."],
+        ["Person columns", "Left blank on purpose. Import as Person or Group only if you populate valid accounts; otherwise add after import. On EhrmServices, fill ServiceChief_person and AssistantManagers_person from the matching *Email_text columns after import."],
+        ["Service hierarchy", "EhrmServices holds one row per reporting unit. OrgLevel_num 1 = service line, 2 = section, 3 = sub-section; ParentServiceKey_text and ReportsToEmail_text point to the supervising unit and chief. ReportingRequired_bool marks the units that must attest. Rows with NeedsReview_bool = TRUE hold inferred assignments to confirm."],
         ["Lookups", "None. Text keys (ServiceKey_text, PeriodKey_text, ...) are used instead because they are delegable in Power Apps and import cleanly."],
         ["Sample rows", f"Rows tagged '{m.SAMPLE_TAG}' (or key SVC-000) exist only so the wizard detects column types. Delete them after import."],
-        ["Seeded lists", "EhrmChecklistCatalog (19 items), EhrmReportingPeriods (24 PROPOSED periods for 2027) and EhrmAppConfig are pre-filled."],
+        ["Seeded lists", f"EhrmServices ({len(m.service_rows())} units from the service line leadership export; see v{V}_ServiceLineLeadership.xlsx), EhrmChecklistCatalog (19 items), EhrmReportingPeriods (24 PROPOSED periods for 2027) and EhrmAppConfig are pre-filled."],
         ["After import", "Per ColumnDictionary 'Post-import action': enforce unique keys, index the flagged columns, set required, set item-level permissions on Submissions/Responses/Workflow/SBAR, lock the Audit log."],
         ["Open items", "See the OpenQuestions sheet."],
     ]
@@ -153,7 +156,7 @@ def build():
 
     simple_sheet(wb, "OpenQuestions", ["#", "Question", "Owner", "Impact"], [
         [1, "Source checklist skips item 2.2. Was an item removed or is it missing?", "Project stakeholder", "Catalog numbering"],
-        [2, "Authoritative service roster (~50) and chiefs.", "Project stakeholder", "EhrmServices seed"],
+        [2, "Service roster seeded from the service line leadership export. Confirm rows flagged NeedsReview_bool (inferred Nurse Manager and therapy assignments) and which units must attest.", "Project stakeholder", "EhrmServices seed"],
         [3, "Confirm twice-monthly cadence and due dates (24 periods proposed: 4th and 19th, due +6 days).", "Project stakeholder", "EhrmReportingPeriods"],
         [4, "Data-source links for items 1.1-1.4, 3.1-3.3, 3.5.", "Data owners", "DataSourceUrl_url"],
         [5, "SBAR trigger rules (item 2.6 vs any Critical Risk workflow vs manual).", "Project stakeholder", "SbarTrigger_choice, flows"],
