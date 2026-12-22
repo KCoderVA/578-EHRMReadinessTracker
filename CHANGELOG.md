@@ -12,7 +12,25 @@ _Logged 2026-12-22 15:07 -05:00 (EST) - First live coauthoring block (read/write
 
 _Logged 2026-12-22 15:28 -05:00 (EST) - Canvas app source unpacked with pac CLI and tracked; local canvas-artifact cleanup; docs re-versioned_
 
+_Logged 2026-12-22 16:07 -05:00 (EST) - EhrmServices roster seeded from the service line leadership export; data model v0.1.1_
+
 ### Added
+
+- **Service roster builder: `src/scripts/python/buildServiceRoster.py`.** It reads the raw, local-only export `src/sharePoint/v0.1.0_ServiceLineLeadership.xlsx` (194 rows) and applies curation rules keyed by service line and role title. The rules contain no names; names and emails are read from the export at build time. An unknown service/title pair stops the build, so every raw row must have a rule.
+  - Output: `src/sharePoint/v0.1.1_ServiceLineLeadership.xlsx` (local-only), with four sheets: README, Roster, SourceRows (what happened to every raw row) and CleanupLog (41 entries, such as acting status, aliases, multi-person cells and name/email mismatches).
+  - The hierarchy has 141 reporting units:
+    - 40 top-level service lines (`SVC-001`…`SVC-040`), each with exactly one chief.
+    - Second-level sections (`SVC-###-##`), each owned by its section manager and reporting to the chief.
+    - Third-level sub-sections (`SVC-###-##-##`). Nurse Managers sit under their Chief Nurse, and PM&R therapy supervisors under Therapy Services.
+    - Deputies and AOs are recorded as assistant managers (backups) of the chief. Associate chiefs who lead a section are both section owners and backups.
+  - Required reporters: 48 units.
+    - 39 top-level service lines.
+    - The 8 Nursing Chief Nurse sections plus Sterile Processing.
+    - Nursing Excellence, which is owned by the ADPCS.
+    - The Nursing Services top row is the executive roll-up and is not required.
+  - Omitted rows: support roles (PSAs, secretaries, executive assistant), vacant positions and one duplicate AO entry.
+  - 48 rows are flagged `NeedsReview_bool` because their assignment was inferred (mostly Nurse Manager → Chief Nurse and therapy supervisor placement).
+- `docs/project/v0.1.1_DecisionLog.md`: D-013, an owner-approved privacy exception for leadership work names and emails in the EhrmServices seed.
 
 - **Canvas app source (`src/powerApps/.unpacked/`, now tracked).** `v0.1.0_578EHRMReadinessTracker.msapp` was unpacked with Power Platform CLI 2.12.2. It is byte-identical (SHA-256) to the `document.msapp` inside the local export zip. Two layouts:
   - `layoutSourceCode/` (`pac canvas unpack --layout SourceCode`): `Src/App.pa.yaml`, `Src/Screen1.pa.yaml`, `Src/_EditorState.pa.yaml` and the `v0.1.0_578EHRMReadinessTracker.msapr` companion archive needed by `pac canvas pack`.
@@ -69,6 +87,23 @@ _Logged 2026-12-22 15:28 -05:00 (EST) - Canvas app source unpacked with pac CLI 
   - the sanitized `.github/agents/canvasCoauthoring.agent.md`;
   - the facility branding images in `assets/images/logos/`: the Hines Analytics logo set (18 PNG + 18 SVG), the Hines DASH theme image, a VA banner and the mascot banner and icon set. These were approved by the owner for publication.
 - `.gitignore`: a **temporary** rule (`src/sharePoint/*ServiceLineLeadership*.xlsx`) keeps the new service-line leadership roster workbook local-only until its content is reviewed for staff names and emails.
+- **SharePoint data model v0.1.1 (`spModel.py`, `MODEL_VERSION` 0.1.0 → 0.1.1). `EhrmServices` is redefined as a reporting-unit hierarchy.**
+  - `Title` now holds the unit name. Sub-units are titled "Service - Unit".
+  - New columns:
+    - `ServiceChiefName_text`, `ServiceChiefTitle_text`, `ServiceChiefEmail_text` (indexed), `ChiefIsActing_bool`
+    - `AssistantManagerNames_text`, `AssistantManagerEmails_text`
+    - `OrgLevel_num`, `ParentServiceKey_text` (indexed), `ReportsToEmail_text`, `ParentDepartment_text`
+    - `ReportingRequired_bool`, `NeedsReview_bool`
+  - The list is seeded with all 141 units through a new `service_rows()` function, which is wired into `seeded()`. It replaces the `SVC-000` sample row.
+  - `validate()` now also rejects text values over 255 characters (except `_mtext`) and duplicate EhrmServices titles.
+- `buildSharePointWorkbook.py`:
+  - It now also rebuilds the leadership roster workbook.
+  - README sheet: adds a "Service hierarchy" row; EhrmServices is listed under "Seeded lists"; the Person-column note tells you to fill the Person columns from the email columns.
+  - OpenQuestions sheet, Q2: updated.
+- Regenerated `src/sharePoint/v0.1.1_EHRMReadinessTracker_SharePointImport.xlsx`, `v0.1.1_EHRMReadinessTracker_schema.json` and `docs/data/v0.1.1_DataDictionary.md`. The v0.1.0 generated files were archived and removed.
+- Data-dictionary links updated to v0.1.1 in `README.md`, `docs/architecture/v0.1.0_Architecture.md` and `docs/project/v0.1.1_ProjectConventions.md`.
+- `docs/project/v0.1.1_OpenQuestions.md`: Q2 marked partly resolved.
+- Privacy rule wording updated to reference D-013: `AGENTS.md` rule 6, `.github/instructions/sharepoint-data.instructions.md` (which also documents the hierarchy columns), `.gitignore` comment, and `src/sharePoint/README.md`.
 
 ### Security
 

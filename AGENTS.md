@@ -23,7 +23,7 @@ Power Platform app (canvas app + SharePoint + Power Automate + Power BI) that di
 3. **camelCase** for directories and for canvas app variables, controls and components.
 4. **SharePoint columns:** `PascalCaseName_typeSuffix` (<=32 chars), text keys instead of lookups. Edit `spModel.py` and regenerate; never hand-edit generated outputs.
 5. **Keep the root clean:** only README, CHANGELOG, LICENSE, VERSION, AGENTS.md, .gitignore, .gitattributes, .editorconfig.
-6. **Never commit** PHI, staff emails/names, secrets, raw exports, `.msapp`/`.zip`/`.pbix` artifacts, or `docs/local/`.
+6. **Never commit** PHI, staff emails/names (exception: the generated `EhrmServices` leadership seed, D-013), secrets, raw exports, `.msapp`/`.zip`/`.pbix` artifacts, or `docs/local/`.
 7. Every source file carries the Apache 2.0 header: `Copyright 2026-12-22 Coder, Kyle J. (github.com/KCoderVA)`.
 8. Python virtual environments live on local disk (`%USERPROFILE%\.venvs\`), never on the S: share.
 9. Run `pwsh src/scripts/pwsh/Test-RepoHygiene.ps1` before proposing a commit. Do not commit or push unless asked.

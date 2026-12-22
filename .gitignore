@@ -89,10 +89,9 @@ src/powerAutomate/exports/
 *.xlsm
 *.xlsb
 *.ods
-# Published on purpose: the sanitized, generated SharePoint import workbook.
+# Published on purpose: the generated SharePoint import workbook (EhrmServices leadership seed per D-013).
 !src/sharePoint/v*_*.xlsx
 
-# TEMPORARY (v0.1.1): service-line leadership roster workbook may contain staff names/emails.
-# Keep local-only until its content is reviewed and sanitized.
+# Raw service-line leadership export and the cleaned roster built from it stay local-only (D-013).
 src/sharePoint/*ServiceLineLeadership*.xlsx
 

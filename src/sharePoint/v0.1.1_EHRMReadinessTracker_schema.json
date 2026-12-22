@@ -1,16 +1,16 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "lists": [
     {
       "name": "EhrmServices",
       "table": "tblServices",
-      "purpose": "Roster of the ~50 reporting services with the accountable Service Chief. Drives the Service drop-down and the 'who has not attested' dashboard.",
+      "purpose": "Org roster: every service line, its sections and sub-sections, each with one accountable chief, backups and the supervisor it reports to. Drives the Service drop-down and the 'who has not attested' dashboard. Seeded from the cleaned Service Line Leadership roster (buildServiceRoster.py).",
       "columns": [
         {
           "name": "Title",
           "spType": "Single line of text",
           "required": true,
-          "description": "Service name (department / service line)"
+          "description": "Service name (top level) or 'Service - Section' (sub-units)"
         },
         {
           "name": "ServiceKey_text",
@@ -19,7 +19,7 @@
           "indexed": true,
           "choices": null,
           "default": null,
-          "description": "Stable short key used by every other list, e.g. SVC-001.",
+          "description": "Stable key used by every other list: SVC-### (service line), SVC-###-## (section), SVC-###-##-## (sub-section).",
           "postImport": "Enforce unique values"
         },
         {
@@ -29,7 +29,37 @@
           "indexed": false,
           "choices": null,
           "default": null,
-          "description": "Display name of the current Service Chief (denormalized for fast display).",
+          "description": "Display name of the current chief / manager of this unit (denormalized for fast display).",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceChiefTitle_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Position title of the chief as listed in the leadership roster.",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceChiefEmail_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Chief's work email. Used to match User().Email and to fill ServiceChief_person.",
+          "postImport": ""
+        },
+        {
+          "name": "ChiefIsActing_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "TRUE when the chief is serving in an acting capacity.",
           "postImport": ""
         },
         {
@@ -39,8 +69,28 @@
           "indexed": false,
           "choices": null,
           "default": null,
-          "description": "Service Chief account. Leave blank in the import; fill after import.",
+          "description": "Chief account. Leave blank in the import; fill after import from ServiceChiefEmail_text.",
           "postImport": "Set Person column to people only"
+        },
+        {
+          "name": "AssistantManagerNames_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Backups / deputies who may submit on the chief's behalf (semicolon-separated).",
+          "postImport": ""
+        },
+        {
+          "name": "AssistantManagerEmails_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Emails of the backups, same order as AssistantManagerNames_text.",
+          "postImport": ""
         },
         {
           "name": "AssistantManagers_person",
@@ -49,7 +99,7 @@
           "indexed": false,
           "choices": null,
           "default": null,
-          "description": "1-2 assistant managers who may submit on the chief's behalf.",
+          "description": "Backup accounts. Fill after import from AssistantManagerEmails_text.",
           "postImport": "Allow multiple selections"
         },
         {
@@ -69,13 +119,43 @@
           "postImport": ""
         },
         {
+          "name": "OrgLevel_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "1 = service line, 2 = section, 3 = sub-section.",
+          "postImport": ""
+        },
+        {
+          "name": "ParentServiceKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "ServiceKey_text of the unit this one reports to (blank for service lines).",
+          "postImport": ""
+        },
+        {
+          "name": "ReportsToEmail_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Email of the parent unit's chief (the supervisor of this unit's chief).",
+          "postImport": ""
+        },
+        {
           "name": "ParentDepartment_text",
           "spType": "Single line of text",
           "required": false,
           "indexed": false,
           "choices": null,
           "default": null,
-          "description": "Parent department / executive portfolio.",
+          "description": "Name of the top-level service line this unit belongs to.",
           "postImport": ""
         },
         {
@@ -95,7 +175,7 @@
           "indexed": false,
           "choices": null,
           "default": "TRUE",
-          "description": "FALSE excludes the service from non-attestation tracking.",
+          "description": "TRUE = required (critical) reporter tracked for non-attestation. FALSE = listed for hierarchy and routing only.",
           "postImport": ""
         },
         {
@@ -115,7 +195,17 @@
           "indexed": false,
           "choices": null,
           "default": null,
-          "description": "Display order in drop-downs.",
+          "description": "Display order in drop-downs (hierarchy order).",
+          "postImport": ""
+        },
+        {
+          "name": "NeedsReview_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "TRUE when the roster row contains an inference or source ambiguity to confirm.",
           "postImport": ""
         },
         {
@@ -125,7 +215,7 @@
           "indexed": false,
           "choices": null,
           "default": null,
-          "description": "Admin notes.",
+          "description": "Admin notes (acting status, details, inferences).",
           "postImport": ""
         }
       ]

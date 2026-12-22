@@ -16,7 +16,7 @@ Power Platform tool that replaces the Word-based **Hines Federal EHR Go-Live Rea
 | Component | Technology | Location |
 |---|---|---|
 | User interface | Canvas Power App | [src/powerApps/](src/powerApps/README.md) (unpacked source) |
-| Data and permissions | 10 SharePoint lists | [src/sharePoint/](src/sharePoint/), [data dictionary](docs/data/v0.1.0_DataDictionary.md) |
+| Data and permissions | 10 SharePoint lists | [src/sharePoint/](src/sharePoint/), [data dictionary](docs/data/v0.1.1_DataDictionary.md) |
 | Routing, reminders, escalation | Power Automate cloud flows | `src/powerAutomate/` (planned) |
 | Executive reporting | Power BI | `src/analytics/` (planned) |
 | Developer tooling | PowerShell, Python | [src/scripts/](src/scripts/) |

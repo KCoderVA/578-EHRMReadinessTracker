@@ -56,7 +56,7 @@ def build():
     errs = m.validate()
     if errs:
         sys.exit("Model errors:\n" + "\n".join(errs))
-    print(buildServiceRoster.write_workbook())
+    buildServiceRoster.write_workbook()
     wb = Workbook()
     wb.remove(wb.active)
 
