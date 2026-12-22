@@ -22,7 +22,7 @@ The tracked source was unpacked from `v0.1.0_578EHRMReadinessTracker.msapp`, the
 - **Screen1:** the default responsive layout. `ScreenContainer1` is a vertical AutoLayout container holding `HeaderContainer1`, `MainContainer1` and `FooterContainer1`, which have no child controls (control package `groupContainer` 1.5.0).
 - A privacy check found no author, connection, data-source, tenant ID or URL values in the export.
 
-The **live** app is already ahead of this export. Coauthoring block v0.1.1 connected the 10 `Ehrm*` SharePoint lists and added `App.OnStart` (`varAppVersion`) plus the test labels `lblHomeTitle`, `lblHomeVersion` and `lblHomeDataCheck` on Screen1 (see the [CHANGELOG](../../CHANGELOG.md)). The next export and unpack will bring those changes into this folder.
+The **live** app is already ahead of this export. Coauthoring block v0.1.1 connected the 10 `Ehrm*` SharePoint lists and added `App.OnStart` (`varAppVersion`) plus the test labels `lblHomeTitle`, `lblHomeVersion` and `lblHomeDataCheck` on Screen1 (see the [CHANGELOG](../../CHANGELOG.md)). Blocks v0.1.2 to v0.1.7 added the home shell (navigation bar, go-live countdown banner, welcome text, footer) and a static `scrHelp` screen, and renamed `Screen1` to **`scrHome`**. The next export and unpack will bring those changes into this folder. **Pending:** the live app is at **v0.1.7** (`App.OnStart` sets `varAppVersion`, `varNavSection` and `varGoLiveDate`; `App.StartScreen` is `scrHome`). Export a `v0.1.7_578EHRMReadinessTracker.msapp` and re-run the unpack before the next release. The plan for the remaining screens is in the [canvas app design and build plan](../../docs/architecture/v0.1.7_CanvasAppBuildPlan.md).
 
 ## Refresh the source after app changes
 

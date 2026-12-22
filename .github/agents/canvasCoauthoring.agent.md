@@ -204,6 +204,19 @@ Number the folders so history is reconstructable: `sNN_live` = pristine sync, `p
   add new controls with new names and hide the old ones, or ask the user to delete them in Studio.
 - Deleting a local screen file alone does **not** delete the screen (the compile merges with server
   state); removing it from `_EditorState.pa.yaml` ScreensOrder as well does.
+- **New controls are appended at the end of their parent.** A push that adds new sibling containers to an
+  existing AutoLayout parent places them *after* the existing children, whatever order the local YAML uses
+  (v0.1.2: the new nav bar and banner landed below the footer). Reorder in follow-up pushes that move
+  **one container per push**, with a save between each; never combine new controls and reordering.
+  Pushing two new containers plus five buttons and a header rework in one block preceded a Studio crash
+  (the server kept the pushed state).
+- **Renaming a screen loses its default size.** Renaming the YAML screen key (v0.1.7: `Screen1` to
+  `scrHome`) succeeds and the re-sync looks identical. However, Studio crashed and then rendered the
+  screen as a 500 x 200 black box in the editor and in Preview, because the screen's implicit
+  `Width`/`Height` defaults were lost. In the same push, always set
+  `Width: =Max(App.Width, App.MinScreenWidth)` and `Height: =Max(App.Height, App.MinScreenHeight)`
+  explicitly on the renamed screen, and update every `Navigate()` reference, `App.StartScreen` and
+  `_EditorState` ScreensOrder.
 - Never re-sync into a directory that holds unpushed local edits — the sync overwrites them.
 - Never `Navigate()` from `App.OnStart` or from the start screen's `OnVisible`.
 

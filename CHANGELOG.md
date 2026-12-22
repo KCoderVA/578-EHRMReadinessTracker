@@ -4,6 +4,173 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.7] - 2026-12-22
+
+_Logged 2026-12-22 18:33 -05:00 (America/New_York) - Release v0.1.7 preparation (documentation and release artifacts only; no app change, no version bump)_
+
+This is the first published release since v0.1.0. v0.1.1 was committed and pushed to its branch (`pr/release-v0.1.1`) but never merged, tagged or released, so the v0.1.7 PR, tag and GitHub release carry **all changes from v0.1.1 through v0.1.7**.
+
+### Added
+
+- `docs/release-notes/v0.1.7_commitMessage.md`, `v0.1.7_pullRequest.md` and `v0.1.7_releaseNotes.md`: the verbose release artifacts covering v0.1.1–v0.1.7 and the canvas app build plan.
+
+### Changed
+
+- `README.md`: the "Current state" section now describes v0.1.7: the live app (`scrHome`, `scrHelp`), the planned SharePoint list rebuild from the per-list templates, the build plan, and what doesn't exist yet. Quick start adds the per-list template generator.
+- `src/powerApps/README.md`: notes that the tracked unpacked source is still the blank v0.1.0 export and the live app is at v0.1.7. A fresh export and unpack is pending.
+
+### Removed
+
+- `docs/release-notes/v0.1.1_commitMessage.md`, `v0.1.1_pullRequest.md` and `v0.1.1_releaseNotes.md`: never published. Their content is folded into the v0.1.7 artifacts, and they were archived locally before removal.
+
+_Logged 2026-12-22 18:20 -05:00 (America/New_York) - Canvas app design and build plan (documentation only; no app change, no version bump)_
+
+### Added
+
+- `docs/architecture/v0.1.7_CanvasAppBuildPlan.md`: the complete design for the finished canvas app and the order to build it in. It assumes the owner has rebuilt the SharePoint lists. Contents:
+  - **Current state** of the live app (v0.1.7: `scrHome` and `scrHelp`, both static).
+  - **Roles:** 6 roles plus a "no role" state, and how the app resolves them from `EhrmUserRoles`, with the `EhrmServices` chief and assistant emails as a fallback. Role variables (`varIsOwner`, `varIsSuper`, `varIsExec`, `varIsExecLead`, `varIsReporter`, `varIsRegistered`), a note that SharePoint permissions are the real security boundary, and a capability-by-role permission matrix.
+  - **Navigation:** a Mermaid screen map of 11 screens and the shared role-aware nav bar.
+  - **`App.OnStart`:** the start-up data loads (`Concurrent` into `colConfig`, `colCatalog`, `colPeriods`, `colServices`, `colMyRoleRows`) and the config-driven variables.
+  - **Check-in lifecycle:** a submission status state diagram (Not Started, Draft, Late, Submitted, Returned, Missed) and review status, response key and batch-save pattern, trend rules, the roll-up columns and the RAG formula, and the SBAR trigger rules.
+  - **Per-screen specification:** `scrHome`, `scrCheckIn`, `scrWorkflowPlan`, `scrSbar`, `scrAttest`, `scrHistory`, `scrOversight`, `scrSubmissionView`, `scrSbarQueue`, `scrAdmin` and `scrHelp`.
+  - **Writes and audit:** the write and audit-log table for every user action, and the Person-column claims pattern.
+  - **Flows:** what the app expects from each Power Automate flow.
+  - **Roadmap:** blocks in five phases (A shell/theme, B data foundation, C check-in, D oversight, E admin/polish) mapped to milestones M1–M6, plus per-block testing and the assumptions still to confirm.
+
+### Changed
+
+- `docs/project/v0.1.1_OpenQuestions.md`: added OQ 12 (may assistant managers attest on the chief's behalf?) and OQ 13 (who may return a submitted check-in to draft?).
+- `docs/README.md`, `README.md`: link the new build plan.
+
+_Logged 2026-12-22 17:49 -05:00 (America/New_York) - Canvas block: rename Screen1 to scrHome (accessibility)_
+
+### Changed
+
+- **Canvas app, live coauthoring pushes `p09` and `p10`** (completed and saved by the user 2026-12-22 18:06 -05:00):
+  - `p09`: screen `Screen1` renamed to **`scrHome`**. This fixes the accessibility checker suggestion `ReadableScreenNameNeeded`, and `get_accessibility_errors` now reports zero issues. Related changes:
+    - `scrHelp` > `btnHelpBack.OnSelect` now uses `Navigate(scrHome, ScreenTransition.None)`;
+    - `_EditorState.ScreensOrder` lists `scrHome, scrHelp`;
+    - `App.StartScreen: =scrHome` is newly set;
+    - `App.OnStart` sets `varAppVersion` to `"0.1.7"`.
+  - The re-sync after `p09` matched exactly, with no duplicate `Screen1`. App Checker found no issues.
+- `README.md` status line set to `0.1.7`. `src/powerApps/README.md` now says the live app (home shell, `scrHelp`, `scrHome` rename) is ahead of the v0.1.0 unpacked export.
+
+### Fixed
+
+- `p10`: after `p09`, Studio crashed and then showed `scrHome` as a 500 x 200 black box in the editor and in Preview. The rename had lost the screen's implicit size defaults, so `ScreenContainer1` (`Width/Height = Parent`) shrank to 500 x 200. The fix sets `scrHome.Width: =Max(App.Width, App.MinScreenWidth)` and `scrHome.Height: =Max(App.Height, App.MinScreenHeight)` explicitly. The user confirmed the screen renders normally. This completes the same block, so the version was not bumped again.
+- `.github/agents/canvasCoauthoring.agent.md` §6 has a new gotcha: renaming a screen loses its default size, so always set `Width`/`Height` explicitly in the same push.
+
+## [0.1.6] - 2026-12-22
+
+_Logged 2026-12-22 17:42 -05:00 (America/New_York) - Canvas block: Help button in home navigation_
+
+### Added
+
+- **Canvas app, live coauthoring push `p08`** (pushed and saved by the user 2026-12-22 17:47 -05:00. Navigation tested in Preview by the user):
+  - `Screen1` > `conHomeNav`: new `btnHomeNavHelp` (ModernButton, `ButtonAppearance.Secondary`, `ButtonLayout.TextOnly`, `Width` 110, `Height` 36), the last item in the nav bar. Its `OnSelect` is `Navigate(scrHelp, ScreenTransition.None)` and its `Text`, `Tooltip` and `AccessibleLabel` are set. `scrHelp` > `btnHelpBack` returns to `Screen1`.
+  - `App.OnStart`: `Set(varAppVersion, "0.1.6")`.
+- No SharePoint data source is referenced.
+
+## [0.1.5] - 2026-12-22
+
+_Logged 2026-12-22 17:35 -05:00 (America/New_York) - Canvas block: Help and about screen (scrHelp)_
+
+### Added
+
+- **Canvas app, live coauthoring push `p07`** (pushed 2026-12-22 17:40 -05:00 and saved by the user. Studio briefly crashed afterwards; re-sync `s11` confirmed the full push survived):
+  - New screen `scrHelp` ("Help and about"), added to `_EditorState.ScreensOrder` after `Screen1`.
+  - `conHelpRoot` (vertical AutoLayout, `Width/Height = Parent`) holds:
+    - `conHelpHeader`, a navy header containing:
+      - `btnHelpBack` (ModernButton, Secondary; `OnSelect` = `Set(varNavSection, "home"); Navigate(Screen1, ScreenTransition.None)`);
+      - `lblHelpTitle`;
+      - `lblHelpVersion` (`"v" & varAppVersion`).
+    - `conHelpBody`, a white panel with `LayoutOverflowY: LayoutOverflow.Scroll` and five heading/body label pairs:
+      - `lblHelpPurposeHead` / `lblHelpPurpose`;
+      - `lblHelpChecklistHead` / `lblHelpChecklist`: the three section names come from the ChecklistCatalog. The text gives no item count, because item 2.2 is an open question;
+      - `lblHelpWorkflowHead` / `lblHelpWorkflow`;
+      - `lblHelpSbarHead` / `lblHelpSbar`: says the SBAR trigger rules are still being confirmed;
+      - `lblHelpContactHead` / `lblHelpContact`: names the team only, with no staff names.
+  - `App.OnStart`: `Set(varAppVersion, "0.1.5")`.
+- The screen is static and uses no data source. It isn't linked from the home screen until 0.1.6.
+
+### Notes
+
+- The server leaves out `ModernText.Height` when it equals the default (32) and keeps everything else as authored.
+
+## [0.1.4] - 2026-12-22
+
+_Logged 2026-12-22 17:28 -05:00 (America/New_York) - Canvas block: go-live countdown banner_
+
+### Changed
+
+- **Canvas app, live coauthoring push `p06`** (pushed and user-saved 2026-12-22 17:32 -05:00):
+  - `App.OnStart`: `Set(varAppVersion, "0.1.4")`; added `Set(varGoLiveDate, Date(2027, 1, 4))`, the single go-live date constant for future screens.
+  - `Screen1` > `conHomeBanner` > `lblHomeBanner.Text`: the static go-live sentence is replaced by a live countdown that uses `DateDiff(Today(), Coalesce(varGoLiveDate, Date(2027, 1, 4)), TimeUnit.Days)` inside `With({daysLeft: ...})`. It shows "N days until…", "Tomorrow is…", "Today is…" or "…went live (N days ago)", then the existing "Reporting-period dates are not configured yet." The `Coalesce` keeps the label correct in Studio before OnStart has run.
+- No SharePoint data source is referenced.
+
+## [0.1.3] - 2026-12-22
+
+_Logged 2026-12-22 17:02 -05:00 (America/New_York) - Per-list SharePoint import templates (Person columns omitted)_
+
+### Added
+
+- `src/scripts/python/buildListImportTemplates.py`: self-contained generator that builds **one import-ready Excel file per SharePoint list** (`src/sharePoint/listImports/v0.1.3_<ListName>.xlsx`, 10 files) from the combined workbook `v0.1.1_EHRMReadinessTracker_SharePointImport.xlsx`. The populated `EhrmServices` roster (141 units) and the seeded lists (ReportingPeriods 24, ChecklistCatalog 19, AppConfig 13) carry over. Run: `py -3.14 src\scripts\python\buildListImportTemplates.py` (optional `--source`, `--version`, `--out`).
+  - Leaves out all 8 `*_person` columns, because the SharePoint *From Excel* import cannot create Person or Group columns. The email text columns (`ServiceChiefEmail_text`, `AssistantManagerEmails_text`, `ReportsToEmail_text`, `ActorEmail_text`) stay single-line text.
+  - Converts every cell to a real Excel type based on the column suffix: `_bool` becomes Yes/No, `_date` a date, `_dt` a date-time, and `_num` a number. This fixes the first import, where blank sample cells made SharePoint create bool, date and person columns as Number. If a list's first real row has blank cells, the script adds a fully populated `SAMPLE-DELETE-AFTER-IMPORT` row at the top (this applies to EhrmServices and EhrmChecklistCatalog); the existing sample rows are filled in.
+  - Each file holds one table (`tblXxx`) and an `ImportGuide` sheet showing the import-wizard type, required flag, choices and description for each column.
+- `src/sharePoint/listImports/README.md` (generated by the script) contains:
+  - the files table and the import steps;
+  - a **Person columns to add manually** table covering list, exact column name, single or multiple selection, required flag, and which column to fill it from;
+  - the Choice values for each column, and the column types for each list;
+  - a note that lists created *From Excel* get internal names `field_N`.
+
+### Changed
+
+- `src/sharePoint/README.md`: points to the per-list templates and the manual Person-column steps.
+
+### Notes
+
+- The generated `listImports/*.xlsx` files are local-only: the existing `*.xlsx` ignore rule covers them, and the only exception is `src/sharePoint/v*_*.xlsx`. Rebuild them with the script.
+- Plan: the owner deletes the 10 imported lists and the 10 canvas data sources, re-imports the lists from these files, adds the Person columns by hand, and re-adds the data sources. The canvas app is unchanged in this change set (`varAppVersion` stays `0.1.2` until the next coauthoring block).
+
+## [0.1.2] - 2026-12-22
+
+_Logged 2026-12-22 16:41 -05:00 (America/New_York) - Canvas home screen shell (header, navigation bar, period banner placeholder)_
+
+_Logged 2026-12-22 16:58 -05:00 (America/New_York) - Block pushed, reordered in two single-container pushes after a Studio crash, verified by re-sync_
+
+Canvas coauthoring block v0.1.2: the first real screen layout. It is data-independent and reads no SharePoint list, because most list columns still have the types the Excel import gave them (see Q11 in the open questions).
+
+### Added
+
+- **`App.OnStart`**: `Set(varNavSection, "home")`. This is the active navigation section; it drives the highlighted nav button.
+- **`Screen1` → `lblHomeUser`** (ModernText, in `HeaderContainer1`): `Text` `="Signed in as " & User().FullName`, white, right-aligned, `Width` 300.
+- **`Screen1` → `conHomeNav`** (GroupContainer AutoLayout, horizontal, `Height` 52, `LayoutGap` 8, `LayoutOverflowX` `LayoutOverflow.Scroll`). It sits directly under the header and holds five ModernButtons (`Width` 170, `Height` 36, `Layout` `ButtonLayout.TextOnly`). Each button's `Appearance` is `ButtonAppearance.Primary` when `varNavSection` matches its section and `ButtonAppearance.Secondary` otherwise.
+  - `btnHomeNavHome` "Home": `OnSelect` `Set(varNavSection, "home")`.
+  - `btnHomeNavCheckIn` "My check-in", `btnHomeNavSbar` "SBAR escalations", `btnHomeNavOversight` "Executive oversight" and `btnHomeNavAdmin` "Admin": `OnSelect` shows an information `Notify` saying the feature is coming in a later version. The screens don't exist yet.
+- **`Screen1` → `conHomeBanner`** (GroupContainer AutoLayout, `Height` 56, light amber `RGBA(255, 244, 206, 1)`) with `lblHomeBanner`. The static text gives the first check-in and go-live date (Monday, January 4, 2027) and says the reporting-period dates aren't configured yet. It will bind to `EhrmReportingPeriods` once those columns are typed.
+- **`Screen1` → `lblHomeWelcome`** (`="Welcome, " & User().FullName`, 18 pt semibold) and **`lblHomeIntro`** (purpose of the app and what each nav section will do), in `MainContainer1`.
+- **`Screen1` → `lblHomeFooter`** in `FooterContainer1`: "Edward Hines Jr. VA Hospital - Federal EHR go-live readiness tracker", 11 pt grey.
+
+### Changed
+
+- **`App.OnStart`**: `varAppVersion` changed from `"0.1.1-p01"` to `"0.1.2"`.
+- **`HeaderContainer1`**: `Fill` is navy `RGBA(0, 48, 135, 1)`, `Height` 75 → 64, `LayoutGap` 8. `lblHomeTitle` and `lblHomeVersion` are now white and light grey-blue to keep contrast; `lblHomeVersion` `Width` changed from 160 to 90.
+- **`Screen1.LoadingSpinnerColor`** is now navy; `ScreenContainer1.LayoutGap` changed from 16 to 12.
+- **`MainContainer1`**: `LayoutAlignItems` changed from `Center` to `Stretch`, `LayoutGap` 8 and padding 16. `FooterContainer1.Height` changed from 75 to 44.
+- **Container order**: header → nav bar → banner → main → footer. The server first appended the two new containers after the footer. Two follow-up pushes each moved one container into place, with a save between them.
+- **`.github/agents/canvasCoauthoring.agent.md`**: added a gotcha. New controls are appended at the end of their parent, so reorder them one container per push, and never combine new controls with reordering.
+
+### Removed
+
+- **`Screen1` → `lblHomeDataCheck`**: the temporary coauthoring and SharePoint read test label from block 0.1.1-p01.
+
+### Notes
+
+- Studio crashed once during this block, after the first push and before the reorder. The server kept all the pushed changes; the re-sync matched the pushed YAML exactly. Later work uses smaller pushes.
+- SharePoint: most of the 10 lists still have the import-assigned types in the app's schema. Yes/No, date and person columns read as Number, and choice columns read as text. Only `EhrmServices.ServiceLine_choice` is a Choice. Internal names stay `field_N` for now (the user's decision); canvas formulas will use display names.
+
 ## [0.1.1] - 2026-12-22
 
 _Logged 2026-12-22 14:45 -05:00 (EST) - Post-v0.1.0 cleanup and Power Platform provisioning_
