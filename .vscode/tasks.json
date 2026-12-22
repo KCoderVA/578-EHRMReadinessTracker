@@ -53,19 +53,25 @@
       "problemMatcher": []
     },
     {
-      "label": "Canvas: Unpack .msapp (dist/release) to src",
+      "label": "Canvas: Unpack .msapp to src/powerApps/.unpacked (both layouts)",
       "type": "shell",
-      "command": "pac canvas unpack --msapp \"${workspaceFolder}/dist/release/578EHRMReadinessTracker.msapp\" --sources \"${workspaceFolder}/src/powerApps/.unpacked\" --overwrite",
+      "command": "pac canvas unpack --msapp \"${workspaceFolder}/src/powerApps/.msapp/${input:msappFile}\" --sources \"${workspaceFolder}/src/powerApps/.unpacked/layoutSourceCode\" --layout SourceCode; pac canvas unpack --msapp \"${workspaceFolder}/src/powerApps/.msapp/${input:msappFile}\" --sources \"${workspaceFolder}/src/powerApps/.unpacked/layoutDefault\"",
       "problemMatcher": []
     },
     {
-      "label": "Canvas: Pack src to .msapp (dist/release)",
+      "label": "Canvas: Pack layoutSourceCode to .msapp (dist/release)",
       "type": "shell",
-      "command": "pac canvas pack --msapp \"${workspaceFolder}/dist/release/578EHRMReadinessTracker.msapp\" --sources \"${workspaceFolder}/src/powerApps/.unpacked\"",
+      "command": "pac canvas pack --msapp \"${workspaceFolder}/dist/release/578EHRMReadinessTracker.msapp\" --sources \"${workspaceFolder}/src/powerApps/.unpacked/layoutSourceCode\"",
       "problemMatcher": []
     }
   ],
   "inputs": [
+    {
+      "id": "msappFile",
+      "type": "promptString",
+      "description": "File name of the exported .msapp in src/powerApps/.msapp/",
+      "default": "v0.1.0_578EHRMReadinessTracker.msapp"
+    },
     {
       "id": "changeTitle",
       "type": "promptString",

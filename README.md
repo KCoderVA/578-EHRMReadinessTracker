@@ -2,7 +2,7 @@
 
 Power Platform tool that replaces the Word-based **Hines Federal EHR Go-Live Readiness Checklist** with a self-contained submission, oversight and escalation system for the Edward Hines Jr. VA Hospital (578). About 50 service chiefs attest twice a month, starting **2027-01-04** (also the Federal EHR go-live date).
 
-**Version:** `0.1.0` | **Status:** scaffold and data model (pre-build)
+**Version:** `0.1.1` | **Status:** SharePoint lists imported; canvas app build started (live coauthoring)
 
 ## What it does
 
@@ -15,14 +15,18 @@ Power Platform tool that replaces the Word-based **Hines Federal EHR Go-Live Rea
 
 | Component | Technology | Location |
 |---|---|---|
-| User interface | Canvas Power App | `src/powerApps/` (planned) |
+| User interface | Canvas Power App | [src/powerApps/](src/powerApps/README.md) (unpacked source) |
 | Data and permissions | 10 SharePoint lists | [src/sharePoint/](src/sharePoint/), [data dictionary](docs/data/v0.1.0_DataDictionary.md) |
 | Routing, reminders, escalation | Power Automate cloud flows | `src/powerAutomate/` (planned) |
 | Executive reporting | Power BI | `src/analytics/` (planned) |
 | Developer tooling | PowerShell, Python | [src/scripts/](src/scripts/) |
 | Project documentation | Markdown | [docs/](docs/) |
 
-The canvas app, SharePoint lists, cloud flows and Power BI report have not been created yet. v0.1.0 provides the repository, the data model and the plan they will be built from.
+Current state (v0.1.1):
+
+- The 10 SharePoint lists have been imported. Their column types are being converted by hand (Choice, Person, Yes/No).
+- The canvas app "578 EHRM Readiness Tracker" exists in the VA GCC environment with coauthoring enabled. All 10 lists are connected as data sources. The first export, the blank app, is unpacked under [src/powerApps/.unpacked/](src/powerApps/README.md).
+- The cloud flows and the Power BI report have not been created yet.
 
 ## Quick start (developers)
 
@@ -33,9 +37,9 @@ The canvas app, SharePoint lists, cloud flows and Power BI report have not been 
 
 ## Key documents
 
-- [Project plan](docs/project/v0.1.0_ProjectPlan.md), [open questions](docs/project/v0.1.0_OpenQuestions.md), [conventions](docs/project/v0.1.0_ProjectConventions.md), [decision log](docs/project/v0.1.0_DecisionLog.md)
+- [Project plan](docs/project/v0.1.0_ProjectPlan.md), [open questions](docs/project/v0.1.1_OpenQuestions.md), [conventions](docs/project/v0.1.1_ProjectConventions.md), [decision log](docs/project/v0.1.1_DecisionLog.md)
 - [Architecture](docs/architecture/v0.1.0_Architecture.md)
-- [v0.1.0 release notes](docs/release-notes/v0.1.0_releaseNotes.md)
+- [v0.1.0 release notes](https://github.com/KCoderVA/578-EHRMReadinessTracker/releases/tag/v0.1.0) (release artifacts are rotated into the local archive after each release)
 - [CHANGELOG](CHANGELOG.md), [AGENTS.md](AGENTS.md)
 
 ## Repositories and releases

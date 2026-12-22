@@ -8,7 +8,7 @@ Power Platform app (canvas app + SharePoint + Power Automate + Power BI) that di
 
 ## Layout
 
-- `src/powerApps/` canvas app (only this project's own exports are tracked; the Training App template in `.msapp/` is local-only)
+- `src/powerApps/` canvas app: `.unpacked/` (tracked `pac canvas unpack` source, `layoutSourceCode/` + `layoutDefault/`; never hand-edit) and local-only raw exports in `.msapp/`, `.zip/`, `.unzipped/`. See `src/powerApps/README.md`.
 - `src/sharePoint/` generated import workbook + schema JSON
 - `src/powerAutomate/` flow designs and sanitized exports
 - `src/analytics/` Power BI and SQL

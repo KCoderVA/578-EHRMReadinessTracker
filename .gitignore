@@ -65,11 +65,11 @@ venv/
 *.swo
 
 # 8. Binary packages & raw Power Platform artifacts
-#    The copied Training App template and any raw canvas export stay local.
+#    Raw canvas exports (.msapp, export .zip, unzipped package) stay local.
+#    src/powerApps/.unpacked/ (pac canvas unpack output) IS tracked: it is the reviewable app source.
 *.zip
 *.msapp
 src/powerApps/.msapp/
-src/powerApps/.unpacked/
 src/powerApps/.unzipped/
 src/powerApps/.zip/
 src/powerAutomate/exports/
@@ -92,10 +92,7 @@ src/powerAutomate/exports/
 # Published on purpose: the sanitized, generated SharePoint import workbook.
 !src/sharePoint/v*_*.xlsx
 
-# >>> TEMPORARY: v0.1.0 initial-publish exclusions (remove after the v0.1.0 merge) >>>
-# Placeholder / template-only content copied from other projects or created as empty
-# scaffolding. Ignored ONLY so the first public commit carries live project content.
-**/.gitkeep
-.github/dependabot.yml
-.github/agents/canvasCoauthoring.agent.md
-# <<< TEMPORARY: v0.1.0 initial-publish exclusions <<<
+# TEMPORARY (v0.1.1): service-line leadership roster workbook may contain staff names/emails.
+# Keep local-only until its content is reviewed and sanitized.
+src/sharePoint/*ServiceLineLeadership*.xlsx
+
