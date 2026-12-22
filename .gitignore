@@ -1,0 +1,101 @@
+# ============================================================
+# .gitignore - 578-EHRM-Readiness-Tracker
+# Last updated: 2026-12-22
+#
+# Default stance: ignore anything that is local-only, machine
+# generated, a binary/data export, or potentially sensitive
+# (PII / PHI / secrets / VA internal data). Source lives under
+# src/, docs/, assets/, .github/ and .vscode/ and is tracked.
+#
+# To force-track a file a rule ignores: add a negation (!) AFTER
+# the rule, then `git add -f <file>`. A negation cannot re-include
+# a file when a PARENT DIRECTORY is ignored.
+# ============================================================
+
+# 1. Temporary / build / export output
+/tmp/
+/temp/
+/.temp/
+/dist/
+
+# 2. Local-only retention
+/archive/
+
+# 3. Local-only working folders (matched by NAME at any depth):
+#    docs/local/ (source inputs), src/**/local/ (raw exports), etc.
+local/
+.local/
+# Release automation scripts + draft templates stay local: they reference the
+# internal network share and enterprise workflow details.
+docs/release-notes/releaseTemplates/**
+
+# 4. Secrets & environment-specific values
+*.env
+*.env.*
+.secrets/
+secrets.*
+credentials.*
+
+# 5. OS / editor generated files (.vscode/ is TRACKED)
+.vs/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.lnk
+~$*
+
+# 6. Dependencies, caches & language build artifacts
+#    Python venvs MUST live on local disk (%USERPROFILE%\.venvs\), never in-repo.
+node_modules/
+coverage/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# 7. Backup, log & swap files
+*.bak
+*.log
+*.tmp
+*.swp
+*.swo
+
+# 8. Binary packages & raw Power Platform artifacts
+#    The copied Training App template and any raw canvas export stay local.
+*.zip
+*.msapp
+src/powerApps/.msapp/
+src/powerApps/.unpacked/
+src/powerApps/.unzipped/
+src/powerApps/.zip/
+src/powerAutomate/exports/
+*.7z
+*.gz
+*.tar
+*.rar
+# Power BI: ignore large .pbix, keep .pbit templates
+*.pbix
+!*.pbit
+
+# 9. Data / spreadsheet files (PII & VA-internal data guard)
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.ods
+# Published on purpose: the sanitized, generated SharePoint import workbook.
+!src/sharePoint/v*_*.xlsx
+
+# >>> TEMPORARY: v0.1.0 initial-publish exclusions (remove after the v0.1.0 merge) >>>
+# Placeholder / template-only content copied from other projects or created as empty
+# scaffolding. Ignored ONLY so the first public commit carries live project content.
+**/.gitkeep
+.github/dependabot.yml
+.github/agents/canvasCoauthoring.agent.md
+# <<< TEMPORARY: v0.1.0 initial-publish exclusions <<<

@@ -1,0 +1,54 @@
+{
+	"folders": [
+		{
+			"path": "..",
+			"name": "578-EHRM-Readiness-Tracker"
+		}
+	],
+	"settings": {
+		"files.encoding": "utf8",
+		"files.eol": "\n",
+		"files.trimTrailingWhitespace": true,
+		"files.insertFinalNewline": true,
+		"[markdown]": {
+			"files.trimTrailingWhitespace": false
+		},
+		"editor.formatOnSave": true,
+		"editor.rulers": [100],
+		"files.exclude": {
+			"**/.git": false,
+			"**/dist": true,
+			"**/__pycache__": true
+		},
+		"search.exclude": {
+			"archive/**": true,
+			"src/powerApps/.msapp/**": true,
+			"src/powerApps/.unpacked/**": true,
+			"src/powerApps/.unzipped/**": true,
+			"src/powerApps/.zip/**": true,
+			"**/node_modules/**": true
+		},
+		"chat.useAgentsMdFile": true,
+		"github.copilot.chat.codeGeneration.useInstructionFiles": true,
+		"github.gitAuthentication": true,
+		"git.terminalAuthentication": true,
+		"powershell.codeFormatting.preset": "OTBS",
+		"powershell.scriptAnalysis.settingsPath": "src/scripts/pwsh/PSScriptAnalyzerSettings.psd1",
+		"python.analysis.extraPaths": ["src/scripts/python"]
+	},
+	"extensions": {
+		"recommendations": [
+			"github.copilot",
+			"github.copilot-chat",
+			"GitHub.vscode-pull-request-github",
+			"ms-vscode.powershell",
+			"microsoft-IsvExpTools.powerplatform-vscode",
+			"ms-python.python",
+			"ms-python.vscode-pylance",
+			"EditorConfig.EditorConfig",
+			"DavidAnson.vscode-markdownlint",
+			"bierner.markdown-mermaid",
+			"vscode-icons-team.vscode-icons"
+		]
+	}
+}
