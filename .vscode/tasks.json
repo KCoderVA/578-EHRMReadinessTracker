@@ -1,0 +1,75 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Repo: Validate hygiene",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/src/scripts/pwsh/Test-RepoHygiene.ps1"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Repo: Start change set (bump PATCH)",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/src/scripts/pwsh/Update-ProjectVersion.ps1", "-Part", "Patch", "-Title", "${input:changeTitle}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Repo: Start change set (bump MINOR)",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/src/scripts/pwsh/Update-ProjectVersion.ps1", "-Part", "Minor", "-Title", "${input:changeTitle}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Repo: Archive current file",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/src/scripts/pwsh/Save-ArchiveCopy.ps1", "-Path", "${file}"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Repo: Re-version current file (preview)",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/src/scripts/pwsh/Rename-VersionedFile.ps1", "-Path", "${file}", "-WhatIf"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Repo: Release notes (current VERSION)",
+      "type": "process",
+      "command": "pwsh",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/src/scripts/pwsh/Get-ReleaseNotes.ps1"],
+      "problemMatcher": []
+    },
+    {
+      "label": "SharePoint: Build import workbook, schema and data dictionary",
+      "type": "process",
+      "command": "py",
+      "args": ["-3.14", "${workspaceFolder}/src/scripts/python/buildSharePointWorkbook.py"],
+      "options": { "env": { "PYTHONDONTWRITEBYTECODE": "1" } },
+      "problemMatcher": []
+    },
+    {
+      "label": "Canvas: Unpack .msapp (dist/release) to src",
+      "type": "shell",
+      "command": "pac canvas unpack --msapp \"${workspaceFolder}/dist/release/578EHRMReadinessTracker.msapp\" --sources \"${workspaceFolder}/src/powerApps/.unpacked\" --overwrite",
+      "problemMatcher": []
+    },
+    {
+      "label": "Canvas: Pack src to .msapp (dist/release)",
+      "type": "shell",
+      "command": "pac canvas pack --msapp \"${workspaceFolder}/dist/release/578EHRMReadinessTracker.msapp\" --sources \"${workspaceFolder}/src/powerApps/.unpacked\"",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "changeTitle",
+      "type": "promptString",
+      "description": "Short change-set title for the CHANGELOG log line"
+    }
+  ]
+}

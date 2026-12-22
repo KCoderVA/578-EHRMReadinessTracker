@@ -1,0 +1,18 @@
+# CODEOWNERS — automatic reviewer assignment for pull requests.
+# Docs: https://docs.github.com/repositories/managing-your-repos-settings-and-features/customizing-your-repository/about-code-owners
+# Syntax: <path pattern>  <@owner ...>  (last matching pattern wins)
+#
+# Re-enabled v1.1.20 (2026-09-11). To enforce on merges, turn on
+# "Require review from Code Owners" in branch protection for `main`.
+
+# Default owner for everything in the repo
+*                       @Kyle-Coder
+
+# Path-specific ownership (extend as the team grows)
+/src/powerApps/         @Kyle-Coder
+/src/powerAutomate/     @Kyle-Coder
+/src/sharePoint/        @Kyle-Coder
+/src/analytics/         @Kyle-Coder
+/src/scripts/           @Kyle-Coder
+/docs/                  @Kyle-Coder
+/.github/               @Kyle-Coder

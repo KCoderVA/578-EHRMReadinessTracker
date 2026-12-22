@@ -1,0 +1,1801 @@
+{
+  "version": "0.1.0",
+  "lists": [
+    {
+      "name": "EhrmServices",
+      "table": "tblServices",
+      "purpose": "Roster of the ~50 reporting services with the accountable Service Chief. Drives the Service drop-down and the 'who has not attested' dashboard.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "Service name (department / service line)"
+        },
+        {
+          "name": "ServiceKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Stable short key used by every other list, e.g. SVC-001.",
+          "postImport": "Enforce unique values"
+        },
+        {
+          "name": "ServiceChiefName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Display name of the current Service Chief (denormalized for fast display).",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceChief_person",
+          "spType": "Person or Group",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Service Chief account. Leave blank in the import; fill after import.",
+          "postImport": "Set Person column to people only"
+        },
+        {
+          "name": "AssistantManagers_person",
+          "spType": "Person or Group (multiple)",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "1-2 assistant managers who may submit on the chief's behalf.",
+          "postImport": "Allow multiple selections"
+        },
+        {
+          "name": "ServiceLine_choice",
+          "spType": "Choice",
+          "required": false,
+          "indexed": false,
+          "choices": [
+            "Clinical",
+            "Clinical Support",
+            "Administrative",
+            "Executive Office",
+            "Other"
+          ],
+          "default": null,
+          "description": "Grouping used for roll-up reporting.",
+          "postImport": ""
+        },
+        {
+          "name": "ParentDepartment_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Parent department / executive portfolio.",
+          "postImport": ""
+        },
+        {
+          "name": "ExecutiveSponsor_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Executive Leadership member the service rolls up to (role or name).",
+          "postImport": ""
+        },
+        {
+          "name": "ReportingRequired_bool",
+          "spType": "Yes/No",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": "TRUE",
+          "description": "FALSE excludes the service from non-attestation tracking.",
+          "postImport": ""
+        },
+        {
+          "name": "IsActive_bool",
+          "spType": "Yes/No",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": "TRUE",
+          "description": "Soft delete. Never remove rows that have history.",
+          "postImport": ""
+        },
+        {
+          "name": "SortOrder_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Display order in drop-downs.",
+          "postImport": ""
+        },
+        {
+          "name": "Notes_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Admin notes.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmUserRoles",
+      "table": "tblUserRoles",
+      "purpose": "Maps users to app roles and services so the app and flows can route access, reminders and escalations without hard-coding names.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "User display name"
+        },
+        {
+          "name": "User_person",
+          "spType": "Person or Group",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "The user's account. Fill after import.",
+          "postImport": "Set Person column to people only"
+        },
+        {
+          "name": "UserRole_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": true,
+          "choices": [
+            "Service Chief",
+            "Assistant Manager",
+            "Executive Leadership",
+            "Executive Support",
+            "Super User",
+            "App Owner"
+          ],
+          "default": null,
+          "description": "Role in the app.",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Service the user belongs to (blank for executives).",
+          "postImport": ""
+        },
+        {
+          "name": "ReceivesAlerts_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "TRUE",
+          "description": "Receives reminder / escalation / SBAR emails.",
+          "postImport": ""
+        },
+        {
+          "name": "IsActive_bool",
+          "spType": "Yes/No",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": "TRUE",
+          "description": "Soft delete.",
+          "postImport": ""
+        },
+        {
+          "name": "Notes_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Admin notes.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmReportingPeriods",
+      "table": "tblReportingPeriods",
+      "purpose": "Twice-monthly reporting windows. Flows create submissions, send reminders and flag non-attestation from these dates.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "Period key, e.g. 2027-P01"
+        },
+        {
+          "name": "PeriodNumber_num",
+          "spType": "Number",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Sequence number within the year.",
+          "postImport": ""
+        },
+        {
+          "name": "PeriodLabel_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Friendly label shown in the app.",
+          "postImport": ""
+        },
+        {
+          "name": "PeriodStartDate_date",
+          "spType": "Date only",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "First day the check-in is open.",
+          "postImport": ""
+        },
+        {
+          "name": "DueDate_date",
+          "spType": "Date only",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Last day to submit without being Late.",
+          "postImport": ""
+        },
+        {
+          "name": "PeriodStatus_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": true,
+          "choices": [
+            "Scheduled",
+            "Open",
+            "Closed",
+            "Locked"
+          ],
+          "default": "Scheduled",
+          "description": "Lifecycle state.",
+          "postImport": ""
+        },
+        {
+          "name": "DatesConfirmed_bool",
+          "spType": "Yes/No",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "FALSE until the cadence is confirmed by the stakeholder.",
+          "postImport": ""
+        },
+        {
+          "name": "Notes_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Admin notes.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmChecklistCatalog",
+      "table": "tblChecklistCatalog",
+      "purpose": "Master list of checklist questions. The app renders the form from this list, so wording or gating changes need no app republish.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "Item number, e.g. 1.1"
+        },
+        {
+          "name": "ItemKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Stable key, e.g. ITM-1.1. Never reused.",
+          "postImport": "Enforce unique values"
+        },
+        {
+          "name": "SectionNumber_num",
+          "spType": "Number",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "1 = Clean Up CPRS Data, 2 = Lead the Change, 3 = Prepare Your Staff.",
+          "postImport": ""
+        },
+        {
+          "name": "SectionName_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Section heading.",
+          "postImport": ""
+        },
+        {
+          "name": "ItemText_mtext",
+          "spType": "Multiple lines of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Question text shown to the Service Chief.",
+          "postImport": ""
+        },
+        {
+          "name": "ValueKind_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": false,
+          "choices": [
+            "None",
+            "Count",
+            "Percent",
+            "Text"
+          ],
+          "default": "None",
+          "description": "Extra value requested with the answer.",
+          "postImport": ""
+        },
+        {
+          "name": "ValueLabel_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Prompt for the extra value, e.g. 'Current number'.",
+          "postImport": ""
+        },
+        {
+          "name": "TargetValue_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Target for percent items (100).",
+          "postImport": ""
+        },
+        {
+          "name": "DataSourceUrl_url",
+          "spType": "Hyperlink",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Link to the data source. The source form still shows [insert link].",
+          "postImport": ""
+        },
+        {
+          "name": "GateDate_date",
+          "spType": "Date only",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Item stays locked in the app until this date.",
+          "postImport": ""
+        },
+        {
+          "name": "GateNote_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Message shown while the item is locked.",
+          "postImport": ""
+        },
+        {
+          "name": "SbarTrigger_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": false,
+          "choices": [
+            "No",
+            "On Response No",
+            "On Critical Risk"
+          ],
+          "default": "No",
+          "description": "When this item opens the SBAR pop-up.",
+          "postImport": ""
+        },
+        {
+          "name": "UsesWorkflowPlan_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "Item is answered from the Workflow Change Plan.",
+          "postImport": ""
+        },
+        {
+          "name": "HelpText_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Clarifying text under the question.",
+          "postImport": ""
+        },
+        {
+          "name": "SortOrder_num",
+          "spType": "Number",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Display order.",
+          "postImport": ""
+        },
+        {
+          "name": "CatalogVersion_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": "v1.0",
+          "description": "Catalog version this row belongs to.",
+          "postImport": ""
+        },
+        {
+          "name": "IsActive_bool",
+          "spType": "Yes/No",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": "TRUE",
+          "description": "Soft delete.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmSubmissions",
+      "table": "tblSubmissions",
+      "purpose": "One row per service per period (pre-created as Not Started by a flow). Holds attestation, roll-up counts, RAG, review and escalation state.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "SubmissionKey (PeriodKey | ServiceKey)"
+        },
+        {
+          "name": "SubmissionKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "PeriodKey|ServiceKey, unique.",
+          "postImport": "Enforce unique values"
+        },
+        {
+          "name": "PeriodKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Matches EhrmReportingPeriods.Title.",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Matches EhrmServices.ServiceKey_text.",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Denormalized for Power BI.",
+          "postImport": ""
+        },
+        {
+          "name": "SubmissionStatus_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": true,
+          "choices": [
+            "Not Started",
+            "Draft",
+            "Submitted",
+            "Returned",
+            "Late",
+            "Missed"
+          ],
+          "default": "Not Started",
+          "description": "Workflow state.",
+          "postImport": ""
+        },
+        {
+          "name": "DueDate_date",
+          "spType": "Date only",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Copied from the period.",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceChiefName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Chief captured at attestation.",
+          "postImport": ""
+        },
+        {
+          "name": "Submitter_person",
+          "spType": "Person or Group",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Account that pressed Submit.",
+          "postImport": "Set Person column to people only"
+        },
+        {
+          "name": "SubmittedDateTime_dt",
+          "spType": "Date and time",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Server time of submission.",
+          "postImport": ""
+        },
+        {
+          "name": "IsLate_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "Submitted after DueDate.",
+          "postImport": ""
+        },
+        {
+          "name": "AttestationAccepted_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "Attestation statement accepted.",
+          "postImport": ""
+        },
+        {
+          "name": "AttestationText_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Exact statement shown at attestation time.",
+          "postImport": ""
+        },
+        {
+          "name": "AttestedByName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Typed name used as signature.",
+          "postImport": ""
+        },
+        {
+          "name": "AttestedDateTime_dt",
+          "spType": "Date and time",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Attestation timestamp.",
+          "postImport": ""
+        },
+        {
+          "name": "YesCount_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Items answered Yes.",
+          "postImport": ""
+        },
+        {
+          "name": "InProgressCount_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Items answered In Progress.",
+          "postImport": ""
+        },
+        {
+          "name": "NoCount_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Items answered No.",
+          "postImport": ""
+        },
+        {
+          "name": "NaCount_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Items answered N/A.",
+          "postImport": ""
+        },
+        {
+          "name": "ApplicableItemCount_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Items open for entry this period (gated items excluded).",
+          "postImport": ""
+        },
+        {
+          "name": "PercentYes_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "YesCount / (Applicable - N/A) x 100.",
+          "postImport": ""
+        },
+        {
+          "name": "CriticalRiskCount_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Workflows rated Critical Risk.",
+          "postImport": ""
+        },
+        {
+          "name": "MitigationCount_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Workflows rated Mitigation Required.",
+          "postImport": ""
+        },
+        {
+          "name": "OverallRag_choice",
+          "spType": "Choice",
+          "required": false,
+          "indexed": false,
+          "choices": [
+            "Not Rated",
+            "Green",
+            "Yellow",
+            "Red"
+          ],
+          "default": "Not Rated",
+          "description": "Rolled-up rating.",
+          "postImport": ""
+        },
+        {
+          "name": "SbarRequired_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "At least one SBAR is required.",
+          "postImport": ""
+        },
+        {
+          "name": "SbarCompleted_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "All required SBARs submitted.",
+          "postImport": ""
+        },
+        {
+          "name": "ReviewStatus_choice",
+          "spType": "Choice",
+          "required": false,
+          "indexed": false,
+          "choices": [
+            "Not Reviewed",
+            "Reviewed",
+            "Follow-up Needed"
+          ],
+          "default": "Not Reviewed",
+          "description": "Executive review state.",
+          "postImport": ""
+        },
+        {
+          "name": "ReviewedBy_person",
+          "spType": "Person or Group",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Reviewer.",
+          "postImport": "Set Person column to people only"
+        },
+        {
+          "name": "ReviewedDateTime_dt",
+          "spType": "Date and time",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Review timestamp.",
+          "postImport": ""
+        },
+        {
+          "name": "ReviewerNotes_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Executive notes.",
+          "postImport": ""
+        },
+        {
+          "name": "ReminderCount_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "0",
+          "description": "Reminders sent.",
+          "postImport": ""
+        },
+        {
+          "name": "LastReminderDateTime_dt",
+          "spType": "Date and time",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Last reminder time.",
+          "postImport": ""
+        },
+        {
+          "name": "EscalatedToExecutive_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "Non-compliance escalated.",
+          "postImport": ""
+        },
+        {
+          "name": "EscalationDateTime_dt",
+          "spType": "Date and time",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Escalation time.",
+          "postImport": ""
+        },
+        {
+          "name": "CatalogVersion_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Catalog version used.",
+          "postImport": ""
+        },
+        {
+          "name": "AppVersion_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "App version used.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmChecklistResponses",
+      "table": "tblChecklistResponses",
+      "purpose": "One row per checklist item per submission. Kept separate from the submission so Power BI can trend each item across periods.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "ResponseKey (SubmissionKey | ItemNumber)"
+        },
+        {
+          "name": "ResponseKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "SubmissionKey|ItemNumber, unique.",
+          "postImport": "Enforce unique values"
+        },
+        {
+          "name": "SubmissionKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Parent submission.",
+          "postImport": ""
+        },
+        {
+          "name": "PeriodKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Denormalized for filtering.",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Denormalized for filtering.",
+          "postImport": ""
+        },
+        {
+          "name": "ItemNumber_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Matches EhrmChecklistCatalog.Title.",
+          "postImport": ""
+        },
+        {
+          "name": "SectionNumber_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "1-3.",
+          "postImport": ""
+        },
+        {
+          "name": "ResponseValue_choice",
+          "spType": "Choice",
+          "required": false,
+          "indexed": false,
+          "choices": [
+            "Yes",
+            "In Progress",
+            "No",
+            "N/A"
+          ],
+          "default": null,
+          "description": "Yes / In Progress / No / N/A.",
+          "postImport": ""
+        },
+        {
+          "name": "NumericValue_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Count or percentage reported in the last column of the form.",
+          "postImport": ""
+        },
+        {
+          "name": "StatusNotes_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Status, actions, or support needed.",
+          "postImport": ""
+        },
+        {
+          "name": "PreviousResponse_choice",
+          "spType": "Choice",
+          "required": false,
+          "indexed": false,
+          "choices": [
+            "Yes",
+            "In Progress",
+            "No",
+            "N/A"
+          ],
+          "default": null,
+          "description": "Answer in the prior period.",
+          "postImport": ""
+        },
+        {
+          "name": "PreviousNumericValue_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Value in the prior period.",
+          "postImport": ""
+        },
+        {
+          "name": "Trend_choice",
+          "spType": "Choice",
+          "required": false,
+          "indexed": false,
+          "choices": [
+            "First Report",
+            "Improving",
+            "Unchanged",
+            "Worsening",
+            "Not Applicable"
+          ],
+          "default": null,
+          "description": "Computed change vs prior period.",
+          "postImport": ""
+        },
+        {
+          "name": "TriggeredSbar_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "This answer opened the SBAR pop-up.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmWorkflowChanges",
+      "table": "tblWorkflowChanges",
+      "purpose": "Workflow Change Plan. One living row per workflow per service (max 10 per service), re-confirmed in each submission rather than re-typed.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "Short workflow name"
+        },
+        {
+          "name": "WorkflowKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "ServiceKey|WorkflowNumber, unique.",
+          "postImport": "Enforce unique values"
+        },
+        {
+          "name": "ServiceKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Owning service.",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Denormalized for Power BI.",
+          "postImport": ""
+        },
+        {
+          "name": "WorkflowNumber_num",
+          "spType": "Number",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "1-10 within the service.",
+          "postImport": ""
+        },
+        {
+          "name": "WorkflowArea_choice",
+          "spType": "Choice",
+          "required": false,
+          "indexed": false,
+          "choices": [
+            "Scheduling",
+            "Clinical Documentation",
+            "Orders and Results",
+            "Pharmacy",
+            "Referrals and Consults",
+            "Pools and Worklists",
+            "Patient Communication",
+            "Staffing and Roles",
+            "Other"
+          ],
+          "default": null,
+          "description": "Grouping for roll-up.",
+          "postImport": ""
+        },
+        {
+          "name": "CurrentWorkflow_mtext",
+          "spType": "Multiple lines of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "What stops.",
+          "postImport": ""
+        },
+        {
+          "name": "FederalEhrWorkflow_mtext",
+          "spType": "Multiple lines of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "What starts in the Federal EHR.",
+          "postImport": ""
+        },
+        {
+          "name": "StaffAffected_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Roles affected.",
+          "postImport": ""
+        },
+        {
+          "name": "Rating_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": true,
+          "choices": [
+            "Ready",
+            "Mitigation Required",
+            "Critical Risk"
+          ],
+          "default": null,
+          "description": "Ready / Mitigation Required / Critical Risk.",
+          "postImport": ""
+        },
+        {
+          "name": "PreviousRating_choice",
+          "spType": "Choice",
+          "required": false,
+          "indexed": false,
+          "choices": [
+            "Ready",
+            "Mitigation Required",
+            "Critical Risk"
+          ],
+          "default": null,
+          "description": "Rating before the last change.",
+          "postImport": ""
+        },
+        {
+          "name": "RatingChangedDate_date",
+          "spType": "Date only",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "When the rating last changed.",
+          "postImport": ""
+        },
+        {
+          "name": "OptionsConsidered_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Options and what each needs in training, time and staffing.",
+          "postImport": ""
+        },
+        {
+          "name": "DecisionAndPlan_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Chosen option and plan to train, practice and communicate.",
+          "postImport": ""
+        },
+        {
+          "name": "OwnerName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Named lead.",
+          "postImport": ""
+        },
+        {
+          "name": "Owner_person",
+          "spType": "Person or Group",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Owner account.",
+          "postImport": "Set Person column to people only"
+        },
+        {
+          "name": "DueDate_date",
+          "spType": "Date only",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Date the plan is in place.",
+          "postImport": ""
+        },
+        {
+          "name": "WorkflowStatus_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": false,
+          "choices": [
+            "Not Started",
+            "Planning",
+            "In Progress",
+            "Ready",
+            "Cancelled"
+          ],
+          "default": "Not Started",
+          "description": "Progress.",
+          "postImport": ""
+        },
+        {
+          "name": "SbarRequired_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "True when Critical Risk.",
+          "postImport": ""
+        },
+        {
+          "name": "SbarId_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Linked SBAR.",
+          "postImport": ""
+        },
+        {
+          "name": "LastConfirmedPeriodKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Last period the chief re-confirmed this row.",
+          "postImport": ""
+        },
+        {
+          "name": "IsExample_bool",
+          "spType": "Yes/No",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "FALSE",
+          "description": "The form's worked example. Hide in the app.",
+          "postImport": ""
+        },
+        {
+          "name": "IsActive_bool",
+          "spType": "Yes/No",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": "TRUE",
+          "description": "Soft delete.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmSbarReports",
+      "table": "tblSbarReports",
+      "purpose": "SBAR pop-up reports opened by critical findings, with executive acknowledgement and resolution tracking.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "SBAR ID, e.g. SBAR-0001"
+        },
+        {
+          "name": "ServiceKey_text",
+          "spType": "Single line of text",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Reporting service.",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Denormalized for Power BI.",
+          "postImport": ""
+        },
+        {
+          "name": "PeriodKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Period the finding was raised.",
+          "postImport": ""
+        },
+        {
+          "name": "SubmissionKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Parent submission.",
+          "postImport": ""
+        },
+        {
+          "name": "TriggerSource_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": false,
+          "choices": [
+            "Checklist Item",
+            "Workflow Critical Risk",
+            "Manual"
+          ],
+          "default": null,
+          "description": "What opened the SBAR.",
+          "postImport": ""
+        },
+        {
+          "name": "RelatedItemNumber_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Checklist item that triggered it.",
+          "postImport": ""
+        },
+        {
+          "name": "RelatedWorkflowKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Workflow that triggered it.",
+          "postImport": ""
+        },
+        {
+          "name": "Severity_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": false,
+          "choices": [
+            "Moderate",
+            "High",
+            "Showstopper"
+          ],
+          "default": "High",
+          "description": "Impact.",
+          "postImport": ""
+        },
+        {
+          "name": "Situation_mtext",
+          "spType": "Multiple lines of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "S - what is happening now.",
+          "postImport": ""
+        },
+        {
+          "name": "Background_mtext",
+          "spType": "Multiple lines of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "B - relevant context.",
+          "postImport": ""
+        },
+        {
+          "name": "Assessment_mtext",
+          "spType": "Multiple lines of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "A - what you think the problem is.",
+          "postImport": ""
+        },
+        {
+          "name": "Recommendation_mtext",
+          "spType": "Multiple lines of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "R - what you need.",
+          "postImport": ""
+        },
+        {
+          "name": "SupportNeeded_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Specific support requested.",
+          "postImport": ""
+        },
+        {
+          "name": "SubmittedBy_person",
+          "spType": "Person or Group",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Account that filed it.",
+          "postImport": "Set Person column to people only"
+        },
+        {
+          "name": "SubmittedByName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Display name.",
+          "postImport": ""
+        },
+        {
+          "name": "SubmittedDateTime_dt",
+          "spType": "Date and time",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Filed time.",
+          "postImport": ""
+        },
+        {
+          "name": "SbarStatus_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": true,
+          "choices": [
+            "Submitted",
+            "Acknowledged",
+            "In Review",
+            "Mitigating",
+            "Resolved",
+            "Closed"
+          ],
+          "default": "Submitted",
+          "description": "Resolution state.",
+          "postImport": ""
+        },
+        {
+          "name": "AssignedExecutive_person",
+          "spType": "Person or Group",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Executive owning the response.",
+          "postImport": "Set Person column to people only"
+        },
+        {
+          "name": "AcknowledgedDateTime_dt",
+          "spType": "Date and time",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Executive acknowledgement time.",
+          "postImport": ""
+        },
+        {
+          "name": "TargetResolutionDate_date",
+          "spType": "Date only",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Target date.",
+          "postImport": ""
+        },
+        {
+          "name": "ResolvedDate_date",
+          "spType": "Date only",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Actual resolution date.",
+          "postImport": ""
+        },
+        {
+          "name": "ExecutiveResponse_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Leadership response.",
+          "postImport": ""
+        },
+        {
+          "name": "ResolutionNotes_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "How it was resolved.",
+          "postImport": ""
+        },
+        {
+          "name": "EscalationLevel_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": "0",
+          "description": "0 = none.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmAuditLog",
+      "table": "tblAuditLog",
+      "purpose": "Append-only audit trail of app and flow activity.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "Event ID (timestamp + sequence)"
+        },
+        {
+          "name": "EventDateTime_dt",
+          "spType": "Date and time",
+          "required": true,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Event time (Eastern).",
+          "postImport": ""
+        },
+        {
+          "name": "EventType_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": true,
+          "choices": [
+            "App Open",
+            "Draft Saved",
+            "Submitted",
+            "Attested",
+            "SBAR Submitted",
+            "Reviewed",
+            "Record Edited",
+            "Reminder Sent",
+            "Escalation Sent",
+            "Error",
+            "Other"
+          ],
+          "default": null,
+          "description": "Event category.",
+          "postImport": ""
+        },
+        {
+          "name": "EventSource_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": false,
+          "choices": [
+            "Canvas App",
+            "Power Automate",
+            "Manual Admin",
+            "Script"
+          ],
+          "default": null,
+          "description": "Where it originated.",
+          "postImport": ""
+        },
+        {
+          "name": "ActorName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Who did it.",
+          "postImport": ""
+        },
+        {
+          "name": "ActorEmail_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Actor UPN (stays in SharePoint only; never commit).",
+          "postImport": ""
+        },
+        {
+          "name": "ServiceKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": true,
+          "choices": null,
+          "default": null,
+          "description": "Service context.",
+          "postImport": ""
+        },
+        {
+          "name": "PeriodKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Period context.",
+          "postImport": ""
+        },
+        {
+          "name": "SubmissionKey_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Submission context.",
+          "postImport": ""
+        },
+        {
+          "name": "RecordList_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "List of the affected record.",
+          "postImport": ""
+        },
+        {
+          "name": "RecordId_num",
+          "spType": "Number",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "SharePoint ID of the affected record.",
+          "postImport": ""
+        },
+        {
+          "name": "FieldName_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Field changed.",
+          "postImport": ""
+        },
+        {
+          "name": "OldValue_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Previous value.",
+          "postImport": ""
+        },
+        {
+          "name": "NewValue_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "New value.",
+          "postImport": ""
+        },
+        {
+          "name": "AppVersion_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "App version.",
+          "postImport": ""
+        },
+        {
+          "name": "Details_mtext",
+          "spType": "Multiple lines of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Free text / error message.",
+          "postImport": ""
+        }
+      ]
+    },
+    {
+      "name": "EhrmAppConfig",
+      "table": "tblAppConfig",
+      "purpose": "Key/value settings, attestation wording and help text, so they can change without republishing the app.",
+      "columns": [
+        {
+          "name": "Title",
+          "spType": "Single line of text",
+          "required": true,
+          "description": "Config key"
+        },
+        {
+          "name": "ConfigValue_mtext",
+          "spType": "Multiple lines of text",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "Value.",
+          "postImport": ""
+        },
+        {
+          "name": "ConfigGroup_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": false,
+          "choices": [
+            "General",
+            "Attestation",
+            "Help Text",
+            "Notifications",
+            "Thresholds"
+          ],
+          "default": null,
+          "description": "Grouping.",
+          "postImport": ""
+        },
+        {
+          "name": "ValueType_choice",
+          "spType": "Choice",
+          "required": true,
+          "indexed": false,
+          "choices": [
+            "Text",
+            "Number",
+            "Date",
+            "Boolean"
+          ],
+          "default": "Text",
+          "description": "How to read the value.",
+          "postImport": ""
+        },
+        {
+          "name": "Description_text",
+          "spType": "Single line of text",
+          "required": false,
+          "indexed": false,
+          "choices": null,
+          "default": null,
+          "description": "What it controls.",
+          "postImport": ""
+        },
+        {
+          "name": "IsActive_bool",
+          "spType": "Yes/No",
+          "required": true,
+          "indexed": false,
+          "choices": null,
+          "default": "TRUE",
+          "description": "Soft delete.",
+          "postImport": ""
+        }
+      ]
+    }
+  ]
+}
