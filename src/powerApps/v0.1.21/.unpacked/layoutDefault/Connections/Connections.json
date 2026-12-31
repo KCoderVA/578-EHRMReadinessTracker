@@ -1,0 +1,78 @@
+{
+  "02b83b69-f1b8-4f15-8751-3b6c4aedd99e": {
+    "connectionRef": {
+      "displayName": "Office 365 Users",
+      "iconUri": "https://connectorsiconsfairfax.z5.web.core.usgovcloudapi.net/releases/v1.0.1788/1.0.1788.4544/office365users/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_office365users"
+    },
+    "datasets": {},
+    "dataSources": [
+      "Office365Users"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "02b83b69-f1b8-4f15-8751-3b6c4aedd99e"
+  },
+  "cff203b2-a0c5-4b12-9ed9-c6d0fbeb0e94": {
+    "connectionRef": {
+      "displayName": "SharePoint",
+      "iconUri": "https://gov.static.powerapps.us/resource/ppcr/releases/v1.0.1769/1.0.1769.4361/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline"
+    },
+    "datasets": {
+      "https://dvagov.sharepoint.com/sites/HinesInformatics&AdvancedAnalytics/EHRMReadinessTracker": {
+        "dataSources": {
+          "EhrmChecklistResponses": {
+            "tableName": "748e48f6-c7ec-4a4f-99b7-1c08e249b98f"
+          },
+          "EhrmReportingPeriods": {
+            "tableName": "4b4a343a-77cb-4925-8cb6-e496c6647b6d"
+          },
+          "EhrmSbarReports": {
+            "tableName": "c8b0f283-fa60-47d5-b60a-3d09630dce6f"
+          },
+          "EhrmServices": {
+            "tableName": "92f7c18f-0bf2-4ae2-a835-e97e2d3a1287"
+          },
+          "EhrmSubmissions": {
+            "tableName": "54c626be-1146-4dd5-83f0-dc43e5fe1ba0"
+          },
+          "EhrmUserRoles": {
+            "tableName": "85441637-644a-48e7-adac-36173ffadaf7"
+          }
+        }
+      },
+      "https://dvagov.sharepoint.com/sites/HinesInformatics&AdvancedAnalytics/EHRMReadinessTracker/": {
+        "dataSources": {
+          "EhrmAppConfig": {
+            "tableName": "1d7c40e0-e264-4fd0-8213-abe2220958a2"
+          },
+          "EhrmAuditLog": {
+            "tableName": "c62382b2-f797-4c02-8ba9-cf9990085c3e"
+          },
+          "EhrmChecklistCatalog": {
+            "tableName": "ab29bb87-4392-4a39-b25c-9c2daad7bab6"
+          },
+          "EhrmWorkflowChanges": {
+            "tableName": "bb046dca-53ae-4046-9829-488f9a1f5152"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "EhrmWorkflowChanges",
+      "EhrmChecklistCatalog",
+      "EhrmAuditLog",
+      "EhrmAppConfig",
+      "EhrmServices",
+      "EhrmSubmissions",
+      "EhrmUserRoles",
+      "EhrmChecklistResponses",
+      "EhrmReportingPeriods",
+      "EhrmSbarReports"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "cff203b2-a0c5-4b12-9ed9-c6d0fbeb0e94"
+  }
+}

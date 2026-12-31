@@ -1,0 +1,3933 @@
+{
+  "$schema": "https://schemastore.azurewebsites.net/schemas/json/sarif-2.1.0-rtm.4.json",
+  "runs": [
+    {
+      "columnKind": "utf16CodeUnits",
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "results": [
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "App.OnStart"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "App.OnStart",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 24,
+                  "charOffset": 1713,
+                  "snippet": {
+                    "text": "Lower(User_person.Email)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnStart",
+                "module": "App",
+                "type": "App"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "App.OnStart"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "App.OnStart",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 1738,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnStart",
+                "module": "App",
+                "type": "App"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "LookUp"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "App.OnStart"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "App.OnStart",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 24,
+                  "charOffset": 2033,
+                  "snippet": {
+                    "text": "Lower(User_person.Email)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnStart",
+                "module": "App",
+                "type": "App"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "App.OnStart"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "App.OnStart",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 2058,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnStart",
+                "module": "App",
+                "type": "App"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "LookUp"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "App.OnStart"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "App.OnStart",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 24,
+                  "charOffset": 4329,
+                  "snippet": {
+                    "text": "Lower(User_person.Email)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnStart",
+                "module": "App",
+                "type": "App"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "App.OnStart"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "App.OnStart",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 4354,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnStart",
+                "module": "App",
+                "type": "App"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "LookUp"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrHome.OnVisible"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrHome.OnVisible",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 24,
+                  "charOffset": 324,
+                  "snippet": {
+                    "text": "Lower(User_person.Email)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnVisible",
+                "module": "scrHome",
+                "type": "scrHome"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrHome.OnVisible"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrHome.OnVisible",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 349,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnVisible",
+                "module": "scrHome",
+                "type": "scrHome"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "LookUp"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrHome.OnVisible"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrHome.OnVisible",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 24,
+                  "charOffset": 579,
+                  "snippet": {
+                    "text": "Lower(User_person.Email)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnVisible",
+                "module": "scrHome",
+                "type": "scrHome"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrHome.OnVisible"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrHome.OnVisible",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 604,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnVisible",
+                "module": "scrHome",
+                "type": "scrHome"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "LookUp"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAttest.conAttRoot.conAttActions.chkAttAttest.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAttest.conAttRoot.conAttActions.chkAttAttest.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 77,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAttest",
+                "type": "scrAttest.conAttRoot.conAttActions.chkAttAttest"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Boolean",
+              "Text"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-ErrIncompatibleTypesForEquality-Left-Right",
+          "ruleIndex": 1
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.drpSbarService.ItemDisplayText"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.drpSbarService.ItemDisplayText",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 6,
+                  "charOffset": 8,
+                  "snippet": {
+                    "text": ".Title"
+                  }
+                }
+              },
+              "properties": {
+                "member": "ItemDisplayText",
+                "module": "scrSbar",
+                "type": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.drpSbarService"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Title"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "High"
+          },
+          "ruleId": "app-ErrInvalidName",
+          "ruleIndex": 2
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.drpSbarService.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.drpSbarService.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 118,
+                  "charOffset": 0,
+                  "snippet": {
+                    "text": "If(\r\n    IsBlankOrError(varSelectedService),\r\n    Choices(EhrmServices.ServiceLine_choice),\r\n    varSelectedService\r\n)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrSbar",
+                "type": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.drpSbarService"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "High"
+          },
+          "ruleId": "app-ErrBadType-NonBehavioralVoidExpression",
+          "ruleIndex": 3
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit.OnSelect",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 16,
+                  "charOffset": 164,
+                  "snippet": {
+                    "text": ".ServiceKey_text"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrSbar",
+                "type": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "ServiceKey_text"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "High"
+          },
+          "ruleId": "app-ErrInvalidName",
+          "ruleIndex": 2
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit.OnSelect",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 6,
+                  "charOffset": 231,
+                  "snippet": {
+                    "text": ".Title"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrSbar",
+                "type": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Title"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "High"
+          },
+          "ruleId": "app-ErrInvalidName",
+          "ruleIndex": 2
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit.OnSelect",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 7,
+                  "charOffset": 0,
+                  "snippet": {
+                    "text": "Collect"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrSbar",
+                "type": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Collect"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "High"
+          },
+          "ruleId": "app-ErrInvalidArgs-Func",
+          "ruleIndex": 4
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit.OnSelect",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 671,
+                  "charOffset": 33,
+                  "snippet": {
+                    "text": "{\n        SbarKey_text: \"SBAR-DEMO-\" & Text(CountRows(colSbarReports) + 1, \"000\"),\n        ServiceKey_text: drpSbarService.Selected.ServiceKey_text,\n        ServiceName_text: drpSbarService.Selected.Title,\n        PeriodKey_text: varCurrentPeriod.PeriodKey_text,\n        TriggerSource_choice: \"Manual\",\n        Severity_choice: drpSbarSeverity.Selected.Value,\n        SbarStatus_choice: \"Submitted\",\n        Situation_mtext: Trim(txtSbarSituation.Text),\n        Background_mtext: Trim(txtSbarBackground.Text),\n        Assessment_mtext: Trim(txtSbarAssessment.Text),\n        Recommendation_mtext: Trim(txtSbarRecommendation.Text),\n        SubmittedDateTime_dt: Now()\n    }"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrSbar",
+                "type": "scrSbar.conSbarRoot.conSbarBody.conSbarForm.btnSbarSubmit"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "ServiceKey_text",
+              "Text",
+              "Error"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "High"
+          },
+          "ruleId": "app-ErrColumnTypeMismatch-ColName-ExpectedType-ActualType",
+          "ruleIndex": 5
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarList.galSbarReports.'715cefb2-114a-4df2-b209-144326a857b5'.ItemAccessibleLabel"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarList.galSbarReports.'715cefb2-114a-4df2-b209-144326a857b5'.ItemAccessibleLabel",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 16,
+                  "charOffset": 42,
+                  "snippet": {
+                    "text": ".Severity_choice"
+                  }
+                }
+              },
+              "properties": {
+                "member": "ItemAccessibleLabel",
+                "module": "scrSbar",
+                "type": "scrSbar.conSbarRoot.conSbarBody.conSbarList.galSbarReports.'715cefb2-114a-4df2-b209-144326a857b5'"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Text, Number, Date, Time, DateTimeNoTimeZone, DateTime, Boolean, ViewValue, Dynamic"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "High"
+          },
+          "ruleId": "app-ErrBadType-ExpectedTypesCSV",
+          "ruleIndex": 6
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed.OnSelect",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 23,
+                  "charOffset": 3934,
+                  "snippet": {
+                    "text": "CountRows(EhrmServices)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "CountRows"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint-OpNotSupportedByService",
+          "ruleIndex": 7
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcKey.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcKey.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 77,
+                  "charOffset": 40,
+                  "snippet": {
+                    "text": "CountRows(\n    Filter(\n        EhrmServices,\n        OrgLevel_num = 1\n    )\n)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcKey"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "CountRows"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint-OpNotSupportedByService",
+          "ruleIndex": 7
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.cmbSvcParent.Items"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.cmbSvcParent.Items",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 254,
+                  "charOffset": 355,
+                  "snippet": {
+                    "text": "Switch(\n                        true,\n                        lvl <= 1,\n                        OrgLevel_num <= 2,\n                        lvl = 2,\n                        OrgLevel_num >= 2,\n                        OrgLevel_num >= 3\n                    )"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Items",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.cmbSvcParent"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Switch"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.cmbSvcParent.Items"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.cmbSvcParent.Items",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 282,
+                  "charOffset": 1504,
+                  "snippet": {
+                    "text": "Switch(\n                            true,\n                            lvl <= 1,\n                            OrgLevel_num <= 2,\n                            lvl = 2,\n                            OrgLevel_num >= 2,\n                            OrgLevel_num >= 3\n                        )"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Items",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.cmbSvcParent"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Switch"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 526,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 524,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 560,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 659,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 873,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 871,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 907,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 1006,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 1212,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 1210,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 1246,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 1345,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 1559,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 1557,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 1593,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 1692,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 2244,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 2242,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 2278,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 2356,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 2460,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 2857,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 2855,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 2891,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 2969,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 3073,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 3303,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 3301,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 3337,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 3415,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 3519,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 3915,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 3913,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 3949,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 4027,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 4131,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 4684,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 4682,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 4718,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 4821,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 5060,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 5058,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 5094,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 5197,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 5428,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 5426,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 5462,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 5565,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 33,
+                  "charOffset": 5804,
+                  "snippet": {
+                    "text": "Lower(ThisRecord.ServiceKey_text)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Lower"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 1,
+                  "charOffset": 5802,
+                  "snippet": {
+                    "text": "="
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 5838,
+                  "snippet": {
+                    "text": "||"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 2,
+                  "charOffset": 5941,
+                  "snippet": {
+                    "text": "&&"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcDept"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Filter"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint",
+          "ruleIndex": 0
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcSort.Default"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcSort.Default",
+                  "relativeAddress": 0
+                },
+                "region": {
+                  "charLength": 55,
+                  "charOffset": 0,
+                  "snippet": {
+                    "text": "Max(\r\n    EhrmServices,\r\n    SortOrder_num\r\n    //ID\r\n)"
+                  }
+                }
+              },
+              "properties": {
+                "member": "Default",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conSvcOverlay.conSvcCard.conSvcScroll.conSvcFields.txtSvcSort"
+              }
+            }
+          ],
+          "message": {
+            "arguments": [
+              "Max"
+            ],
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-SuggestRemoteExecutionHint-OpNotSupportedByService",
+          "ruleIndex": 7
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrHome.ScreenContainer1.MainContainer1.galHomeMyServices.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrHome.ScreenContainer1.MainContainer1.galHomeMyServices.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "scrHome",
+                "type": "scrHome.ScreenContainer1.MainContainer1.galHomeMyServices"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 8
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrCheckIn.conChkRoot.galChkItems.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrCheckIn.conChkRoot.galChkItems.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "scrCheckIn",
+                "type": "scrCheckIn.conChkRoot.galChkItems"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 8
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAttest.conAttRoot.galAttItems.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAttest.conAttRoot.galAttItems.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "scrAttest",
+                "type": "scrAttest.conAttRoot.galAttItems"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 8
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarList.galSbarReports.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrSbar.conSbarRoot.conSbarBody.conSbarList.galSbarReports.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "scrSbar",
+                "type": "scrSbar.conSbarRoot.conSbarBody.conSbarList.galSbarReports"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 8
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrOversight.conOvsRoot.galOvsServices.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrOversight.conOvsRoot.galOvsServices.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "scrOversight",
+                "type": "scrOversight.conOvsRoot.galOvsServices"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 8
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.galAdmServices.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.galAdmServices.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.galAdmServices"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 8
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrWorkflowPlan.conWfpRoot.conWfpBody.conWfpList.galWfpRows.TabIndex"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrWorkflowPlan.conWfpRoot.conWfpBody.conWfpList.galWfpRows.TabIndex",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "TabIndex",
+                "module": "scrWorkflowPlan",
+                "type": "scrWorkflowPlan.conWfpRoot.conWfpBody.conWfpList.galWfpRows"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+          "ruleIndex": 8
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "App.varTheme"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "App.varTheme",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "varTheme",
+                "module": "App",
+                "type": "App"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-UnusedVariables",
+          "ruleIndex": 9
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectDelegatableDataSource",
+          "ruleIndex": 10
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "App.OnStart"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "App.OnStart",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnStart",
+                "module": "App",
+                "type": "App"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectDelegatableDataSource",
+          "ruleIndex": 10
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectDelegatableDataSource",
+          "ruleIndex": 10
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectDelegatableDataSource",
+          "ruleIndex": 10
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectDelegatableDataSource",
+          "ruleIndex": 10
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectDelegatableDataSource",
+          "ruleIndex": 10
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectDelegatableDataSource",
+          "ruleIndex": 10
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectingReadOnlyTable",
+          "ruleIndex": 11
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectingReadOnlyTable",
+          "ruleIndex": 11
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectingReadOnlyTable",
+          "ruleIndex": 11
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmErase"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectingReadOnlyTable",
+          "ruleIndex": 11
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectingReadOnlyTable",
+          "ruleIndex": 11
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-CollectingReadOnlyTable",
+          "ruleIndex": 11
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmSeed"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-ForAllWithMutation",
+          "ruleIndex": 12
+        },
+        {
+          "locations": [
+            {
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople.OnSelect"
+                }
+              ],
+              "physicalLocation": {
+                "address": {
+                  "fullyQualifiedName": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople.OnSelect",
+                  "relativeAddress": 0
+                }
+              },
+              "properties": {
+                "member": "OnSelect",
+                "module": "scrAdmin",
+                "type": "scrAdmin.conAdmRoot.conAdmData.btnAdmSyncPeople"
+              }
+            }
+          ],
+          "message": {
+            "id": "issue"
+          },
+          "properties": {
+            "level": "Medium"
+          },
+          "ruleId": "app-ForAllWithMutation",
+          "ruleIndex": 12
+        }
+      ],
+      "tool": {
+        "driver": {
+          "fullName": "PowerApps app checker",
+          "name": "PowerApps app checker",
+          "rules": [
+            {
+              "id": "app-SuggestRemoteExecutionHint",
+              "messageStrings": {
+                "issue": {
+                  "text": "Delegation warning. The \"{0}\" part of this formula might not work correctly on large data sets."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "If your data set exceeds the 500 record limit but contains less than 2,000 records, try resetting the limit.",
+                  "Try simplifying the formula.",
+                  "Try moving your data to a different data source."
+                ],
+                "level": "Medium",
+                "primaryCategory": "formula",
+                "whyFix": ""
+              }
+            },
+            {
+              "id": "app-ErrIncompatibleTypesForEquality-Left-Right",
+              "messageStrings": {
+                "issue": {
+                  "text": "Incompatible types for comparison. These types can't be compared: {0}, {1}."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "You might need to convert the value to be the same type, such as converting a date string (e.g., \"12/31/2018\") to a date value.",
+                  "If you're comparing records or tables, the field or column types must match exactly."
+                ],
+                "level": "Medium",
+                "primaryCategory": "formula",
+                "whyFix": ""
+              }
+            },
+            {
+              "id": "app-ErrInvalidName",
+              "messageStrings": {
+                "issue": {
+                  "text": "Name isn't valid. '{0}' isn't recognized."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Remove or correct the reference to the name that isn't valid."
+                ],
+                "level": "High",
+                "primaryCategory": "formula",
+                "whyFix": ""
+              }
+            },
+            {
+              "id": "app-ErrBadType-NonBehavioralVoidExpression",
+              "messageStrings": {
+                "issue": {
+                  "text": "Argument type mismatch. The types of all result arguments must agree with or be coercible to the first result argument."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "level": "High",
+                "primaryCategory": "formula",
+                "whyFix": ""
+              }
+            },
+            {
+              "id": "app-ErrInvalidArgs-Func",
+              "messageStrings": {
+                "issue": {
+                  "text": "The function '{0}' has some invalid arguments."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "level": "High",
+                "primaryCategory": "formula",
+                "whyFix": ""
+              }
+            },
+            {
+              "id": "app-ErrColumnTypeMismatch-ColName-ExpectedType-ActualType",
+              "messageStrings": {
+                "issue": {
+                  "text": "Incompatible type. The '{0}' column in the data source you're updating expects a '{1}' type and you're using a '{2}' type."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "You might need to convert the value to the same type, such as converting a date string (e.g., \"12/31/2018\") to a date value or a string to a number."
+                ],
+                "level": "High",
+                "primaryCategory": "formula",
+                "whyFix": ""
+              }
+            },
+            {
+              "id": "app-ErrBadType-ExpectedTypesCSV",
+              "messageStrings": {
+                "issue": {
+                  "text": "Invalid argument type. Expecting one of the following: {0}."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "level": "High",
+                "primaryCategory": "formula",
+                "whyFix": ""
+              }
+            },
+            {
+              "id": "app-SuggestRemoteExecutionHint-OpNotSupportedByService",
+              "messageStrings": {
+                "issue": {
+                  "text": "Delegation warning. The highlighted part of this formula might not work correctly on large data sets. The \"{0}\" operation is not supported by this connector."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "If your data set exceeds the 500 record limit but contains less than 2,000 records, try resetting the limit.",
+                  "Try simplifying the formula.",
+                  "Try moving your data to a different data source."
+                ],
+                "level": "Medium",
+                "primaryCategory": "formula",
+                "whyFix": ""
+              }
+            },
+            {
+              "id": "acc-TabIndexShouldBeDefinedForInteractiveControl",
+              "messageStrings": {
+                "issue": {
+                  "text": "Missing tab stop"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Set TabIndex to 0 or greater to ensure that interactive elements have a tab stop."
+                ],
+                "level": "Medium",
+                "primaryCategory": "accessibility",
+                "whyFix": "People who use the keyboard with your app will not be able to access this element without a tab stop."
+              }
+            },
+            {
+              "id": "app-UnusedVariables",
+              "messageStrings": {
+                "issue": {
+                  "text": "Unused variable"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Remove the unused variable."
+                ],
+                "level": "Medium",
+                "primaryCategory": "performance",
+                "whyFix": "This variable is declared but is not referenced by any control, so it is not needed."
+              }
+            },
+            {
+              "id": "app-CollectDelegatableDataSource",
+              "messageStrings": {
+                "issue": {
+                  "text": "The rows retrieved from the data source may not be complete."
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Limit the data collected from the data source by updating the formula \"ClearCollect(colBakConfig, EhrmAppConfig)\" to include a filtering function, such as 'Filter' or 'Search'."
+                ],
+                "level": "Medium",
+                "primaryCategory": "performance",
+                "whyFix": "Using the 'Collect' function to create a collection directly from a connected data source may not load every row if the data source is too large."
+              }
+            },
+            {
+              "id": "app-CollectingReadOnlyTable",
+              "messageStrings": {
+                "issue": {
+                  "text": "Collection is initialized but never updated"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Replace the Collect or ClearCollect with a named formula on App.Formulas. For example, MyTable = Filter(source, condition). Named formulas are computed when their inputs change and do not carry the tracking cost of a collection."
+                ],
+                "level": "Medium",
+                "primaryCategory": "performance",
+                "whyFix": "Collections are meant to be updated. Power Apps does extra work to keep track of every collection so that anything depending on it stays in sync when the data changes. When the data never changes after it is set, that tracking work is wasted. A named formula gives the same data without the extra cost."
+              }
+            },
+            {
+              "id": "app-ForAllWithMutation",
+              "messageStrings": {
+                "issue": {
+                  "text": "Mutating a collection or data source inside ForAll may trigger excessive rule re-evaluation"
+                }
+              },
+              "properties": {
+                "componentType": "app",
+                "howToFix": [
+                  "Since ForAll returns a table, pass its result as input to the mutation function in a single batched call. For example, replace ForAll(source, Collect(c, { ... })) with Collect(c, ForAll(source, { ... })); the same pattern applies to Patch and Remove. A single batched mutation emits one change notification instead of one per iteration.",
+                  "For trivial per-row updates or deletions against a data source, prefer the delegable UpdateIf or RemoveIf functions called once outside ForAll instead of iterating with ForAll."
+                ],
+                "level": "Medium",
+                "primaryCategory": "performance",
+                "whyFix": "Using Collect, Patch, Remove, or another mutation function inside the body of ForAll mutates the target collection or data source once per iteration. Every control property that depends on that collection or data source re-evaluates on each mutation, which can turn a small loop into thousands of rule evaluations and, for connected data sources, a network request per row."
+              }
+            }
+          ],
+          "version": "1.349"
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

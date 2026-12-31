@@ -1,0 +1,827 @@
+scrHome As screen:
+    ContentLanguage: =""
+    CopilotContext: |-
+        ={ ScreenName: Self.Name }
+    CopilotPromptSuggestions: =[]
+    LoadingSpinnerColor: =RGBA(0, 48, 135, 1)
+    OnVisible: |-
+        =Set(
+            varNavSection,
+            "home"
+        );
+        If(
+            "kyle.coder@va.gov" in Lower(varUserEmail) && varDemoMode = true,
+            Set(
+                varUserRole,
+                "Employee"
+            ),
+            "kyle.coder@va.gov" in Lower(varUserEmail) && varDemoMode = false,
+            Set(
+                varUserRole,
+                LookUp(
+                    EhrmUserRoles,
+                    Lower(User_person.Email) = Lower(varUserEmail)
+                ).UserRole_choice.Value
+            ),
+            Not("kyle.coder@va.gov" in Lower(varUserEmail)) || IsBlankOrError(varDemoMode),
+            Set(
+                varUserRole,
+                LookUp(
+                    EhrmUserRoles,
+                    Lower(User_person.Email) = Lower(varUserEmail)
+                ).UserRole_choice.Value
+            )
+        );
+        Set(
+            varIsOwner,
+            varUserRole = "App Owner"
+        );
+        Set(
+            varIsSuper,
+            varUserRole = "Super User"
+        );
+        Set(
+            varIsExec,
+            varUserRole in [
+                "Executive Leadership",
+                "Executive Support",
+                //"Super User",
+                "App Owner"
+            ]
+        );
+        Set(
+            varIsReporter,
+            varUserRole in [
+                "Service Chief",
+                "Assistant Manager",
+                "Super User",
+                "App Owner"
+            ]
+        );
+        If(
+            varDemoMode = true,
+            ClearCollect(
+                colServices,
+                Table(
+                    {
+                        ServiceKey_text: "SVC-DEMO-01",
+                        Title: "Primary Care (demo)",
+                        ServiceLine_choice: "Clinical"
+                    },
+                    {
+                        ServiceKey_text: "SVC-DEMO-02",
+                        Title: "Pharmacy (demo)",
+                        ServiceLine_choice: "Clinical Support"
+                    },
+                    {
+                        ServiceKey_text: "SVC-DEMO-03",
+                        Title: "Radiology (demo)",
+                        ServiceLine_choice: "Clinical Support"
+                    },
+                    {
+                        ServiceKey_text: "SVC-DEMO-04",
+                        Title: "Mental Health (demo)",
+                        ServiceLine_choice: "Clinical"
+                    },
+                    {
+                        ServiceKey_text: "SVC-DEMO-05",
+                        Title: "Health Information Management (demo)",
+                        ServiceLine_choice: "Administrative"
+                    },
+                    {
+                        ServiceKey_text: "SVC-DEMO-06",
+                        Title: "Surgery (demo)",
+                        ServiceLine_choice: "Clinical"
+                    }
+                )
+            );
+            ClearCollect(
+                colPeriods,
+                Table(
+                    {
+                        PeriodKey_text: "2026-P24",
+                        PeriodLabel_text: "Dec 7 - Dec 20, 2026 (demo)",
+                        PeriodStartDate_date: Date(
+                            2026,
+                            12,
+                            7
+                        ),
+                        DueDate_date: Date(
+                            2026,
+                            12,
+                            21
+                        ),
+                        PeriodStatus_choice: "Closed"
+                    },
+                    {
+                        PeriodKey_text: "2027-P01",
+                        PeriodLabel_text: "Dec 21, 2026 - Jan 4, 2027 (demo)",
+                        PeriodStartDate_date: Date(
+                            2026,
+                            12,
+                            21
+                        ),
+                        DueDate_date: Date(
+                            2027,
+                            1,
+                            4
+                        ),
+                        PeriodStatus_choice: "Open"
+                    },
+                    {
+                        PeriodKey_text: "2027-P02",
+                        PeriodLabel_text: "Jan 5 - Jan 18, 2027 (demo)",
+                        PeriodStartDate_date: Date(
+                            2027,
+                            1,
+                            5
+                        ),
+                        DueDate_date: Date(
+                            2027,
+                            1,
+                            19
+                        ),
+                        PeriodStatus_choice: "Scheduled"
+                    }
+                )
+            );
+            Set(
+                varCurrentPeriod,
+                If(
+                    !IsBlankOrError(colPeriods),
+                    Coalesce(
+                        LookUp(
+                            colPeriods,
+                            PeriodStatus_choice = "Open"
+                        ),
+                        Last(colPeriods)
+                    )
+                )
+            );
+            ClearCollect(
+                colMyServices,
+                FirstN(
+                    colServices,
+                    10
+                )
+            );
+            Set(
+                varSelectedService,
+                First(colMyServices)
+            );
+            ClearCollect(
+                colSubmissions,
+                Table(
+                    {
+                        SubmissionKey_text: "2027-P01|SVC-DEMO-01",
+                        PeriodKey_text: "2027-P01",
+                        ServiceKey_text: "SVC-DEMO-01",
+                        ServiceName_text: "Primary Care (demo)",
+                        SubmissionStatus_choice: "Draft",
+                        OverallRag_choice: "Not Rated",
+                        PercentYes_num: 0,
+                        SubmittedDateTime_dt: Blank(),
+                        SbarRequired_bool: false
+                    },
+                    {
+                        SubmissionKey_text: "2027-P01|SVC-DEMO-02",
+                        PeriodKey_text: "2027-P01",
+                        ServiceKey_text: "SVC-DEMO-02",
+                        ServiceName_text: "Pharmacy (demo)",
+                        SubmissionStatus_choice: "Not Started",
+                        OverallRag_choice: "Not Rated",
+                        PercentYes_num: 0,
+                        SubmittedDateTime_dt: Blank(),
+                        SbarRequired_bool: false
+                    },
+                    {
+                        SubmissionKey_text: "2027-P01|SVC-DEMO-03",
+                        PeriodKey_text: "2027-P01",
+                        ServiceKey_text: "SVC-DEMO-03",
+                        ServiceName_text: "Radiology (demo)",
+                        SubmissionStatus_choice: "Submitted",
+                        OverallRag_choice: "Green",
+                        PercentYes_num: 89,
+                        SubmittedDateTime_dt: DateTime(
+                            2026,
+                            12,
+                            28,
+                            14,
+                            5,
+                            0
+                        ),
+                        SbarRequired_bool: false
+                    },
+                    {
+                        SubmissionKey_text: "2027-P01|SVC-DEMO-04",
+                        PeriodKey_text: "2027-P01",
+                        ServiceKey_text: "SVC-DEMO-04",
+                        ServiceName_text: "Mental Health (demo)",
+                        SubmissionStatus_choice: "Submitted",
+                        OverallRag_choice: "Yellow",
+                        PercentYes_num: 67,
+                        SubmittedDateTime_dt: DateTime(
+                            2026,
+                            12,
+                            29,
+                            9,
+                            40,
+                            0
+                        ),
+                        SbarRequired_bool: false
+                    },
+                    {
+                        SubmissionKey_text: "2027-P01|SVC-DEMO-05",
+                        PeriodKey_text: "2027-P01",
+                        ServiceKey_text: "SVC-DEMO-05",
+                        ServiceName_text: "Health Information Management (demo)",
+                        SubmissionStatus_choice: "Submitted",
+                        OverallRag_choice: "Red",
+                        PercentYes_num: 44,
+                        SubmittedDateTime_dt: DateTime(
+                            2026,
+                            12,
+                            29,
+                            16,
+                            20,
+                            0
+                        ),
+                        SbarRequired_bool: true
+                    },
+                    {
+                        SubmissionKey_text: "2027-P01|SVC-DEMO-06",
+                        PeriodKey_text: "2027-P01",
+                        ServiceKey_text: "SVC-DEMO-06",
+                        ServiceName_text: "Surgery (demo)",
+                        SubmissionStatus_choice: "Not Started",
+                        OverallRag_choice: "Not Rated",
+                        PercentYes_num: 0,
+                        SubmittedDateTime_dt: Blank(),
+                        SbarRequired_bool: false
+                    }
+                )
+            );
+            ClearCollect(
+                colSbarReports,
+                Table(
+                    {
+                        SbarKey_text: "SBAR-DEMO-001",
+                        ServiceKey_text: "SVC-DEMO-05",
+                        ServiceName_text: "Health Information Management (demo)",
+                        PeriodKey_text: "2027-P01",
+                        TriggerSource_choice: "Workflow Critical Risk",
+                        Severity_choice: "High",
+                        SbarStatus_choice: "Submitted",
+                        Situation_mtext: "Scanning backlog will not be cleared before go-live.",
+                        Background_mtext: "Two scanning positions are vacant.",
+                        Assessment_mtext: "Records may be incomplete in the new EHR on day one.",
+                        Recommendation_mtext: "Approve temporary overtime for scanning staff.",
+                        SubmittedDateTime_dt: DateTime(
+                            2026,
+                            12,
+                            29,
+                            16,
+                            25,
+                            0
+                        )
+                    }
+                )
+            );
+            ClearCollect(
+                colWorkflowChanges,
+                Table(
+                    {
+                        WorkflowKey_text: "SVC-DEMO-01|WF-01",
+                        ServiceKey_text: "SVC-DEMO-01",
+                        WorkflowNumber_num: 1,
+                        WorkflowArea_choice: "Scheduling",
+                        CurrentWorkflow_mtext: "Clerks book follow-ups in CPRS from paper RTC slips.",
+                        FederalEhrWorkflow_mtext: "Providers place RTC orders that drop into a scheduling worklist.",
+                        Rating_choice: "Mitigation Required",
+                        OwnerName_text: "Clinic supervisor (demo)",
+                        DueDate_date: Date(
+                            2027,
+                            1,
+                            15
+                        ),
+                        WorkflowStatus_choice: "In Progress"
+                    },
+                    {
+                        WorkflowKey_text: "SVC-DEMO-01|WF-02",
+                        ServiceKey_text: "SVC-DEMO-01",
+                        WorkflowNumber_num: 2,
+                        WorkflowArea_choice: "Pools and Worklists",
+                        CurrentWorkflow_mtext: "Nurses triage messages from a shared Outlook inbox.",
+                        FederalEhrWorkflow_mtext: "Messages route to a named message pool with an assigned owner.",
+                        Rating_choice: "Ready",
+                        OwnerName_text: "Nurse manager (demo)",
+                        DueDate_date: Date(
+                            2027,
+                            1,
+                            4
+                        ),
+                        WorkflowStatus_choice: "Ready"
+                    }
+                )
+            ),
+            varDemoMode <> true,
+            ClearCollect(
+                colMyServices,
+                FirstN(
+                    colServices,
+                    3
+                )
+            );
+            Set(
+                varCurrentPeriod,
+                Coalesce(
+                    LookUp(
+                        EhrmReportingPeriods,
+                        PeriodStatus_choice.Value = "Open"
+                    ),
+                    Last(EhrmReportingPeriods)
+                )
+            )
+        );
+
+    ScreenContainer1 As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Width: =Parent.Width
+        ZIndex: =1
+
+        HeaderContainer1 As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(0, 48, 135, 1)
+            FillPortions: =0
+            Height: =64
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =8
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =1
+
+            lblHomeTitle As modernText:
+                AccessibleLabel: ="578 EHRM Readiness Tracker"
+                BorderStyle: =""
+                Color: =RGBA(255, 255, 255, 1)
+                FillPortions: =1
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingBottom: =0
+                PaddingLeft: =8
+                PaddingRight: =8
+                PaddingTop: =0
+                Size: =22
+                Text: ="578 EHRM Readiness Tracker"
+                Wrap: =false
+                ZIndex: =1
+
+            lblHomeUser As modernText:
+                AccessibleLabel: ="Signed in as " & User().FullName
+                Align: =Align.Right
+                BorderStyle: =""
+                Color: =RGBA(255, 255, 255, 1)
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: |-
+                    =If(
+                        "kyle.coder@va.gov" in Lower(User().Email),
+                        Navigate(scrAdmin),
+                        Navigate(scrHome)
+                    )
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =8
+                PaddingTop: =0
+                Size: =13
+                Text: |-
+                    ="Signed in as: " & varUserName & " | App Role: " & varUserRole
+                Width: =300
+                Wrap: =false
+                ZIndex: =2
+
+            lblHomeVersion As modernText:
+                AccessibleLabel: ="App version " & varAppVersion
+                Align: =Align.Right
+                BorderStyle: =""
+                Color: =RGBA(220, 228, 240, 1)
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =8
+                PaddingTop: =0
+                Size: =12
+                Text: ="v" & varAppVersion
+                Width: =90
+                Wrap: =false
+                ZIndex: =3
+
+        conHomeNav As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =52
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =8
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            LayoutOverflowX: =LayoutOverflow.Scroll
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =2
+
+            btnHomeNavHome As modernButton:
+                AccessibleLabel: ="Go to the home screen"
+                Appearance: =If(varNavSection = "home", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Set(varNavSection, "home")
+                Size: =0
+                Text: ="Home"
+                Tooltip: ="Go to the home screen"
+                Width: =170
+                ZIndex: =1
+
+            btnHomeNavCheckIn As modernButton:
+                AccessibleLabel: ="Open your twice-monthly readiness check-in"
+                Appearance: =If(varNavSection = "checkIn", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrCheckIn, ScreenTransition.None)
+                Size: =0
+                Text: ="My check-in"
+                Tooltip: ="Open your twice-monthly readiness check-in"
+                Visible: =varIsReporter
+                Width: =170
+                ZIndex: =2
+
+            btnHomeNavSbar As modernButton:
+                AccessibleLabel: ="Open SBAR barrier escalations"
+                Appearance: =If(varNavSection = "sbar", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrSbar, ScreenTransition.None)
+                Size: =0
+                Text: ="SBAR escalations"
+                Tooltip: ="Open SBAR barrier escalations"
+                Visible: =varIsReporter || varIsExec
+                Width: =170
+                ZIndex: =3
+
+            btnHomeNavOversight As modernButton:
+                AccessibleLabel: ="Open the facility-wide oversight view"
+                Appearance: =If(varNavSection = "oversight", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrOversight, ScreenTransition.None)
+                Size: =0
+                Text: ="Executive oversight"
+                Tooltip: ="Open the facility-wide oversight view"
+                Visible: =varIsExec
+                Width: =170
+                ZIndex: =4
+
+            btnHomeNavAdmin As modernButton:
+                AccessibleLabel: ="Open app administration"
+                Appearance: =If(varNavSection = "admin", ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrAdmin, ScreenTransition.None)
+                Size: =0
+                Text: ="Admin"
+                Tooltip: ="Open app administration"
+                Visible: =varIsOwner || varIsSuper || varDemoMode
+                Width: =170
+                ZIndex: =5
+
+            btnHomeNavHelp As modernButton:
+                AccessibleLabel: ="Open help and information about this app"
+                Appearance: =ButtonAppearance.Secondary
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrHelp, ScreenTransition.None)
+                Size: =0
+                Text: ="Help"
+                Tooltip: ="Open help and information about this app"
+                Width: =110
+                ZIndex: =6
+
+        conHomeBanner As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(255, 244, 206, 1)
+            FillPortions: =0
+            Height: =56
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =3
+
+            lblHomeBanner As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(50, 49, 48, 1)
+                FillPortions: =1
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingBottom: =0
+                PaddingLeft: =8
+                PaddingRight: =8
+                PaddingTop: =0
+                Size: =14
+                Text: |-
+                    =With(
+                        {daysLeft: DateDiff(Today(), Coalesce(varGoLiveDate, Date(2027, 1, 4)), TimeUnit.Days)},
+                        If(
+                            daysLeft > 1, Text(daysLeft) & " days until the first check-in and Federal EHR go-live on Monday, January 4, 2027.",
+                            daysLeft = 1, "Tomorrow is the first check-in and Federal EHR go-live (Monday, January 4, 2027).",
+                            daysLeft = 0, "Today is the first check-in and Federal EHR go-live.",
+                            "Federal EHR went live on Monday, January 4, 2027 (" & Text(-daysLeft) & " days ago)."
+                        )
+                    ) & " Current reporting period: " & varCurrentPeriod.PeriodLabel_text & "."
+                ZIndex: =1
+
+        MainContainer1 As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(255, 255, 255, 1)
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =8
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =4
+
+            lblHomeWelcome As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =36
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =18
+                Text: ="Welcome, " & User().FullName
+                Wrap: =false
+                ZIndex: =1
+
+            lblHomeIntro As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(50, 49, 48, 1)
+                Font: =""
+                Height: =72
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =0
+                PaddingTop: =0
+                Size: =14
+                Text: ="Service chiefs attest twice a month to their service's Federal EHR go-live readiness, covering the 19 checklist items and the Workflow Change Plan. Barriers are escalated with an SBAR."
+                ZIndex: =2
+
+            lblHomeMyServicesTitle As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(0, 48, 135, 1)
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =16
+                Text: ="My services this period"
+                ZIndex: =3
+
+            galHomeMyServices As gallery.galleryVertical:
+                '#CopilotOverlayLabel': ="Filtered"
+                AccessibleLabel: ="My services this period"
+                BorderColor: =App.Theme.Colors.Darker40
+                DelayItemLoading: =true
+                Fill: =RGBA(255, 255, 255, 1)
+                ItemAccessibleLabel: =ThisItem.Title
+                Items: =colMyServices
+                Layout: =Layout.Vertical
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =120
+                LayoutMinWidth: =320
+                LoadingSpinner: =LoadingSpinner.Data
+                Selectable: =false
+                TemplatePadding: =2
+                TemplateSize: =56
+                ZIndex: =4
+
+                lblHomeRowService As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Color: =RGBA(50, 49, 48, 1)
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =28
+                    Size: =14
+                    Text: =ThisItem.Title
+                    Width: =Parent.TemplateWidth * 0.34
+                    Wrap: =false
+                    X: =12
+                    Y: =12
+                    ZIndex: =1
+
+                lblHomeRowStatus As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Color: =RGBA(96, 94, 92, 1)
+                    Font: =""
+                    Height: =28
+                    Size: =13
+                    Text: |-
+                        =With(
+                            {locSub: LookUp(colSubmissions, ServiceKey_text = ThisItem.ServiceKey_text && PeriodKey_text = varCurrentPeriod.PeriodKey_text)},
+                            If(
+                                IsBlank(locSub),
+                                "Not started",
+                                locSub.SubmissionStatus_choice & If(IsBlank(locSub.OverallRag_choice) || locSub.OverallRag_choice = "Not Rated", "", " - " & locSub.OverallRag_choice)
+                            )
+                        )
+                    Width: =Parent.TemplateWidth * 0.34
+                    Wrap: =false
+                    X: =Parent.TemplateWidth * 0.38
+                    Y: =12
+                    ZIndex: =2
+
+                btnHomeRowOpen As modernButton:
+                    AccessibleLabel: ="Open check-in for " & ThisItem.Title
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =36
+                    OnSelect: |-
+                        =If(
+                            ThisItem.ServiceKey_text <> varSelectedService.ServiceKey_text,
+                            Set(varSelectedService, ThisItem);
+                            ClearCollect(colResponses, ForAll(colCatalog, {ItemKey_text: ThisRecord.ItemKey_text, ResponseValue_choice: "", NumericValue_num: If(false, 0), StatusNotes_mtext: ""}))
+                        );
+                        Navigate(scrCheckIn, ScreenTransition.None)
+                    Size: =0
+                    Text: ="Open check-in"
+                    Visible: =varIsReporter
+                    Width: =150
+                    X: =Parent.TemplateWidth - Self.Width - 16
+                    Y: =8
+                    ZIndex: =3
+
+        FooterContainer1 As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =44
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =5
+
+            lblHomeFooter As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(96, 94, 92, 1)
+                FillPortions: =1
+                Font: =""
+                Height: =28
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingBottom: =0
+                PaddingLeft: =8
+                PaddingRight: =8
+                PaddingTop: =0
+                Size: =11
+                Text: ="Edward Hines Jr. VA Hospital - Federal EHR go-live readiness tracker"
+                Wrap: =false
+                ZIndex: =1
+

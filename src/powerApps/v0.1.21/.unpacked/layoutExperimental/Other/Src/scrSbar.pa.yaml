@@ -1,0 +1,352 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrSbar:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 48, 135, 1)
+      OnVisible: =Set(varNavSection, "sbar")
+    Children:
+      - conSbarRoot:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - conSbarHeader:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0, 48, 135, 1)
+                  FillPortions: =0
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - btnSbarBack:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Back to the home screen"
+                        Appearance: =ButtonAppearance.Secondary
+                        Height: =36
+                        Layout: =ButtonLayout.TextOnly
+                        OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                        Text: ="Back"
+                        Width: =90
+                  - lblSbarTitle:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Color: =RGBA(255, 255, 255, 1)
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        PaddingLeft: =8
+                        Size: =20
+                        Text: ="SBAR barrier escalations"
+                        Wrap: =false
+                  - lblSbarVersion:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AccessibleLabel: ="App version " & varAppVersion
+                        Align: =Align.Right
+                        Color: =RGBA(220, 228, 240, 1)
+                        Height: =40
+                        PaddingRight: =8
+                        Size: =12
+                        Text: ="v" & varAppVersion
+                        Width: =90
+                        Wrap: =false
+            - conSbarBody:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                Children:
+                  - conSbarForm:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =3
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        PaddingBottom: =12
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        PaddingTop: =12
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - lblSbarServiceCap:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AutoHeight: =true
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              Size: =16
+                              Text: ="Service"
+                        - drpSbarService:
+                            Control: ModernDropdown@1.0.4
+                            Properties:
+                              AccessibleLabel: ="Service"
+                              Default: |-
+                                =If(
+                                    IsBlankOrError(varSelectedService),
+                                    Choices(EhrmServices.ServiceLine_choice),
+                                    varSelectedService
+                                )
+                              Height: =36
+                              ItemDisplayText: =ThisItem.Title
+                              Items: |-
+                                =If(
+                                    IsBlank(colMyServices),
+                                    Choices(EhrmServices.ServiceLine_choice),
+                                    colMyServices
+                                )
+                        - lblSbarSeverityCap:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AutoHeight: =true
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              Size: =16
+                              Text: ="Severity"
+                        - drpSbarSeverity:
+                            Control: ModernDropdown@1.0.4
+                            Properties:
+                              AccessibleLabel: ="Severity"
+                              Default: |-
+                                ={Value: "High"}
+                              Height: =36
+                              ItemDisplayText: =ThisItem.Value
+                              Items: =["Moderate", "High", "Showstopper"]
+                        - lblSbarSituationCap:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AutoHeight: =true
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              Size: =16
+                              Text: ="Situation - what is the barrier?"
+                        - txtSbarSituation:
+                            Control: ModernTextInput@1.1.4
+                            Properties:
+                              AccessibleLabel: ="Situation"
+                              Height: =64
+                              Placeholder: ="Describe the barrier (no patient information)"
+                              Type: =TextInputType.Multiline
+                        - lblSbarBackgroundCap:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AutoHeight: =true
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              Size: =16
+                              Text: ="Background - what led to it?"
+                        - txtSbarBackground:
+                            Control: ModernTextInput@1.1.4
+                            Properties:
+                              AccessibleLabel: ="Background"
+                              Height: =64
+                              Placeholder: ="Relevant context"
+                              Type: =TextInputType.Multiline
+                        - lblSbarAssessmentCap:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AutoHeight: =true
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              Size: =16
+                              Text: ="Assessment - what is the risk at go-live?"
+                        - txtSbarAssessment:
+                            Control: ModernTextInput@1.1.4
+                            Properties:
+                              AccessibleLabel: ="Assessment"
+                              Height: =64
+                              Placeholder: ="Impact if unresolved"
+                              Type: =TextInputType.Multiline
+                        - lblSbarRecommendationCap:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AutoHeight: =true
+                              FontWeight: =FontWeight.Semibold
+                              Height: =20
+                              Size: =16
+                              Text: ="Recommendation - what are you asking for?"
+                        - txtSbarRecommendation:
+                            Control: ModernTextInput@1.1.4
+                            Properties:
+                              AccessibleLabel: ="Recommendation"
+                              Height: =64
+                              Placeholder: ="Requested action or decision"
+                              Type: =TextInputType.Multiline
+                        - btnSbarSubmit:
+                            Control: ModernButton@1.0.0
+                            Properties:
+                              AccessibleLabel: ="Submit this SBAR"
+                              DisplayMode: =If(IsBlank(Trim(txtSbarSituation.Text)) || IsBlank(Trim(txtSbarBackground.Text)) || IsBlank(Trim(txtSbarAssessment.Text)) || IsBlank(Trim(txtSbarRecommendation.Text)), DisplayMode.Disabled, DisplayMode.Edit)
+                              Height: =36
+                              Layout: =ButtonLayout.TextOnly
+                              OnSelect: |-
+                                =Collect(
+                                    colSbarReports,
+                                    {
+                                        SbarKey_text: "SBAR-DEMO-" & Text(CountRows(colSbarReports) + 1, "000"),
+                                        ServiceKey_text: drpSbarService.Selected.ServiceKey_text,
+                                        ServiceName_text: drpSbarService.Selected.Title,
+                                        PeriodKey_text: varCurrentPeriod.PeriodKey_text,
+                                        TriggerSource_choice: "Manual",
+                                        Severity_choice: drpSbarSeverity.Selected.Value,
+                                        SbarStatus_choice: "Submitted",
+                                        Situation_mtext: Trim(txtSbarSituation.Text),
+                                        Background_mtext: Trim(txtSbarBackground.Text),
+                                        Assessment_mtext: Trim(txtSbarAssessment.Text),
+                                        Recommendation_mtext: Trim(txtSbarRecommendation.Text),
+                                        SubmittedDateTime_dt: Now()
+                                    }
+                                );
+                                Reset(txtSbarSituation);
+                                Reset(txtSbarBackground);
+                                Reset(txtSbarAssessment);
+                                Reset(txtSbarRecommendation);
+                                Notify("SBAR submitted (demo data).", NotificationType.Success)
+                              Text: ="Submit SBAR"
+                  - conSbarList:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =2
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =12
+                        PaddingLeft: =12
+                        PaddingRight: =12
+                        PaddingTop: =12
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - lblSbarListTitle:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AutoHeight: =true
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              Text: ="Escalations on file (" & CountRows(colSbarReports) & ")"
+                        - galSbarReports:
+                            Control: Gallery@2.15.0
+                            Variant: Vertical
+                            Properties:
+                              AccessibleLabel: ="SBAR escalations on file"
+                              ItemAccessibleLabel: =ThisItem.ServiceName_text & " " & ThisItem.Severity_choice
+                              Items: |-
+                                =SortByColumns(EhrmSbarReports,"field_1", SortOrder.Ascending)
+                                /*If(
+                                    !IsBlankOrError(colSbarReports),
+                                    SortByColumns(colSbarReports, "SubmittedDateTime_dt", SortOrder.Descending),
+                                    Filter(
+                                        SortByColumns(EhrmSbarReports,"field_1", SortOrder.Ascending),
+                                        ThisRecord.'Created By'.Email = varUserEmail
+                                    )
+                                )*/
+                              Selectable: =false
+                              TemplatePadding: =2
+                              TemplateSize: =92
+                            Children:
+                              - Rectangle3:
+                                  Control: Rectangle@2.3.0
+                                  Properties:
+                                    BorderColor: =RGBA(9, 33, 98, 1)
+                                    BorderThickness: =3
+                                    DisabledFill: =RGBA(161, 159, 157, 1)
+                                    Fill: =RGBA(230, 230, 230, 0.51)
+                                    FocusedBorderThickness: =4
+                                    Height: =Parent.TemplateHeight - 4
+                                    HoverFill: =RGBA(0, 120, 212, 1)
+                                    OnSelect: =Select(Parent)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    Width: =Parent.TemplateWidth - 15
+                                    X: =2
+                                    Y: =2
+                              - lblSbarRowTitle:
+                                  Control: ModernText@1.0.2
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AutoHeight: =true
+                                    Color: =RGBA(0, 48, 135, 1)
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =22
+                                    Size: =13
+                                    Text: |+
+                                      =ThisItem.ServiceName_text & " (" &  ThisItem.ServiceKey_text & ")"
+                                    Width: =Parent.TemplateWidth - 16
+                                    Wrap: =false
+                                    X: =2
+                              - lblSbarRowMeta:
+                                  Control: ModernText@1.0.2
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AutoHeight: =true
+                                    Color: =If(ThisItem.Severity_choice.Value = "Showstopper", RGBA(164, 38, 44, 1), RGBA(138, 90, 0, 1))
+                                    Height: =22
+                                    Size: =12
+                                    Text: |-
+                                      =ThisItem.Title & " (" & ThisItem.Severity_choice.Value & ")   |   Submitted By: " & ThisItem.SubmittedByName_text
+                                    Width: =Parent.TemplateWidth - 16
+                                    Wrap: =false
+                                    X: =lblSbarRowTitle.X
+                                    Y: =lblSbarRowTitle.Y + lblSbarRowTitle.Height
+                              - lblSbarRowSituation:
+                                  Control: ModernText@1.0.2
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AutoHeight: =true
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Height: =34
+                                    Size: =12
+                                    Text: |-
+                                      ="Status: " & ThisItem.SbarStatus_choice.Value & " | " & ThisItem.Recommendation_mtext
+                                    Width: =Parent.TemplateWidth - 16
+                                    X: =lblSbarRowMeta.X
+                                    Y: =lblSbarRowMeta.Y + lblSbarRowMeta.Height

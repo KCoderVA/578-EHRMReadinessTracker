@@ -1,0 +1,501 @@
+scrWorkflowPlan As screen:
+    ContentLanguage: =""
+    CopilotContext: |-
+        ={ ScreenName: Self.Name }
+    CopilotPromptSuggestions: =[]
+    LoadingSpinnerColor: =RGBA(0, 48, 135, 1)
+    OnVisible: =Set(varNavSection, "checkIn")
+
+    conWfpRoot As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Width: =Parent.Width
+        ZIndex: =1
+
+        conWfpHeader As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(0, 48, 135, 1)
+            FillPortions: =0
+            Height: =64
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =8
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =1
+
+            btnWfpBack As modernButton:
+                AccessibleLabel: ="Back to my check-in"
+                Appearance: =ButtonAppearance.Secondary
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrCheckIn, ScreenTransition.None)
+                Size: =0
+                Text: ="Back"
+                Width: =90
+                ZIndex: =1
+
+            lblWfpTitle As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(255, 255, 255, 1)
+                FillPortions: =1
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingLeft: =8
+                Size: =20
+                Text: ="Workflow Change Plan"
+                Wrap: =false
+                ZIndex: =2
+
+            lblWfpVersion As modernText:
+                AccessibleLabel: ="App version " & varAppVersion
+                Align: =Align.Right
+                BorderStyle: =""
+                Color: =RGBA(220, 228, 240, 1)
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingRight: =8
+                Size: =12
+                Text: ="v" & varAppVersion
+                Width: =90
+                Wrap: =false
+                ZIndex: =3
+
+        conWfpBody As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =12
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            ZIndex: =2
+
+            conWfpForm As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(255, 255, 255, 1)
+                FillPortions: =2
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGap: =6
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                LayoutOverflowY: =LayoutOverflow.Scroll
+                PaddingBottom: =12
+                PaddingLeft: =12
+                PaddingRight: =12
+                PaddingTop: =12
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
+                ZIndex: =1
+
+                lblWfpServiceCap As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =20
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =12
+                    Text: ="Service"
+                    ZIndex: =1
+
+                drpWfpService As modernDropdown:
+                    AccessibleLabel: ="Service"
+                    Appearance: =Appearance.FilledDarker
+                    BorderStyle: =""
+                    Default: =varSelectedService
+                    Font: =""
+                    Height: =36
+                    ItemDisplayText: =ThisItem.Title
+                    Items: =colMyServices
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Required: =false
+                    ValidationState: =ValidationState.None
+                    ZIndex: =2
+
+                lblWfpAreaCap As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =20
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =12
+                    Text: ="Workflow area"
+                    ZIndex: =3
+
+                drpWfpArea As modernDropdown:
+                    AccessibleLabel: ="Workflow area"
+                    Appearance: =Appearance.FilledDarker
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =36
+                    ItemDisplayText: =ThisItem.Value
+                    Items: =["Scheduling", "Clinical Documentation", "Orders and Results", "Pharmacy", "Referrals and Consults", "Pools and Worklists", "Patient Communication", "Staffing and Roles", "Other"]
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Required: =false
+                    ValidationState: =ValidationState.None
+                    ZIndex: =4
+
+                lblWfpCurrentCap As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =20
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =12
+                    Text: ="Current workflow - what stops?"
+                    ZIndex: =5
+
+                txtWfpCurrent As modernTextInput:
+                    AccessibleLabel: ="Current workflow"
+                    Appearance: =Appearance.FilledDarker
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =64
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Placeholder: ="How it is done today (no patient information)"
+                    Required: =false
+                    TriggerOutput: =TriggerOutput.Keypress
+                    Type: =TextInputType.Multiline
+                    ValidationState: =ValidationState.None
+                    ZIndex: =6
+
+                lblWfpFutureCap As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =20
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =12
+                    Text: ="Federal EHR workflow - what starts?"
+                    ZIndex: =7
+
+                txtWfpFuture As modernTextInput:
+                    AccessibleLabel: ="Federal EHR workflow"
+                    Appearance: =Appearance.FilledDarker
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =64
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Placeholder: ="How it will be done after go-live"
+                    Required: =false
+                    TriggerOutput: =TriggerOutput.Keypress
+                    Type: =TextInputType.Multiline
+                    ValidationState: =ValidationState.None
+                    ZIndex: =8
+
+                lblWfpRatingCap As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =20
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =12
+                    Text: ="Readiness rating"
+                    ZIndex: =9
+
+                drpWfpRating As modernDropdown:
+                    AccessibleLabel: ="Readiness rating"
+                    Appearance: =Appearance.FilledDarker
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =36
+                    ItemDisplayText: =ThisItem.Value
+                    Items: =["Ready", "Mitigation Required", "Critical Risk"]
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Required: =false
+                    ValidationState: =ValidationState.None
+                    ZIndex: =10
+
+                lblWfpOwnerCap As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =20
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =12
+                    Text: ="Owner"
+                    ZIndex: =11
+
+                txtWfpOwner As modernTextInput:
+                    AccessibleLabel: ="Owner"
+                    Appearance: =Appearance.FilledDarker
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =36
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Placeholder: ="Role or person responsible"
+                    Required: =false
+                    TriggerOutput: =TriggerOutput.Keypress
+                    ValidationState: =ValidationState.None
+                    ZIndex: =12
+
+                lblWfpDueCap As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =20
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =12
+                    Text: ="Due date"
+                    ZIndex: =13
+
+                dteWfpDue As modernDatePicker:
+                    AccessibleLabel: ="Due date"
+                    Appearance: =Appearance.FilledDarker
+                    DefaultDate: =Date(2027, 1, 4)
+                    Height: =36
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Placeholder: ="Select a date"
+                    ValidationState: =ValidationState.None
+                    ZIndex: =14
+
+                btnWfpAdd As modernButton:
+                    AccessibleLabel: ="Add this workflow to the plan"
+                    BorderStyle: =""
+                    DisplayMode: =If(IsBlank(Trim(txtWfpCurrent.Text)) || IsBlank(Trim(txtWfpFuture.Text)), DisplayMode.Disabled, DisplayMode.Edit)
+                    Font: =""
+                    Height: =36
+                    Layout: =ButtonLayout.TextOnly
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    OnSelect: |-
+                        =With(
+                            {locNum: Coalesce(Max(Filter(colWorkflowChanges, ServiceKey_text = drpWfpService.Selected.ServiceKey_text), WorkflowNumber_num), 0) + 1},
+                            Collect(
+                                colWorkflowChanges,
+                                {
+                                    WorkflowKey_text: drpWfpService.Selected.ServiceKey_text & "|WF-" & Text(locNum, "00"),
+                                    ServiceKey_text: drpWfpService.Selected.ServiceKey_text,
+                                    WorkflowNumber_num: locNum,
+                                    WorkflowArea_choice: drpWfpArea.Selected.Value,
+                                    CurrentWorkflow_mtext: Trim(txtWfpCurrent.Text),
+                                    FederalEhrWorkflow_mtext: Trim(txtWfpFuture.Text),
+                                    Rating_choice: drpWfpRating.Selected.Value,
+                                    OwnerName_text: Trim(txtWfpOwner.Text),
+                                    DueDate_date: dteWfpDue.SelectedDate,
+                                    WorkflowStatus_choice: If(drpWfpRating.Selected.Value = "Ready", "Ready", "In Progress")
+                                }
+                            )
+                        );
+                        Reset(txtWfpCurrent);
+                        Reset(txtWfpFuture);
+                        Reset(txtWfpOwner);
+                        Notify("Workflow added to the plan (demo data)." & If(drpWfpRating.Selected.Value = "Critical Risk", " A Critical Risk rating requires an SBAR.", ""), NotificationType.Success)
+                    Size: =0
+                    Text: ="Add to plan"
+                    ZIndex: =15
+
+            conWfpList As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(255, 255, 255, 1)
+                FillPortions: =3
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGap: =8
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                PaddingBottom: =12
+                PaddingLeft: =12
+                PaddingRight: =12
+                PaddingTop: =12
+                RadiusBottomLeft: =8
+                RadiusBottomRight: =8
+                RadiusTopLeft: =8
+                RadiusTopRight: =8
+                ZIndex: =2
+
+                lblWfpSummary As modernText:
+                    AccessibleLabel: =Self.Text
+                    BorderStyle: =""
+                    Font: =""
+                    FontWeight: =FontWeight.Semibold
+                    Height: =28
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Text: |-
+                        =With(
+                            {locRows: Filter(colWorkflowChanges, ServiceKey_text = drpWfpService.Selected.ServiceKey_text)},
+                            "Workflows: " & CountRows(locRows) & "  |  Ready: " & CountRows(Filter(locRows, Rating_choice = "Ready")) & "  |  Mitigation: " & CountRows(Filter(locRows, Rating_choice = "Mitigation Required")) & "  |  Critical: " & CountRows(Filter(locRows, Rating_choice = "Critical Risk"))
+                        )
+                    ZIndex: =1
+
+                galWfpRows As gallery.galleryVertical:
+                    '#CopilotOverlayLabel': ="Filtered"
+                    AccessibleLabel: ="Workflow changes for this service"
+                    BorderColor: =App.Theme.Colors.Darker40
+                    DelayItemLoading: =true
+                    ItemAccessibleLabel: =ThisItem.WorkflowArea_choice & " " & ThisItem.Rating_choice
+                    Items: =Sort(Filter(colWorkflowChanges, ServiceKey_text = drpWfpService.Selected.ServiceKey_text), WorkflowNumber_num, SortOrder.Ascending)
+                    Layout: =Layout.Vertical
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =287
+                    LayoutMinWidth: =320
+                    LoadingSpinner: =LoadingSpinner.Data
+                    Selectable: =false
+                    TemplatePadding: =2
+                    TemplateSize: =132
+                    ZIndex: =2
+
+                    lblWfpRowTitle As modernText:
+                        AccessibleLabel: =Self.Text
+                        BorderStyle: =""
+                        Color: =RGBA(0, 48, 135, 1)
+                        Font: =""
+                        FontWeight: =FontWeight.Bold
+                        Height: =22
+                        Size: =13
+                        Text: =ThisItem.WorkflowNumber_num & ". " & ThisItem.WorkflowArea_choice
+                        Width: =Parent.TemplateWidth - 148
+                        Wrap: =false
+                        X: =8
+                        Y: =6
+                        ZIndex: =1
+
+                    lblWfpRowMeta As modernText:
+                        AccessibleLabel: =Self.Text
+                        BorderStyle: =""
+                        Color: =Switch(ThisItem.Rating_choice, "Ready", RGBA(16, 124, 16, 1), "Critical Risk", RGBA(164, 38, 44, 1), RGBA(138, 90, 0, 1))
+                        Font: =""
+                        Height: =22
+                        Size: =12
+                        Text: =ThisItem.Rating_choice & "  |  " & ThisItem.OwnerName_text & "  |  due " & Text(ThisItem.DueDate_date, "mmm d, yyyy")
+                        Width: =Parent.TemplateWidth - 148
+                        Wrap: =false
+                        X: =8
+                        Y: =30
+                        ZIndex: =2
+
+                    lblWfpRowCurrent As modernText:
+                        AccessibleLabel: =Self.Text
+                        BorderStyle: =""
+                        Color: =RGBA(50, 49, 48, 1)
+                        Font: =""
+                        Height: =34
+                        Size: =12
+                        Text: |-
+                            ="Stops: " & ThisItem.CurrentWorkflow_mtext
+                        Width: =Parent.TemplateWidth - 16
+                        X: =8
+                        Y: =56
+                        ZIndex: =3
+
+                    lblWfpRowFuture As modernText:
+                        AccessibleLabel: =Self.Text
+                        BorderStyle: =""
+                        Color: =RGBA(50, 49, 48, 1)
+                        Font: =""
+                        Height: =34
+                        Size: =12
+                        Text: |-
+                            ="Starts: " & ThisItem.FederalEhrWorkflow_mtext
+                        Width: =Parent.TemplateWidth - 16
+                        X: =8
+                        Y: =92
+                        ZIndex: =4
+
+                    btnWfpRowReady As modernButton:
+                        AccessibleLabel: |-
+                            ="Mark ready: " & ThisItem.WorkflowArea_choice
+                        Appearance: =ButtonAppearance.Secondary
+                        BorderStyle: =""
+                        Font: =""
+                        Layout: =ButtonLayout.TextOnly
+                        OnSelect: |-
+                            =UpdateIf(colWorkflowChanges, WorkflowKey_text = ThisItem.WorkflowKey_text, {Rating_choice: "Ready", WorkflowStatus_choice: "Ready"})
+                        Size: =0
+                        Text: ="Mark ready"
+                        Visible: =ThisItem.Rating_choice <> "Ready"
+                        Width: =124
+                        X: =Parent.TemplateWidth - Self.Width - 12
+                        Y: =10
+                        ZIndex: =5
+

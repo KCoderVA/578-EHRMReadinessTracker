@@ -245,9 +245,13 @@ if (-not $SkipSensitiveScan) {
         if ($f.Rel -eq 'LICENSE') { continue }
         if ($scanExtensions -notcontains [System.IO.Path]::GetExtension($f.Full).ToLowerInvariant()) { continue }
         $lines = (Read-TextFile -Path $f.Full) -split "`r?`n"
+        # D-015: the owner's own address is allowed in these generated canvas sources only.
+        $ownerEmailAllowed = $f.Rel -match '^src/powerApps/v0\.1\.21/\.unpacked/.+/(scrHome|scrAdmin)\.(pa|fx)\.yaml$'
         for ($n = 0; $n -lt $lines.Count; $n++) {
             foreach ($pattern in $patterns) {
-                if ($lines[$n] -match $pattern.Regex) {
+                $line = $lines[$n]
+                if ($ownerEmailAllowed -and $pattern.Name -eq 'VA e-mail address') { $line = $line -replace '(?i)\bkyle\.coder@va\.gov\b' }
+                if ($line -match $pattern.Regex) {
                     Add-Issue -Level error -Message "$($pattern.Name) found - remove or sanitize before committing." -File $f.Rel -Line ($n + 1)
                 }
             }

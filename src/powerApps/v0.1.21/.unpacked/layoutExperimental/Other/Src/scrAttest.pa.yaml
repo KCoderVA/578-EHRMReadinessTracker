@@ -1,0 +1,477 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrAttest:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 48, 135, 1)
+      OnVisible: |-
+        =Set(varNavSection, "checkIn");
+        Reset(chkAttAttest);
+        With(
+            {
+                y: CountRows(Filter(colResponses, ResponseValue_choice = "Yes")),
+                p: CountRows(Filter(colResponses, ResponseValue_choice = "In Progress")),
+                n: CountRows(Filter(colResponses, ResponseValue_choice = "No")),
+                na: CountRows(Filter(colResponses, ResponseValue_choice = "N/A")),
+                o: CountRows(Filter(colResponses, IsBlank(ResponseValue_choice)))
+            },
+            UpdateContext({locYes: y, locProg: p, locNo: n, locNa: na, locOpen: o, locPct: If(y + p + n = 0, 0, Round(100 * y / (y + p + n), 0))})
+        );
+        UpdateContext({locRag: If(locYes + locProg + locNo = 0, "Not Rated", locPct >= 90, "Green", locPct >= 70, "Yellow", "Red")})
+    Children:
+      - conAttRoot:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - conAttHeader:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0, 48, 135, 1)
+                  FillPortions: =0
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - btnAttBack:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Back to the check-in"
+                        Appearance: =ButtonAppearance.Secondary
+                        Height: =36
+                        Layout: =ButtonLayout.TextOnly
+                        OnSelect: =Navigate(scrCheckIn, ScreenTransition.None)
+                        Text: ="Back"
+                        Tooltip: ="Back to the check-in"
+                        Width: =90
+                  - lblAttTitle:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Color: =RGBA(255, 255, 255, 1)
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        PaddingLeft: =8
+                        Size: =20
+                        Text: ="Review and attest - " & varSelectedService.Title
+                        Wrap: =false
+                  - lblAttVersion:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AccessibleLabel: ="App version " & varAppVersion
+                        Align: =Align.Right
+                        Color: =RGBA(220, 228, 240, 1)
+                        Height: =40
+                        PaddingRight: =8
+                        Size: =12
+                        Text: ="v" & varAppVersion
+                        Width: =90
+                        Wrap: =false
+            - conAttSummary:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =72
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  PaddingBottom: =8
+                  PaddingLeft: =12
+                  PaddingRight: =12
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - Container1:
+                      Control: GroupContainer@1.5.0
+                      Variant: ManualLayout
+                      Properties:
+                        LayoutMinHeight: =Parent.Height - (Self.Y * 2)
+                        LayoutMinWidth: =16
+                      Children:
+                        - lblAttCounts:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AutoHeight: =true
+                              Color: =RGBA(50, 49, 48, 1)
+                              Height: =lblAttProgress.Height
+                              Size: =14
+                              Text: =locYes & " YES  |   " & locProg & " In Progress   |   " & locNo & " NO   |   N/A " & locNa & "   |   " & locOpen & " Unanswered/Skipped"
+                              Width: =468
+                              X: =lblAttProgress.X + lblAttProgress.Width
+                              Y: =(Parent.Height / 2) - (Self.Height / 2)
+                        - lblAttProgress:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              Color: =RGBA(50, 49, 48, 1)
+                              FontWeight: =FontWeight.Bold
+                              Height: =56
+                              Size: =18
+                              Text: =locPct & "% Overall Progress!"
+                              Width: =250
+                  - conAttRag:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =Switch(locRag, "Green", RGBA(223, 246, 221, 1), "Yellow", RGBA(255, 244, 206, 1), "Red", RGBA(253, 231, 233, 1), RGBA(237, 235, 233, 1))
+                        FillPortions: =0
+                        Height: =48
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutJustifyContent: =LayoutJustifyContent.Center
+                        LayoutMaxHeight: =Self.LayoutMinHeight + 25
+                        LayoutMinHeight: =conAttRag.Height
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Width: =220
+                      Children:
+                        - lblAttRag:
+                            Control: ModernText@1.0.2
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              Align: =Align.Center
+                              AlignInContainer: =AlignInContainer.Start
+                              Color: =Switch(locRag, "Green", RGBA(16, 124, 16, 1), "Yellow", RGBA(138, 90, 0, 1), "Red", RGBA(164, 38, 44, 1), RGBA(96, 94, 92, 1))
+                              FillPortions: =1
+                              FontWeight: =FontWeight.Bold
+                              Height: =Parent.Height
+                              Size: =16
+                              Text: |-
+                                ="Overall Progress: 
+                                " & locRag
+                              Wrap: =false
+            - galAttItems:
+                Control: Gallery@2.15.0
+                Variant: Vertical
+                Properties:
+                  AccessibleLabel: ="Your answers"
+                  Fill: =RGBA(255, 255, 255, 1)
+                  ItemAccessibleLabel: ="Item " & ThisItem.ItemKey_text
+                  Items: =SortByColumns(colCatalog, "ID", SortOrder.Ascending)
+                  LayoutMinHeight: =160
+                  Selectable: =false
+                  TemplatePadding: =2
+                  TemplateSize: =40
+                Children:
+                  - Rectangle2:
+                      Control: Rectangle@2.3.0
+                      Properties:
+                        BorderColor: =RGBA(9, 33, 98, 1)
+                        BorderThickness: =1
+                        DisabledFill: =RGBA(161, 159, 157, 1)
+                        Fill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =Parent.TemplateHeight - (Self.BorderThickness * 2)
+                        HoverFill: =RGBA(0, 120, 212, 1)
+                        OnSelect: =Select(Parent)
+                        PressedFill: =RGBA(0, 120, 212, 1)
+                        Width: =Parent.TemplateWidth - 10
+                  - lblAttItemKey:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AccessibleLabel: ="Item " & ThisItem.ItemKey_text
+                        Color: =RGBA(0, 48, 135, 1)
+                        FontWeight: =FontWeight.Bold
+                        Size: =13
+                        Text: =ThisItem.ItemKey_text
+                        Width: =64
+                        Wrap: =false
+                        Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+                  - lblAttItemAnswer:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Align: =Align.Center
+                        AutoHeight: =true
+                        Color: =Switch(LookUp(colResponses, ItemKey_text = ThisItem.ItemKey_text).ResponseValue_choice, "Yes", RGBA(16, 124, 16, 1), "In Progress", RGBA(138, 90, 0, 1), "No", RGBA(164, 38, 44, 1), RGBA(96, 94, 92, 1))
+                        FontWeight: =FontWeight.Semibold
+                        Height: =lblAttItemKey.Height
+                        Size: =18
+                        Text: =Coalesce(LookUp(colResponses, ItemKey_text = ThisItem.ItemKey_text).ResponseValue_choice, "Unanswered")
+                        Width: =110
+                        Wrap: =false
+                        X: =lblAttItemKey.X + lblAttItemKey.Width
+                        Y: =lblAttItemKey.Y
+                  - lblAttItemText:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Color: =RGBA(50, 49, 48, 1)
+                        Height: =lblAttItemAnswer.Height
+                        Size: =12
+                        Text: |-
+                          =ThisItem.ItemText_mtext & If(!IsBlankOrError(LookUp(colResponses, !IsBlank(NumericValue_num) && ItemKey_text = ThisItem.ItemKey_text, NumericValue_num)), "  YOUR SUBMITTED VALUE:  " & LookUp(colResponses, !IsBlank(NumericValue_num) && ItemKey_text = ThisItem.ItemKey_text, NumericValue_num))
+                        Width: =Parent.TemplateWidth - 192
+                        Wrap: =false
+                        X: =lblAttItemAnswer.X + lblAttItemAnswer.Width
+                        Y: =lblAttItemAnswer.Y
+            - conAttActions:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =Color.Red
+                  FillPortions: =0
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                  PaddingBottom: =8
+                  PaddingLeft: =12
+                  PaddingRight: =12
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - chkAttAttest:
+                      Control: ModernCheckbox@1.0.2
+                      Properties:
+                        AccessibleLabel: =Self.Label
+                        CheckboxSize: =30
+                        Color: =RGBA(255, 255, 255, 1)
+                        Default: |-
+                          =If(
+                              IsBlank(varAttestation) || varAttestation = false || varAttestation = "",
+                              false,
+                              !IsBlank(varAttestation) && varAttestation = true,
+                              true,
+                              false
+                          )
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Bold
+                        Height: =40
+                        Label: ="I attest that these responses accurately reflect the readiness of " & varSelectedService.Title & " for this reporting period."
+                        OnCheck: |-
+                          =Set(varAttestation, true);
+                          Set(varPopUp_Attestation, false);
+                        OnUncheck: |-
+                          =Set(varAttestation, false);
+                          Set(varPopUp_Attestation, true);
+                        Size: =18
+                  - lblAttHint:
+                      Control: ModernText@1.0.2
+                      Properties:
+                        AccessibleLabel: =Self.Text
+                        Align: =Align.Right
+                        Color: =RGBA(255, 255, 255, 1)
+                        Height: =40
+                        Italic: =true
+                        Size: =16
+                        Text: =If(locOpen > 0, locOpen & " item(s) unanswered", !chkAttAttest.Checked, "Tick the attestation box", "")
+                        Width: =200
+                  - btnAttSubmit:
+                      Control: ModernButton@1.0.0
+                      Properties:
+                        AccessibleLabel: ="Submit this attestation"
+                        Height: =36
+                        Layout: =ButtonLayout.TextOnly
+                        OnSelect: |-
+                          =If(
+                              chkAttAttest.Checked <> true,
+                                  Notify(
+                                      "You may not submit this report, until you have clicked the attestation ☑ box in the bottom left corner of the screen",
+                                      NotificationType.Warning
+                                  );
+                                  Set(varPopUp_Attestation, true),
+                              chkAttAttest.Checked = true && varAttestation = true,
+                                  Patch(
+                                      colSubmissions,
+                                      LookUp(
+                                          colSubmissions,
+                                          ServiceKey_text = varSelectedService.ServiceKey_text && PeriodKey_text = varCurrentPeriod.PeriodKey_text
+                                      ),
+                                      {
+                                          SubmissionStatus_choice: "Submitted",
+                                          OverallRag_choice: locRag,
+                                          PercentYes_num: locPct,
+                                          SubmittedDateTime_dt: Now(),
+                                          SbarRequired_bool: locRag = "Red"
+                                      }
+                                  );
+                                  Notify(
+                                      "Attestation submitted for " & varSelectedService.Title & " - overall " & locRag & " (demo data)." & If(
+                                          locRag = "Red",
+                                          " An SBAR escalation is required.",
+                                          ""
+                                      ),
+                                      NotificationType.Success
+                                  );
+                                  If(
+                                      locRag = "Red",
+                                      Navigate(
+                                          scrSbar,
+                                          ScreenTransition.None
+                                      ),
+                                      Navigate(
+                                          scrHome,
+                                          ScreenTransition.None
+                                      );
+                                      ClearCollect(colResponses, Blank());
+                                  )
+                          )
+                        Text: ="Submit attestation"
+                        Tooltip: ="Submit this attestation"
+                        Width: =180
+      - Container2:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(128, 128, 128, 0.81)
+            Height: =Parent.Height
+            Visible: =varPopUp_Attestation = true
+            Width: =Parent.Width
+          Children:
+            - Container3:
+                Control: GroupContainer@1.5.0
+                Variant: ManualLayout
+                Properties:
+                  DropShadow: =DropShadow.ExtraBold
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =Min(Parent.Height / 1.2, (Button2.Y + Button2.Height + 25))
+                  RadiusBottomLeft: =15
+                  RadiusBottomRight: =15
+                  RadiusTopLeft: =15
+                  RadiusTopRight: =15
+                  Visible: =Parent.Visible
+                  Width: =Parent.Width / 1.3
+                  X: =(Parent.Width / 2) - (Self.Width / 2)
+                  Y: =(Parent.Height / 2) - (Self.Height / 2)
+                Children:
+                  - Label1_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        Height: =138
+                        Italic: =true
+                        Size: =24
+                        Text: ="Both the responses you are submitting today AND your timelininess of making this submission by the established deadlines will be escalated for review by the facility's Executive Leadership Team..."
+                        VerticalAlign: =VerticalAlign.Bottom
+                        Width: =Label1.Width
+                        X: =Label1.X
+                        Y: =Label1.Y + Label1.Height
+                  - Label1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        AutoHeight: =true
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        BorderStyle: =BorderStyle.None
+                        BorderThickness: =2
+                        Color: =RGBA(50, 49, 48, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        FocusedBorderThickness: =4
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Height: =299
+                        Size: =40
+                        Text: ="Do you attest that your responses are accurate and honestly reflect your Service Line's readiness progress toward EHRM Implementation?"
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =Parent.Width - (Self.X * 2)
+                        X: =40
+                        Y: =40
+                  - Button2:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(9, 33, 98, 1)
+                        BorderThickness: =3
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        Fill: =RGBA(255, 0, 0, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =60
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: |-
+                          =Set(varAttestation, false);
+                          Set(varPopUp_Attestation, false);
+                        PressedBorderColor: =RGBA(0, 69, 120, 1)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Size: =24
+                        Text: ="Cancel & Go Back"
+                        Width: =275
+                        X: =(Parent.Width / 2) - (Self.Width / 2) - (Self.Width / 1.5)
+                        Y: =(Label1_1.Y + Label1_1.Height) + 25
+                  - Button2_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(9, 33, 98, 1)
+                        BorderThickness: =3
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                        DisabledColor: =RGBA(161, 159, 157, 1)
+                        DisabledFill: =RGBA(242, 242, 241, 0)
+                        Fill: =RGBA(54, 176, 75, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =60
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: |-
+                          =Set(varAttestation, true);
+                          Set(varPopUp_Attestation, false);
+                        PressedBorderColor: =RGBA(0, 69, 120, 1)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        RadiusBottomLeft: =15
+                        RadiusBottomRight: =15
+                        RadiusTopLeft: =15
+                        RadiusTopRight: =15
+                        Size: =24
+                        Text: ="Attest & Proceed"
+                        Width: =275
+                        X: =(Parent.Width / 2) - (Self.Width / 2) + (Self.Width / 1.5)
+                        Y: =(Label1_1.Y + Label1_1.Height) + 25

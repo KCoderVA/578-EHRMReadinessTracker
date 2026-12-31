@@ -1,0 +1,275 @@
+App As appinfo:
+    BackEnabled: =true
+    OnStart: |-
+        =Set(varAppVersion, "0.1.21");
+        Set(
+            varNavSection,
+            "home"
+        );
+        Set(
+            varGoLiveDate,
+            Date(
+                2027,
+                1,
+                4
+            )
+        );
+        Set(
+            varDemoMode,
+            false
+        );
+        Set(
+            varTheme,
+            {
+                navy: RGBA(
+                    0,
+                    48,
+                    135,
+                    1
+                ),
+                navyLight: RGBA(
+                    220,
+                    228,
+                    240,
+                    1
+                ),
+                background: RGBA(
+                    245,
+                    245,
+                    245,
+                    1
+                ),
+                surface: RGBA(
+                    255,
+                    255,
+                    255,
+                    1
+                ),
+                text: RGBA(
+                    50,
+                    49,
+                    48,
+                    1
+                ),
+                textMuted: RGBA(
+                    96,
+                    94,
+                    92,
+                    1
+                ),
+                border: RGBA(
+                    200,
+                    198,
+                    196,
+                    1
+                ),
+                green: RGBA(
+                    16,
+                    124,
+                    16,
+                    1
+                ),
+                greenLight: RGBA(
+                    223,
+                    246,
+                    221,
+                    1
+                ),
+                amber: RGBA(
+                    138,
+                    90,
+                    0,
+                    1
+                ),
+                amberLight: RGBA(
+                    255,
+                    244,
+                    206,
+                    1
+                ),
+                red: RGBA(
+                    164,
+                    38,
+                    44,
+                    1
+                ),
+                redLight: RGBA(
+                    253,
+                    231,
+                    233,
+                    1
+                )
+            }
+        );
+        Set(
+            varUserEmail,
+            Lower(User().Email)
+        );
+        Set(
+            varUserName,
+            User().FullName
+        );
+        With(
+            {
+                userProfile: Office365Users.MyProfileV2(),
+                userAccessRole: LookUp(
+                    EhrmUserRoles,
+                    Lower(User_person.Email) = Lower(varUserEmail)
+                )
+            },
+            If(
+                !IsBlankOrError(userAccessRole),
+                Set(
+                    varUserRole,
+                    userAccessRole.UserRole_choice.Value
+                );
+                Patch(
+                    EhrmUserRoles,
+                    LookUp(
+                        EhrmUserRoles,
+                        Lower(User_person.Email) = Lower(varUserEmail)
+                    ),
+                    {
+                        Title: Lower(Office365Users.MyProfileV2().userPrincipalName),
+                        UserRole_choice: userAccessRole.UserRole_choice,
+                        ServiceKey_text: userAccessRole.ServiceKey_text,
+                        ReceivesAlerts_bool: userAccessRole.ReceivesAlerts_bool,
+                        IsActive_bool: 1,
+                        Notes_mtext: "Updated automatically as returning app user on " & Now(),
+                        User_person: {
+                            DisplayName: userProfile.displayName,
+                            Mail: userProfile.userPrincipalName,
+                            Email: userProfile.userPrincipalName,
+                            Claims: "i:0#.f|membership|" & Lower(userProfile.userPrincipalName),
+                            Department: userProfile.department & " " & userProfile.officeLocation & " " & userProfile.companyName,
+                            JobTitle: userProfile.jobTitle,
+                            Picture: Blank()
+                        }
+                    }
+                ),
+                IsBlankOrError(userAccessRole),
+                Set(
+                    varUserRole,
+                    "Employee"
+                );
+                Patch(
+                    EhrmUserRoles,
+                    Defaults(EhrmUserRoles),
+                    {
+                        Title: Lower(Office365Users.MyProfileV2().userPrincipalName),
+                        UserRole_choice: {Value: "Employee"},
+                        ServiceKey_text: Blank(),
+                        ReceivesAlerts_bool: 0,
+                        IsActive_bool: 1,
+                        Notes_mtext: "Created automatically as new app user on " & Now(),
+                        User_person: {
+                            DisplayName: userProfile.displayName,
+                            Mail: userProfile.userPrincipalName,
+                            Email: userProfile.userPrincipalName,
+                            Claims: "i:0#.f|membership|" & Lower(userProfile.userPrincipalName),
+                            Department: userProfile.department & " " & userProfile.officeLocation & " " & userProfile.companyName,
+                            JobTitle: userProfile.jobTitle,
+                            Picture: Blank()
+                        }
+                    }
+                )
+            )
+        );
+        If(
+            IsBlankOrError(varUserRole),
+            Set(
+                varUserRole,
+                "Employee"
+            ),
+            Set(
+                varUserRole,
+                LookUp(
+                    EhrmUserRoles,
+                    Lower(User_person.Email) = Lower(varUserEmail),
+                    UserRole_choice.Value
+                )
+            )
+        );
+        Refresh(EhrmUserRoles);
+        Refresh(EhrmServices);
+        Set(
+            varIsOwner,
+            varUserRole = "App Owner"
+        );
+        Set(
+            varIsSuper,
+            varUserRole = "Super User"
+        );
+        Set(
+            varIsExec,
+            varUserRole in [
+                "Executive Leadership",
+                "Executive Support",
+                //"Super User",
+        "App Owner"
+            ]
+        );
+        Set(
+            varIsReporter,
+            varUserRole in [
+                "Service Chief",
+                "Assistant Manager",
+                "Super User",
+                "App Owner"
+            ]
+        );
+        ClearCollect(
+            colCatalog,
+            EhrmChecklistCatalog
+        );
+        Set(
+            varSelectedService,
+            First(colMyServices)
+        );
+        ClearCollect(
+            colResponses,
+            ForAll(
+                colCatalog,
+                {
+                    ItemKey_text: ThisRecord.ItemKey_text,
+                    ResponseValue_choice: "",
+                    NumericValue_num: If(
+                        false,
+                        0
+                    ),
+                    StatusNotes_mtext: ""
+                }
+            )
+        );
+        /*ClearCollect(colCatalog,
+            Table(
+                {ItemKey_text: "1.1", SectionNumber_num: 1, SectionName_text: "Clean Up CPRS Data", ItemText_mtext: "Is the number of outstanding CPRS alerts in your service decreasing?", ValueKind_choice: "Count", ValueLabel_text: "Current number", UsesWorkflowPlan_bool: false, SortOrder_num: 1},
+                {ItemKey_text: "1.2", SectionNumber_num: 1, SectionName_text: "Clean Up CPRS Data", ItemText_mtext: "Is the number of open encounters in your service decreasing?", ValueKind_choice: "Count", ValueLabel_text: "Current number", UsesWorkflowPlan_bool: false, SortOrder_num: 2},
+                {ItemKey_text: "1.3", SectionNumber_num: 1, SectionName_text: "Clean Up CPRS Data", ItemText_mtext: "Is the number of return-to-clinic (RTC) orders whose Patient Indicated Date (PID) has passed decreasing?", ValueKind_choice: "Count", ValueLabel_text: "Current number", UsesWorkflowPlan_bool: false, SortOrder_num: 3},
+                {ItemKey_text: "1.4", SectionNumber_num: 1, SectionName_text: "Clean Up CPRS Data", ItemText_mtext: "Is the number of open Veteran appointment requests and Veteran online requests decreasing?", ValueKind_choice: "Count", ValueLabel_text: "Current number", UsesWorkflowPlan_bool: false, SortOrder_num: 4},
+                {ItemKey_text: "2.1", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Are your subject matter experts (SMEs) attending every Oracle Health solution meeting that affects your service?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: false, SortOrder_num: 5},
+                {ItemKey_text: "2.3", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Are your SMEs bringing what they learn in each meeting back to you and to your staff?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: false, SortOrder_num: 6},
+                {ItemKey_text: "2.4", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Have you listed every workflow that will stop, start, or change for your service on the Workflow Change Plan?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: true, SortOrder_num: 7},
+                {ItemKey_text: "2.5", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Does every workflow on the Workflow Change Plan have a rating and a documented plan to prepare staff, with an owner and a due date?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: true, SortOrder_num: 8},
+                {ItemKey_text: "2.6", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Have all Critical Risk workflows been reported through SBAR?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: true, SortOrder_num: 9},
+                {ItemKey_text: "2.7", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Does every pool, worklist, and referral queue in your service have a named owner?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: false, SortOrder_num: 10},
+                {ItemKey_text: "2.8", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Are your super users providing ongoing communication and support within the service and regularly bringing information about changes back to the team?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: false, SortOrder_num: 11},
+                {ItemKey_text: "2.9", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Has protected time been provided for staff to train and practice?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: false, SortOrder_num: 12},
+                {ItemKey_text: "2.10", SectionNumber_num: 2, SectionName_text: "Lead the Change", ItemText_mtext: "Have you identified staff who are resistant to change or who do not attend required training and meetings, and addressed it?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: false, SortOrder_num: 13},
+                {ItemKey_text: "3.1", SectionNumber_num: 3, SectionName_text: "Prepare Your Staff", ItemText_mtext: "What percentage of staff have completed instructor-led training requirements?", ValueKind_choice: "Percent", ValueLabel_text: "Current percentage", UsesWorkflowPlan_bool: false, SortOrder_num: 14},
+                {ItemKey_text: "3.2", SectionNumber_num: 3, SectionName_text: "Prepare Your Staff", ItemText_mtext: "Have all staff signed up for a Sign-On or Favorites Fair?", ValueKind_choice: "Percent", ValueLabel_text: "Current percentage", UsesWorkflowPlan_bool: false, SortOrder_num: 15},
+                {ItemKey_text: "3.3", SectionNumber_num: 3, SectionName_text: "Prepare Your Staff", ItemText_mtext: "Have all staff attended a Sign-On or Favorites Fair?", ValueKind_choice: "Percent", ValueLabel_text: "Current percentage", UsesWorkflowPlan_bool: false, SortOrder_num: 16},
+                {ItemKey_text: "3.4", SectionNumber_num: 3, SectionName_text: "Prepare Your Staff", ItemText_mtext: "Are your super users and staff practicing in the sandbox, learning labs, or site demos?", ValueKind_choice: "Text", ValueLabel_text: "Practice plan", UsesWorkflowPlan_bool: false, SortOrder_num: 17},
+                {ItemKey_text: "3.5", SectionNumber_num: 3, SectionName_text: "Prepare Your Staff", ItemText_mtext: "Has every staff member's role assignment been verified as correct?", ValueKind_choice: "None", ValueLabel_text: "", UsesWorkflowPlan_bool: false, SortOrder_num: 18}
+            )
+        );*/
+    StartScreen: =scrHome
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

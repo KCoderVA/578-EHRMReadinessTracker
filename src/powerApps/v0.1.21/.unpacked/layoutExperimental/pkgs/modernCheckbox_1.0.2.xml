@@ -1,0 +1,116 @@
+<widget xmlns="http://openajax.org/metadata" xmlns:appMagic="http://schemas.microsoft.com/appMagic" spec="1.0" id="http://microsoft.com/appmagic/modernCheckbox" name="modernCheckbox" jsClass="AppMagic.Controls.ModernCheckboxControl" enabledForFeatureGate="Controls.ModernCheckboxControl" version="1.0.2" styleable="true" runtimeCost="1">
+  <author name="Microsoft AppMagic" />
+  <license type="text/html"><![CDATA[<p>TODO:  Need license text here.</p>]]></license>
+  <description><![CDATA[A modern checkbox control.]]></description>
+  <requires>
+    <require type="javascript" src="/openSource/modified/pcfplatformlibs/fluent_9_4_0.js" />
+    <require type="javascript" src="js/modernCheckbox.js" />
+  </requires>
+  <appMagic:capabilities contextualViewsEnabled="true" autoDisabledViewState="true" isVersionFlexible="true" supportsResettableProperties="true" />
+  <appMagic:accessibilityChecks controlIsInteractive="true" />
+  <content><![CDATA[]]></content>
+  <properties>
+    <!-- Data properties -->
+    <property name="Default" localizedName="Default" datatype="Boolean" defaultValue="false" direction="in" isExpr="true" isPrimaryInputProperty="true">
+      <title>Default</title>
+      <appMagic:category>data</appMagic:category>
+      <appMagic:displayName>##checkbox_Default_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##checkbox_Default_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="Checked" localizedName="Checked" datatype="Boolean" direction="out" supportsAutomation="true">
+      <title>Checked</title>
+      <appMagic:excludeFromReachability />
+    </property>
+    <property name="Label" localizedName="Label" datatype="String" defaultValue="&quot;Checkbox&quot;" isExpr="true">
+      <title>Label</title>
+      <appMagic:category>data</appMagic:category>
+      <appMagic:displayName>##checkbox_Label_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##checkbox_Label_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="CheckboxSize" localizedName="CheckboxSize" datatype="Number" defaultValue="16" isExpr="true" isResettableToManifestDefault="true">
+      <title>CheckboxSize</title>
+      <appMagic:category>design</appMagic:category>
+      <appMagic:displayName>##checkbox_CheckboxSize_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##checkbox_CheckboxSize_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="OnCheck" localizedName="OnCheck" datatype="Boolean" defaultValue="false" direction="in">
+      <appMagic:category>behavior</appMagic:category>
+      <appMagic:displayName>##checkbox_OnCheck_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##checkbox_OnCheck_Tooltip##</appMagic:tooltip>
+    </property>
+    <property name="OnUncheck" localizedName="OnUncheck" datatype="Boolean" defaultValue="false" direction="in">
+      <appMagic:category>behavior</appMagic:category>
+      <appMagic:displayName>##checkbox_OnUncheck_DisplayName##</appMagic:displayName>
+      <appMagic:tooltip>##checkbox_OnUncheck_Tooltip##</appMagic:tooltip>
+    </property>
+  </properties>
+  <appMagic:includeProperties>
+    <appMagic:includeProperty name="ContentLanguage" />
+    <appMagic:includeProperty name="DisplayMode" />
+    <appMagic:includeProperty name="BasePaletteColor" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Font" defaultValue="" nullDefault="" isExpr="false" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Size" defaultValue="" phoneDefaultValue="24" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Color" defaultValue="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="FontWeight" defaultValue="" nullDefault="" isExpr="true" isResettableToManifestDefault="true" isLinkableToParentTheme="true" />
+    <appMagic:includeProperty name="Italic" />
+    <appMagic:includeProperty name="Underline" />
+    <appMagic:includeProperty name="Strikethrough" />
+    <appMagic:includeProperty name="X" />
+    <appMagic:includeProperty name="Y" />
+    <appMagic:includeProperty name="Width" defaultValue="160" phoneDefaultValue="200" />
+    <appMagic:includeProperty name="Height" defaultValue="32" phoneDefaultValue="42" />
+    <appMagic:includeProperty name="Visible" />
+    <appMagic:includeProperty name="AccessibleLabel" />
+    <appMagic:includeProperty name="Tooltip" />
+  </appMagic:includeProperties>
+  <!--Property Dependencies -->
+  <appMagic:propertyDependencies>
+    <!-- Default is the boolean input that seeds the runtime Checked state. Declaring this dependency
+         ensures the runtime / formula graph re-evaluates Checked when Default changes (e.g. when a
+         formula like `Reset(MyCheckbox)` runs or Default is rebound). Mirrors the pattern used by
+         Modern Radio (Default -> Selected) and Modern Slider (Default -> Value). -->
+    <appMagic:propertyDependency input="Default" output="Checked" />
+  </appMagic:propertyDependencies>
+  <appMagic:insertMetadata>
+    <appMagic:category name="Input" priority="10" />
+  </appMagic:insertMetadata>
+  <appMagic:displayMetadata>
+    <appMagic:section type="GeneralSection">
+      <appMagic:property name="Default" />
+      <appMagic:property name="Label" />
+    </appMagic:section>
+    <appMagic:section type="BehaviorSection">
+      <appMagic:property name="DisplayMode" />
+      <appMagic:property name="Visible" />
+    </appMagic:section>
+    <appMagic:section type="SizeAndPositioningSection">
+      <appMagic:propertyGroup name="Position">
+        <appMagic:property name="X" />
+        <appMagic:property name="Y" />
+      </appMagic:propertyGroup>
+      <appMagic:propertyGroup name="Size">
+        <appMagic:property name="Width" />
+        <appMagic:property name="Height" />
+      </appMagic:propertyGroup>
+    </appMagic:section>
+    <appMagic:section type="StyleAndThemeSection">
+      <appMagic:property name="BasePaletteColor" displayType="ColorPalette" />
+      <appMagic:property name="CheckboxSize" />
+      <appMagic:property name="Font" displayType="FontEnum" showInFloatie="true" />
+      <appMagic:property name="Size" labelOverride="##FontSize_Property##" showInFloatie="true" />
+      <appMagic:property name="Color" showInFloatie="true" />
+      <appMagic:property name="FontWeight" displayType="EnumIcon" itemsOrder="Bold;Semibold;Normal;Lighter" />
+      <appMagic:propertyGroup name="Style">
+        <appMagic:property name="Italic" displayType="ToggleButton" />
+        <appMagic:property name="Underline" displayType="ToggleButton" />
+        <appMagic:property name="Strikethrough" displayType="ToggleButton" />
+      </appMagic:propertyGroup>
+    </appMagic:section>
+  </appMagic:displayMetadata>
+  <appMagic:conversion from="1.0.0" to="1.0.1">
+    <!-- Metadata update: enable supportsResettableProperties capability -->
+  </appMagic:conversion>
+  <appMagic:conversion from="1.0.1" to="1.0.2">
+    <!-- Metadata update: added supportsAutomation="true" to the Checked property -->
+  </appMagic:conversion>
+</widget>
