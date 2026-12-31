@@ -66,17 +66,20 @@ venv/
 
 # 8. Binary packages & raw Power Platform artifacts
 #    Raw canvas exports (.msapp, export .zip, unzipped package) stay local.
-#    src/powerApps/.unpacked/ (pac canvas unpack output) IS tracked: it is the reviewable app source.
+#    Per-version layout (D-014): src/powerApps/vX.Y.Z/.unpacked/ (pac canvas unpack output, all three
+#    layouts) IS tracked: it is the reviewable app source. vX.Y.Z/.msapp/ and vX.Y.Z/.zip/ stay local.
 *.zip
 *.msapp
-src/powerApps/.msapp/
-src/powerApps/.unzipped/
-src/powerApps/.zip/
-src/powerAutomate/exports/
 *.7z
 *.gz
 *.tar
 *.rar
+src/powerApps/.unzipped/
+src/powerApps/.zip/
+src/powerApps/*/.zip/
+src/powerApps/*/.unzipped/
+src/powerAutomate/exports/
+!src/powerApps/**/.msapp/
 # Power BI: ignore large .pbix, keep .pbit templates
 *.pbix
 !*.pbit
@@ -94,4 +97,3 @@ src/powerAutomate/exports/
 
 # Raw service-line leadership export and the cleaned roster built from it stay local-only (D-013).
 src/sharePoint/*ServiceLineLeadership*.xlsx
-

@@ -1,0 +1,64 @@
+{
+  "cff203b2-a0c5-4b12-9ed9-c6d0fbeb0e94": {
+    "connectionRef": {
+      "displayName": "SharePoint",
+      "iconUri": "https://gov.static.powerapps.us/resource/ppcr/releases/v1.0.1769/1.0.1769.4361/sharepointonline/icon.png",
+      "id": "/providers/microsoft.powerapps/apis/shared_sharepointonline"
+    },
+    "datasets": {
+      "https://dvagov.sharepoint.com/sites/HinesInformatics&AdvancedAnalytics/EHRMReadinessTracker": {
+        "dataSources": {
+          "EhrmServices": {
+            "tableName": "92f7c18f-0bf2-4ae2-a835-e97e2d3a1287"
+          }
+        }
+      },
+      "https://dvagov.sharepoint.com/sites/HinesInformatics&AdvancedAnalytics/EHRMReadinessTracker/": {
+        "dataSources": {
+          "EhrmAppConfig": {
+            "tableName": "1d7c40e0-e264-4fd0-8213-abe2220958a2"
+          },
+          "EhrmAuditLog": {
+            "tableName": "c62382b2-f797-4c02-8ba9-cf9990085c3e"
+          },
+          "EhrmChecklistCatalog": {
+            "tableName": "ab29bb87-4392-4a39-b25c-9c2daad7bab6"
+          },
+          "EhrmChecklistResponses": {
+            "tableName": "c44e1058-9df2-4fd1-a91b-ac07230cfc4e"
+          },
+          "EhrmReportingPeriods": {
+            "tableName": "0459baca-d58e-4614-9ae0-0abfa49b52f4"
+          },
+          "EhrmSbarReports": {
+            "tableName": "338fbd0b-642f-47f1-816b-3de54a3108b0"
+          },
+          "EhrmSubmissions": {
+            "tableName": "75a2bf75-a05f-4749-86bd-da90dcf8306d"
+          },
+          "EhrmUserRoles": {
+            "tableName": "e3f4a194-d5a1-4fe4-afa6-0eb07a23eca3"
+          },
+          "EhrmWorkflowChanges": {
+            "tableName": "bb046dca-53ae-4046-9829-488f9a1f5152"
+          }
+        }
+      }
+    },
+    "dataSources": [
+      "EhrmWorkflowChanges",
+      "EhrmUserRoles",
+      "EhrmSubmissions",
+      "EhrmSbarReports",
+      "EhrmReportingPeriods",
+      "EhrmChecklistResponses",
+      "EhrmChecklistCatalog",
+      "EhrmAuditLog",
+      "EhrmAppConfig",
+      "EhrmServices"
+    ],
+    "dependencies": {},
+    "dependents": [],
+    "id": "cff203b2-a0c5-4b12-9ed9-c6d0fbeb0e94"
+  }
+}

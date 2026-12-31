@@ -2,7 +2,7 @@
 
 Power Platform tool that replaces the Word-based **Hines Federal EHR Go-Live Readiness Checklist** with a self-contained submission, oversight and escalation system for the Edward Hines Jr. VA Hospital (578). About 50 service chiefs attest twice a month, starting **2027-01-04** (also the Federal EHR go-live date).
 
-**Version:** `0.1.7` | **Status:** canvas app shell live (home and help screens); SharePoint list rebuild pending; full build plan written
+**Version:** `0.1.21` | **Status:** all 8 canvas screens built and navigable (live app at 0.1.21, demonstrated to the supervisor on 2026-12-30); SharePoint lists rebuilt with final column types; role lookup reads `EhrmUserRoles`; admin test-data, people-sync and service-editor tools on `scrAdmin`; flows and Power BI not started
 
 ## What it does
 
@@ -15,20 +15,27 @@ Power Platform tool that replaces the Word-based **Hines Federal EHR Go-Live Rea
 
 | Component | Technology | Location |
 |---|---|---|
-| User interface | Canvas Power App | [src/powerApps/](src/powerApps/README.md) (unpacked source) |
+| User interface | Canvas Power App | [src/powerApps/](src/powerApps/README.md) (one unpacked source folder per export; current [v0.1.7](src/powerApps/v0.1.7/README.md)) |
 | Data and permissions | 10 SharePoint lists | [src/sharePoint/](src/sharePoint/), [data dictionary](docs/data/v0.1.1_DataDictionary.md) |
 | Routing, reminders, escalation | Power Automate cloud flows | `src/powerAutomate/` (planned) |
 | Executive reporting | Power BI | `src/analytics/` (planned) |
 | Developer tooling | PowerShell, Python | [src/scripts/](src/scripts/) |
 | Project documentation | Markdown | [docs/](docs/) |
 
-Current state (v0.1.7):
+Current state (v0.1.21):
 
-- **SharePoint:** the 10 lists were imported from the v0.1.1 workbook, but most columns came in with the wrong types and `field_N` internal names. The owner will rebuild them from the per-list import templates (`buildListImportTemplates.py`, see [src/sharePoint/listImports/](src/sharePoint/listImports/README.md)) and add the 8 Person columns by hand.
-- **Canvas app (live, v0.1.7):** built through coauthoring in the VA GCC environment. It has two static screens that don't read SharePoint yet:
-  - `scrHome`: navy header with signed-in user, role-neutral navigation bar, go-live countdown banner, welcome text and footer;
-  - `scrHelp`: help and about screen (purpose, checklist, Workflow Change Plan, SBAR, contact).
-  - The tracked unpacked source is still the blank v0.1.0 export; a new export and unpack is pending.
+- **SharePoint:** the owner rebuilt all 10 lists and re-added them as app data sources, with the Person, Choice, Yes/No and Date columns retyped per the [import templates](src/sharePoint/listImports/README.md). Some lists still use `field_N` internal names behind their display names (for example `EhrmServices`, `EhrmSbarReports`).
+- **Canvas app (live, 0.1.21):** built through coauthoring (v0.1.9 to v0.1.20) plus manual Studio changes (v0.1.19, v0.1.21) in the VA GCC environment. Eight screens:
+  - `scrHome`: role-aware home with navigation, go-live countdown and service cards. The role comes from `EhrmUserRoles` (first-time users are registered as Employee).
+  - `scrCheckIn`: the 19-item checklist, read from `EhrmChecklistCatalog`, with answer buttons, values, notes and per-item report links.
+  - `scrWorkflowPlan`: Workflow Change Plan gallery and an add/edit panel.
+  - `scrAttest`: progress summary, RAG estimate and attestation.
+  - `scrSbar`: SBAR escalation form and a list read from `EhrmSbarReports`.
+  - `scrOversight`: executive summary tiles, non-attestation list and services gallery.
+  - `scrAdmin` (App Owner and Super User): user-role management, one-click **Erase test data** and **Seed test data**, **Sync people from directory** (Office 365 Users), and a pop-up **service editor** to add, edit and deactivate services and their leadership.
+  - `scrHelp`: help and about.
+  - Some saves (check-in, SBAR submit, oversight) still write to local collections. Wiring them to SharePoint is the next phase; see the [build plan](docs/architecture/v0.1.7_CanvasAppBuildPlan.md).
+  - The latest export in the repo is [v0.1.7](src/powerApps/v0.1.7/README.md). The live 0.1.21 app has not been exported yet.
 - **Design:** the [canvas app design and build plan](docs/architecture/v0.1.7_CanvasAppBuildPlan.md) defines roles, permissions, all 11 screens, the check-in lifecycle and the block-by-block roadmap.
 - **Not created yet:** the cloud flows and the Power BI report.
 

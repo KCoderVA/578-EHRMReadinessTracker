@@ -1,0 +1,16 @@
+App As appinfo:
+    BackEnabled: =true
+    OnStart: |-
+        =Set(varAppVersion, "0.1.7");
+        Set(varNavSection, "home");
+        Set(varGoLiveDate, Date(2027, 1, 4))
+    StartScreen: =scrHome
+    Theme: =PowerAppsTheme
+
+    Host As hostControl.DefaultHostControlVariant:
+        OnCancel: =false
+        OnEdit: =false
+        OnNew: =false
+        OnSave: =false
+        OnView: =false
+

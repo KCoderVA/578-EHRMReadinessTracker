@@ -1,0 +1,258 @@
+scrHelp As screen:
+    ContentLanguage: =""
+    CopilotContext: |-
+        ={ ScreenName: Self.Name }
+    CopilotPromptSuggestions: =[]
+    LoadingSpinnerColor: =RGBA(0, 48, 135, 1)
+
+    conHelpRoot As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Width: =Parent.Width
+        ZIndex: =1
+
+        conHelpHeader As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(0, 48, 135, 1)
+            FillPortions: =0
+            Height: =64
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =8
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =1
+
+            btnHelpBack As modernButton:
+                AccessibleLabel: ="Back to the home screen"
+                Appearance: =ButtonAppearance.Secondary
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: |-
+                    =Set(varNavSection, "home");
+                    Navigate(scrHome, ScreenTransition.None)
+                Size: =0
+                Text: ="Back"
+                Tooltip: ="Back to the home screen"
+                Width: =90
+                ZIndex: =1
+
+            lblHelpTitle As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(255, 255, 255, 1)
+                FillPortions: =1
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingBottom: =0
+                PaddingLeft: =8
+                PaddingRight: =8
+                PaddingTop: =0
+                Size: =22
+                Text: ="Help and about"
+                Wrap: =false
+                ZIndex: =2
+
+            lblHelpVersion As modernText:
+                AccessibleLabel: ="App version " & varAppVersion
+                Align: =Align.Right
+                BorderStyle: =""
+                Color: =RGBA(220, 228, 240, 1)
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingBottom: =0
+                PaddingLeft: =0
+                PaddingRight: =8
+                PaddingTop: =0
+                Size: =12
+                Text: ="v" & varAppVersion
+                Width: =90
+                Wrap: =false
+                ZIndex: =3
+
+        conHelpBody As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(255, 255, 255, 1)
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =6
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =16
+            LayoutMinWidth: =16
+            LayoutMode: =LayoutMode.Auto
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =2
+
+            lblHelpPurposeHead As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =16
+                Text: ="What this app is for"
+                Wrap: =false
+                ZIndex: =1
+
+            lblHelpPurpose As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(50, 49, 48, 1)
+                Font: =""
+                Height: =72
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =14
+                Text: ="Twice a month, each service chief attests to their service's readiness for the Federal EHR go-live at Edward Hines Jr. VA Hospital. The first check-in and go-live are on Monday, January 4, 2027. Executive leadership uses the results to track readiness across the facility and to resolve barriers."
+                ZIndex: =2
+
+            lblHelpChecklistHead As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =16
+                Text: ="The readiness checklist"
+                Wrap: =false
+                ZIndex: =3
+
+            lblHelpChecklist As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(50, 49, 48, 1)
+                Font: =""
+                Height: =72
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =14
+                Text: ="The checklist has three sections. Section 1 is Clean Up CPRS Data, section 2 is Lead the Change and section 3 is Prepare Your Staff. Answer each item Yes, In Progress, No or N/A, and add status notes. Some items also ask for a count or a percentage."
+                ZIndex: =4
+
+            lblHelpWorkflowHead As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =16
+                Text: ="Workflow Change Plan"
+                Wrap: =false
+                ZIndex: =5
+
+            lblHelpWorkflow As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(50, 49, 48, 1)
+                Font: =""
+                Height: =72
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =14
+                Text: ="List each workflow that changes under the Federal EHR. Describe the current workflow and the new one, who is affected, the options you considered and your plan. Rate each workflow Ready, Mitigation Required or Critical Risk, and confirm the ratings at every check-in."
+                ZIndex: =6
+
+            lblHelpSbarHead As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =16
+                Text: ="SBAR escalations"
+                Wrap: =false
+                ZIndex: =7
+
+            lblHelpSbar As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(50, 49, 48, 1)
+                Font: =""
+                Height: =72
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =14
+                Text: ="Use an SBAR (Situation, Background, Assessment, Recommendation) to escalate a barrier you can't resolve within your service to executive leadership. Some checklist answers and Critical Risk workflow ratings will prompt an SBAR. The exact trigger rules are still being confirmed."
+                ZIndex: =8
+
+            lblHelpContactHead As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =16
+                Text: ="Need help?"
+                Wrap: =false
+                ZIndex: =9
+
+            lblHelpContact As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(50, 49, 48, 1)
+                Font: =""
+                Height: =48
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =14
+                Text: ="Questions about the app go to the Hines Informatics and Advanced Analytics team. Support contact details will be added in a later version."
+                ZIndex: =10
+
