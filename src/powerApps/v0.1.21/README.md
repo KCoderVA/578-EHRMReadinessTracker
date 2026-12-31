@@ -3,7 +3,7 @@
 This folder holds the **v0.1.21 export** of the canvas Power App. The app is the primary user interface for submission, review and oversight. It lives in the VA GCC Power Platform environment (make.gov.powerapps.us) and is built live through Canvas Authoring MCP **coauthoring** plus manual Studio edits (D-014).
 
 - What changed since the v0.1.7 export: [v0.1.21_versionDifferences.md](v0.1.21_versionDifferences.md).
-- Plan for the rest of the app: [canvas app design and build plan](../../../docs/architecture/v0.1.7_CanvasAppBuildPlan.md).
+- Plan for the rest of the app: [canvas app design and build plan](../../../docs/architecture/v0.1.23_CanvasAppBuildPlan.md).
 - Change history by block: [CHANGELOG](../../../CHANGELOG.md), sections 0.1.9 to 0.1.21.
 
 ## Folder layout

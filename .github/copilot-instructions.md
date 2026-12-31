@@ -55,4 +55,4 @@ If a push fails or the user rejects the change, keep the same version for the re
 
 ## Known gaps (do not invent answers)
 
-See [docs/project/v0.1.1_OpenQuestions.md](../docs/project/v0.1.1_OpenQuestions.md): missing checklist item 2.2, service roster, cadence dates, SBAR trigger rules, RAG thresholds, permission model.
+See [docs/project/v0.1.23_OpenQuestions.md](../docs/project/v0.1.23_OpenQuestions.md): missing checklist item 2.2, service roster, cadence dates, SBAR trigger rules, RAG thresholds, permission model.
