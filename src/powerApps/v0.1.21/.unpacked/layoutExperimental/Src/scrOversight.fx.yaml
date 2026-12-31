@@ -1,0 +1,494 @@
+scrOversight As screen:
+    ContentLanguage: =""
+    CopilotContext: |-
+        ={ ScreenName: Self.Name }
+    CopilotPromptSuggestions: =[]
+    LoadingSpinnerColor: =RGBA(0, 48, 135, 1)
+    OnVisible: =Set(varNavSection, "oversight")
+
+    conOvsRoot As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Width: =Parent.Width
+        ZIndex: =1
+
+        conOvsHeader As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(0, 48, 135, 1)
+            FillPortions: =0
+            Height: =64
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =8
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =1
+
+            btnOvsBack As modernButton:
+                AccessibleLabel: ="Back to the home screen"
+                Appearance: =ButtonAppearance.Secondary
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                Size: =0
+                Text: ="Back"
+                Width: =90
+                ZIndex: =1
+
+            lblOvsTitle As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(255, 255, 255, 1)
+                FillPortions: =1
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingLeft: =8
+                Size: =20
+                Text: ="Executive oversight - " & varCurrentPeriod.PeriodLabel_text
+                Wrap: =false
+                ZIndex: =2
+
+            lblOvsVersion As modernText:
+                AccessibleLabel: ="App version " & varAppVersion
+                Align: =Align.Right
+                BorderStyle: =""
+                Color: =RGBA(220, 228, 240, 1)
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingRight: =8
+                Size: =12
+                Text: ="v" & varAppVersion
+                Width: =90
+                Wrap: =false
+                ZIndex: =3
+
+        conOvsTiles As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            FillPortions: =0
+            Height: =84
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutGap: =12
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            ZIndex: =2
+
+            conOvsTileSubmitted As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(255, 255, 255, 1)
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =100
+                LayoutMode: =LayoutMode.Auto
+                PaddingTop: =8
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                ZIndex: =1
+
+                lblOvsSubmitted As modernText:
+                    AccessibleLabel: =Self.Text
+                    Align: =Align.Center
+                    BorderStyle: =""
+                    Color: =RGBA(0, 48, 135, 1)
+                    Font: =""
+                    FontWeight: =FontWeight.Bold
+                    Height: =68
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =16
+                    Text: =CountRows(Filter(colSubmissions, PeriodKey_text = varCurrentPeriod.PeriodKey_text, SubmissionStatus_choice = "Submitted")) & " of " & CountRows(colServices) & Char(10) & "Submitted"
+                    ZIndex: =1
+
+            conOvsTileOutstanding As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(237, 235, 233, 1)
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =100
+                LayoutMode: =LayoutMode.Auto
+                PaddingTop: =8
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                ZIndex: =2
+
+                lblOvsOutstanding As modernText:
+                    AccessibleLabel: =Self.Text
+                    Align: =Align.Center
+                    BorderStyle: =""
+                    Color: =RGBA(50, 49, 48, 1)
+                    Font: =""
+                    FontWeight: =FontWeight.Bold
+                    Height: =68
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =16
+                    Text: =CountRows(Filter(colSubmissions, PeriodKey_text = varCurrentPeriod.PeriodKey_text, SubmissionStatus_choice <> "Submitted")) & Char(10) & "Outstanding"
+                    ZIndex: =1
+
+            conOvsTileGreen As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(223, 246, 221, 1)
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =100
+                LayoutMode: =LayoutMode.Auto
+                PaddingTop: =8
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                ZIndex: =3
+
+                lblOvsGreen As modernText:
+                    AccessibleLabel: =Self.Text
+                    Align: =Align.Center
+                    BorderStyle: =""
+                    Color: =RGBA(16, 124, 16, 1)
+                    Font: =""
+                    FontWeight: =FontWeight.Bold
+                    Height: =68
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =16
+                    Text: =CountRows(Filter(colSubmissions, PeriodKey_text = varCurrentPeriod.PeriodKey_text, OverallRag_choice = "Green")) & Char(10) & "Green"
+                    ZIndex: =1
+
+            conOvsTileYellow As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(255, 244, 206, 1)
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =100
+                LayoutMode: =LayoutMode.Auto
+                PaddingTop: =8
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                ZIndex: =4
+
+                lblOvsYellow As modernText:
+                    AccessibleLabel: =Self.Text
+                    Align: =Align.Center
+                    BorderStyle: =""
+                    Color: =RGBA(138, 90, 0, 1)
+                    Font: =""
+                    FontWeight: =FontWeight.Bold
+                    Height: =68
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =16
+                    Text: =CountRows(Filter(colSubmissions, PeriodKey_text = varCurrentPeriod.PeriodKey_text, OverallRag_choice = "Yellow")) & Char(10) & "Yellow"
+                    ZIndex: =1
+
+            conOvsTileRed As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(253, 231, 233, 1)
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =100
+                LayoutMode: =LayoutMode.Auto
+                PaddingTop: =8
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                ZIndex: =5
+
+                lblOvsRed As modernText:
+                    AccessibleLabel: =Self.Text
+                    Align: =Align.Center
+                    BorderStyle: =""
+                    Color: =RGBA(164, 38, 44, 1)
+                    Font: =""
+                    FontWeight: =FontWeight.Bold
+                    Height: =68
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =16
+                    Text: =CountRows(Filter(colSubmissions, PeriodKey_text = varCurrentPeriod.PeriodKey_text, OverallRag_choice = "Red")) & Char(10) & "Red"
+                    ZIndex: =1
+
+            conOvsTileSbar As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                Fill: =RGBA(255, 255, 255, 1)
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =100
+                LayoutMode: =LayoutMode.Auto
+                PaddingTop: =8
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                ZIndex: =6
+
+                lblOvsSbar As modernText:
+                    AccessibleLabel: =Self.Text
+                    Align: =Align.Center
+                    BorderStyle: =""
+                    Color: =RGBA(164, 38, 44, 1)
+                    Font: =""
+                    FontWeight: =FontWeight.Bold
+                    Height: =68
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    Size: =16
+                    Text: =CountRows(Filter(colSbarReports, SbarStatus_choice <> "Closed" && SbarStatus_choice <> "Resolved")) & Char(10) & "Open SBARs"
+                    ZIndex: =1
+
+        conOvsFilter As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =52
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =12
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingLeft: =12
+            PaddingRight: =12
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            ZIndex: =3
+
+            lblOvsFilterCap As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =13
+                Text: ="Show status"
+                Width: =100
+                ZIndex: =1
+
+            drpOvsStatus As modernDropdown:
+                AccessibleLabel: ="Filter services by submission status"
+                Appearance: =Appearance.FilledDarker
+                BorderStyle: =""
+                Default: |-
+                    ={Value: "All"}
+                Font: =""
+                Height: =36
+                ItemDisplayText: =ThisItem.Value
+                Items: =["All", "Submitted", "Draft", "Not Started"]
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Required: =false
+                ValidationState: =ValidationState.None
+                Width: =220
+                ZIndex: =2
+
+            btnOvsSbarQueue As modernButton:
+                AccessibleLabel: ="View SBAR escalations"
+                Appearance: =ButtonAppearance.Secondary
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrSbar, ScreenTransition.None)
+                Size: =0
+                Text: ="View SBARs"
+                Width: =140
+                ZIndex: =3
+
+        galOvsServices As gallery.galleryVertical:
+            '#CopilotOverlayLabel': ="Filtered"
+            AccessibleLabel: ="Service submission status"
+            BorderColor: =App.Theme.Colors.Darker40
+            DelayItemLoading: =true
+            Fill: =RGBA(255, 255, 255, 1)
+            ItemAccessibleLabel: =ThisItem.ServiceName_text & ", " & ThisItem.SubmissionStatus_choice
+            Items: =Filter(colSubmissions, PeriodKey_text = varCurrentPeriod.PeriodKey_text, drpOvsStatus.Selected.Value = "All" || SubmissionStatus_choice = drpOvsStatus.Selected.Value)
+            Layout: =Layout.Vertical
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =200
+            LayoutMinWidth: =320
+            LoadingSpinner: =LoadingSpinner.Data
+            Selectable: =false
+            TemplatePadding: =2
+            TemplateSize: =56
+            ZIndex: =4
+
+            lblOvsRowService As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(0, 48, 135, 1)
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                Size: =14
+                Text: =ThisItem.ServiceName_text
+                Width: =Max(220, Parent.TemplateWidth - 560)
+                Wrap: =false
+                X: =12
+                Y: =12
+                ZIndex: =1
+
+            lblOvsRowStatus As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                Height: =28
+                Size: =13
+                Text: =ThisItem.SubmissionStatus_choice
+                Width: =110
+                Wrap: =false
+                X: =Parent.TemplateWidth - 520
+                Y: =12
+                ZIndex: =2
+
+            lblOvsRowRag As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =Switch(ThisItem.OverallRag_choice, "Green", RGBA(16, 124, 16, 1), "Yellow", RGBA(138, 90, 0, 1), "Red", RGBA(164, 38, 44, 1), RGBA(96, 94, 92, 1))
+                Font: =""
+                FontWeight: =FontWeight.Bold
+                Height: =28
+                Size: =13
+                Text: =ThisItem.OverallRag_choice
+                Width: =100
+                Wrap: =false
+                X: =Parent.TemplateWidth - 400
+                Y: =12
+                ZIndex: =3
+
+            lblOvsRowPct As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                Height: =28
+                Size: =13
+                Text: =If(ThisItem.SubmissionStatus_choice = "Submitted", ThisItem.PercentYes_num & "% Yes", "-")
+                Width: =90
+                Wrap: =false
+                X: =Parent.TemplateWidth - 290
+                Y: =12
+                ZIndex: =4
+
+            lblOvsRowDate As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(96, 94, 92, 1)
+                Font: =""
+                Height: =28
+                Size: =12
+                Text: |-
+                    =If(IsBlank(ThisItem.SubmittedDateTime_dt), "", Text(ThisItem.SubmittedDateTime_dt, "mmm d, h:mm AM/PM")) & If(ThisItem.SbarRequired_bool, "  |  SBAR", "")
+                Width: =180
+                Wrap: =false
+                X: =Parent.TemplateWidth - 192
+                Y: =12
+                ZIndex: =5
+

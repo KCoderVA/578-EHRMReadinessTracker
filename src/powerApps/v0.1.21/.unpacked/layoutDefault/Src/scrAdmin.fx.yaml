@@ -1,0 +1,1863 @@
+scrAdmin As screen:
+    ContentLanguage: =""
+    CopilotContext: |-
+        ={ ScreenName: Self.Name }
+    CopilotPromptSuggestions: =[]
+    LoadingSpinnerColor: =RGBA(0, 48, 135, 1)
+    OnVisible: |-
+        =Set(varNavSection, "admin");
+        ClearCollect(
+            colServices,
+            Table(
+                {
+                    ServiceKey_text: "SVC-DEMO-01",
+                    Title: "Primary Care (demo)",
+                    ServiceLine_choice: "Clinical"
+                },
+                {
+                    ServiceKey_text: "SVC-DEMO-02",
+                    Title: "Pharmacy (demo)",
+                    ServiceLine_choice: "Clinical Support"
+                },
+                {
+                    ServiceKey_text: "SVC-DEMO-03",
+                    Title: "Radiology (demo)",
+                    ServiceLine_choice: "Clinical Support"
+                },
+                {
+                    ServiceKey_text: "SVC-DEMO-04",
+                    Title: "Mental Health (demo)",
+                    ServiceLine_choice: "Clinical"
+                },
+                {
+                    ServiceKey_text: "SVC-DEMO-05",
+                    Title: "Health Information Management (demo)",
+                    ServiceLine_choice: "Administrative"
+                },
+                {
+                    ServiceKey_text: "SVC-DEMO-06",
+                    Title: "Surgery (demo)",
+                    ServiceLine_choice: "Clinical"
+                }
+            )
+        );
+        ClearCollect(
+            colPeriods,
+            Table(
+                {
+                    PeriodKey_text: "2026-P24",
+                    PeriodLabel_text: "Dec 7 - Dec 20, 2026 (demo)",
+                    PeriodStartDate_date: Date(
+                        2026,
+                        12,
+                        7
+                    ),
+                    DueDate_date: Date(
+                        2026,
+                        12,
+                        21
+                    ),
+                    PeriodStatus_choice: "Closed"
+                },
+                {
+                    PeriodKey_text: "2027-P01",
+                    PeriodLabel_text: "Dec 21, 2026 - Jan 4, 2027 (demo)",
+                    PeriodStartDate_date: Date(
+                        2026,
+                        12,
+                        21
+                    ),
+                    DueDate_date: Date(
+                        2027,
+                        1,
+                        4
+                    ),
+                    PeriodStatus_choice: "Open"
+                },
+                {
+                    PeriodKey_text: "2027-P02",
+                    PeriodLabel_text: "Jan 5 - Jan 18, 2027 (demo)",
+                    PeriodStartDate_date: Date(
+                        2027,
+                        1,
+                        5
+                    ),
+                    DueDate_date: Date(
+                        2027,
+                        1,
+                        19
+                    ),
+                    PeriodStatus_choice: "Scheduled"
+                }
+            )
+        );
+        Set(
+            varCurrentPeriod,
+            Coalesce(
+                LookUp(
+                    colPeriods,
+                    PeriodStatus_choice = "Open"
+                ),
+                Last(colPeriods)
+            )
+        );
+        ClearCollect(
+            colMyServices,
+            FirstN(
+                colServices,
+                If(
+                    varDemoMode = true,
+                    10,
+                    2
+                )
+            )
+        );
+        Set(
+            varSelectedService,
+            First(colMyServices)
+        );
+        ClearCollect(
+            colSubmissions,
+            Table(
+                {
+                    SubmissionKey_text: "2027-P01|SVC-DEMO-01",
+                    PeriodKey_text: "2027-P01",
+                    ServiceKey_text: "SVC-DEMO-01",
+                    ServiceName_text: "Primary Care (demo)",
+                    SubmissionStatus_choice: "Draft",
+                    OverallRag_choice: "Not Rated",
+                    PercentYes_num: 0,
+                    SubmittedDateTime_dt: Blank(),
+                    SbarRequired_bool: false
+                },
+                {
+                    SubmissionKey_text: "2027-P01|SVC-DEMO-02",
+                    PeriodKey_text: "2027-P01",
+                    ServiceKey_text: "SVC-DEMO-02",
+                    ServiceName_text: "Pharmacy (demo)",
+                    SubmissionStatus_choice: "Not Started",
+                    OverallRag_choice: "Not Rated",
+                    PercentYes_num: 0,
+                    SubmittedDateTime_dt: Blank(),
+                    SbarRequired_bool: false
+                },
+                {
+                    SubmissionKey_text: "2027-P01|SVC-DEMO-03",
+                    PeriodKey_text: "2027-P01",
+                    ServiceKey_text: "SVC-DEMO-03",
+                    ServiceName_text: "Radiology (demo)",
+                    SubmissionStatus_choice: "Submitted",
+                    OverallRag_choice: "Green",
+                    PercentYes_num: 89,
+                    SubmittedDateTime_dt: DateTime(
+                        2026,
+                        12,
+                        28,
+                        14,
+                        5,
+                        0
+                    ),
+                    SbarRequired_bool: false
+                },
+                {
+                    SubmissionKey_text: "2027-P01|SVC-DEMO-04",
+                    PeriodKey_text: "2027-P01",
+                    ServiceKey_text: "SVC-DEMO-04",
+                    ServiceName_text: "Mental Health (demo)",
+                    SubmissionStatus_choice: "Submitted",
+                    OverallRag_choice: "Yellow",
+                    PercentYes_num: 67,
+                    SubmittedDateTime_dt: DateTime(
+                        2026,
+                        12,
+                        29,
+                        9,
+                        40,
+                        0
+                    ),
+                    SbarRequired_bool: false
+                },
+                {
+                    SubmissionKey_text: "2027-P01|SVC-DEMO-05",
+                    PeriodKey_text: "2027-P01",
+                    ServiceKey_text: "SVC-DEMO-05",
+                    ServiceName_text: "Health Information Management (demo)",
+                    SubmissionStatus_choice: "Submitted",
+                    OverallRag_choice: "Red",
+                    PercentYes_num: 44,
+                    SubmittedDateTime_dt: DateTime(
+                        2026,
+                        12,
+                        29,
+                        16,
+                        20,
+                        0
+                    ),
+                    SbarRequired_bool: true
+                },
+                {
+                    SubmissionKey_text: "2027-P01|SVC-DEMO-06",
+                    PeriodKey_text: "2027-P01",
+                    ServiceKey_text: "SVC-DEMO-06",
+                    ServiceName_text: "Surgery (demo)",
+                    SubmissionStatus_choice: "Not Started",
+                    OverallRag_choice: "Not Rated",
+                    PercentYes_num: 0,
+                    SubmittedDateTime_dt: Blank(),
+                    SbarRequired_bool: false
+                }
+            )
+        );
+        ClearCollect(
+            colSbarReports,
+            Table(
+                {
+                    SbarKey_text: "SBAR-DEMO-001",
+                    ServiceKey_text: "SVC-DEMO-05",
+                    ServiceName_text: "Health Information Management (demo)",
+                    PeriodKey_text: "2027-P01",
+                    TriggerSource_choice: "Workflow Critical Risk",
+                    Severity_choice: "High",
+                    SbarStatus_choice: "Submitted",
+                    Situation_mtext: "Scanning backlog will not be cleared before go-live.",
+                    Background_mtext: "Two scanning positions are vacant.",
+                    Assessment_mtext: "Records may be incomplete in the new EHR on day one.",
+                    Recommendation_mtext: "Approve temporary overtime for scanning staff.",
+                    SubmittedDateTime_dt: DateTime(
+                        2026,
+                        12,
+                        29,
+                        16,
+                        25,
+                        0
+                    )
+                }
+            )
+        );
+        ClearCollect(
+            colWorkflowChanges,
+            Table(
+                {
+                    WorkflowKey_text: "SVC-DEMO-01|WF-01",
+                    ServiceKey_text: "SVC-DEMO-01",
+                    WorkflowNumber_num: 1,
+                    WorkflowArea_choice: "Scheduling",
+                    CurrentWorkflow_mtext: "Clerks book follow-ups in CPRS from paper RTC slips.",
+                    FederalEhrWorkflow_mtext: "Providers place RTC orders that drop into a scheduling worklist.",
+                    Rating_choice: "Mitigation Required",
+                    OwnerName_text: "Clinic supervisor (demo)",
+                    DueDate_date: Date(
+                        2027,
+                        1,
+                        15
+                    ),
+                    WorkflowStatus_choice: "In Progress"
+                },
+                {
+                    WorkflowKey_text: "SVC-DEMO-01|WF-02",
+                    ServiceKey_text: "SVC-DEMO-01",
+                    WorkflowNumber_num: 2,
+                    WorkflowArea_choice: "Pools and Worklists",
+                    CurrentWorkflow_mtext: "Nurses triage messages from a shared Outlook inbox.",
+                    FederalEhrWorkflow_mtext: "Messages route to a named message pool with an assigned owner.",
+                    Rating_choice: "Ready",
+                    OwnerName_text: "Nurse manager (demo)",
+                    DueDate_date: Date(
+                        2027,
+                        1,
+                        4
+                    ),
+                    WorkflowStatus_choice: "Ready"
+                }
+            )
+        );
+        ClearCollect(
+            colResponses,
+            ForAll(
+                colCatalog,
+                {
+                    ItemKey_text: ThisRecord.ItemKey_text,
+                    ResponseValue_choice: "",
+                    NumericValue_num: If(
+                        false,
+                        0
+                    ),
+                    StatusNotes_mtext: ""
+                }
+            )
+        )
+
+    conAdmRoot As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(245, 245, 245, 1)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Stretch
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGap: =12
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutMode: =LayoutMode.Auto
+        PaddingBottom: =16
+        PaddingLeft: =16
+        PaddingRight: =16
+        PaddingTop: =16
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Width: =Parent.Width
+        ZIndex: =1
+
+        conAdmHeader As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(0, 48, 135, 1)
+            FillPortions: =0
+            Height: =64
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =8
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =8
+            PaddingLeft: =8
+            PaddingRight: =8
+            PaddingTop: =8
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            ZIndex: =1
+
+            btnAdmBack As modernButton:
+                AccessibleLabel: ="Back to the home screen"
+                Appearance: =ButtonAppearance.Secondary
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: =Navigate(scrHome, ScreenTransition.None)
+                Size: =0
+                Text: ="Back"
+                Width: =90
+                ZIndex: =1
+
+            lblAdmTitle As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(255, 255, 255, 1)
+                FillPortions: =1
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingLeft: =8
+                Size: =20
+                Text: ="App administration"
+                Wrap: =false
+                ZIndex: =2
+
+            lblAdmVersion As modernText:
+                AccessibleLabel: ="App version " & varAppVersion
+                Align: =Align.Right
+                BorderStyle: =""
+                Color: =RGBA(220, 228, 240, 1)
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                PaddingRight: =8
+                Size: =12
+                Text: ="v" & varAppVersion
+                Width: =90
+                Wrap: =false
+                ZIndex: =3
+
+        conAdmRole As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(255, 244, 206, 1)
+            FillPortions: =0
+            Height: =64
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =12
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingLeft: =12
+            PaddingRight: =12
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Visible: |-
+                =If(
+                    Lower(varUserEmail) = "kyle.coder@va.gov",
+                    true,
+                    false
+                )
+            ZIndex: =2
+
+            lblAdmRoleCap As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =13
+                Text: |-
+                    ="Demo: view the app as"
+                Width: =170
+                ZIndex: =1
+
+            drpAdmRole As modernDropdown:
+                AccessibleLabel: ="Demo role to view the app as"
+                Appearance: =Appearance.FilledDarker
+                BorderStyle: =""
+                Default: |-
+                    ={Value: varUserRole}
+                Font: =""
+                Height: =36
+                ItemDisplayText: =ThisItem.Value
+                Items: =["App Owner", "Super User", "Executive Leadership", "Executive Support", "Service Chief", "Assistant Manager", "Employee"]
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnChange: |-
+                    =Set(varUserRole, Self.Selected.Value);
+                    Set(varIsOwner, varUserRole = "App Owner");
+                    Set(varIsSuper, varUserRole = "Super User");
+                    Set(varIsExec, varUserRole in ["Executive Leadership", "Executive Support", "Super User", "App Owner"]);
+                    Set(varIsReporter, varUserRole in ["Service Chief", "Assistant Manager", "Super User", "App Owner"])
+                Required: =false
+                ValidationState: =ValidationState.None
+                Width: =240
+                ZIndex: =2
+
+            lblAdmRoleInfo As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                FillPortions: =1
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =12
+                Text: |-
+                    ="Check-in access: " & If(varIsReporter, "Yes", "No") & "   |   Oversight access: " & If(varIsExec, "Yes", "No") & "   |   Admin access: " & If(varIsOwner || varIsSuper, "Yes", "No")
+                ZIndex: =3
+
+        conAdmListBar As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            FillPortions: =0
+            Height: =36
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =12
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            RadiusBottomLeft: =4
+            RadiusBottomRight: =4
+            RadiusTopLeft: =4
+            RadiusTopRight: =4
+            ZIndex: =3
+
+            btnAdmAddService As modernButton:
+                AccessibleLabel: ="Add a new service"
+                BorderStyle: =""
+                Font: =""
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: |-
+                    =Set(varSvcEdit, Defaults(EhrmServices));
+                    Set(varSvcIsNew, true);
+                    Set(varSvcError, "");
+                    Set(varSvcEditOpen, true)
+                Size: =0
+                Text: ="Add service"
+                Visible: =varIsOwner || varIsSuper
+                Width: =130
+                ZIndex: =2
+
+            lblAdmListTitle As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                FillPortions: =1
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Text: ="Services and leadership - select a row to edit"
+                ZIndex: =33
+
+        galAdmServices As gallery.galleryVertical:
+            '#CopilotOverlayLabel': ="Filtered"
+            AccessibleLabel: ="Services and leadership"
+            BorderColor: =App.Theme.Colors.Darker40
+            DelayItemLoading: =true
+            Fill: =RGBA(255, 255, 255, 1)
+            ItemAccessibleLabel: =ThisItem.Title
+            Items: =Sort(EhrmServices, Title, SortOrder.Ascending)
+            Layout: =Layout.Vertical
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =200
+            LayoutMinWidth: =320
+            LoadingSpinner: =LoadingSpinner.Data
+            OnSelect: |-
+                =If(
+                    varIsOwner || varIsSuper,
+                    Set(varSvcEdit, ThisItem);
+                    Set(varSvcIsNew, false);
+                    Set(varSvcError, "");
+                    Set(varSvcEditOpen, true)
+                )
+            TemplatePadding: =2
+            TemplateSize: |
+                =45
+            ZIndex: =4
+
+            lblAdmRowService As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(0, 48, 135, 1)
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                Height: =28
+                OnSelect: =Select(Parent)
+                Size: =13
+                Text: =ThisItem.Title & If(Coalesce(ThisItem.IsActive_bool, 1) = 0, " (inactive)", "")
+                Width: =Parent.TemplateWidth * 0.3
+                Wrap: =false
+                X: =12
+                Y: =2
+                ZIndex: =1
+
+            lblAdmRowLine As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(96, 94, 92, 1)
+                Font: =""
+                Height: =28
+                OnSelect: =Select(Parent)
+                Size: =12
+                Text: =ThisItem.ServiceLine_choice.Value
+                Width: =Parent.TemplateWidth * 0.18
+                Wrap: =false
+                X: =Parent.TemplateWidth * 0.32
+                Y: =2
+                ZIndex: =2
+
+            lblAdmRowChief As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                Height: =28
+                OnSelect: =Select(Parent)
+                Size: =12
+                Text: |-
+                    ="Chief: " & Coalesce(ThisItem.ServiceChief_person.DisplayName, "not assigned")
+                Width: =Parent.TemplateWidth * 0.22
+                Wrap: =false
+                X: =Parent.TemplateWidth * 0.51
+                Y: =2
+                ZIndex: =3
+
+            lblAdmRowAsst As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Font: =""
+                Height: =28
+                OnSelect: =Select(Parent)
+                Size: =12
+                Text: |-
+                    ="Assistants: " & Coalesce(Concat(ThisItem.AssistantManager_person, DisplayName, "; "), "none")
+                Width: =Parent.TemplateWidth * 0.25
+                Wrap: =false
+                X: =Parent.TemplateWidth * 0.74
+                Y: =2
+                ZIndex: =4
+
+            Rectangle4 As rectangle:
+                BorderColor: =RGBA(9, 33, 98, 1)
+                BorderThickness: =2
+                DisabledFill: =RGBA(161, 159, 157, 1)
+                Fill: =RGBA(0, 0, 0, 0)
+                FocusedBorderThickness: =4
+                Height: =Parent.TemplateHeight - (Self.Y * 2)
+                HoverFill: =RGBA(102, 174, 229, 0.33)
+                OnSelect: =Select(Parent)
+                PressedFill: =RGBA(0, 120, 212, 1)
+                Width: =Parent.TemplateWidth - (Self.X * 2) - 10
+                X: =2
+                Y: =2
+                ZIndex: =5
+
+        conAdmData As groupContainer.horizontalAutoLayoutContainer:
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(253, 231, 233, 1)
+            FillPortions: =0
+            Height: =64
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutGap: =12
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingLeft: =12
+            PaddingRight: =12
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Visible: =varIsOwner || varIsSuper
+            ZIndex: =5
+
+            btnAdmErase As modernButton:
+                AccessibleLabel: ="Erase all rows in the nine test lists. The services list is kept."
+                Appearance: =ButtonAppearance.Secondary
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: |-
+                    =Set(varDataStatus, "Erasing SharePoint rows...");
+                    If(!IsEmpty(EhrmChecklistCatalog), ClearCollect(colBakCatalog, EhrmChecklistCatalog));
+                    If(!IsEmpty(EhrmReportingPeriods), ClearCollect(colBakPeriods, EhrmReportingPeriods));
+                    If(!IsEmpty(EhrmUserRoles), ClearCollect(colBakRoles, EhrmUserRoles));
+                    If(!IsEmpty(EhrmAppConfig), ClearCollect(colBakConfig, EhrmAppConfig));
+                    RemoveIf(EhrmSubmissions, true);
+                    RemoveIf(EhrmChecklistResponses, true);
+                    RemoveIf(EhrmWorkflowChanges, true);
+                    RemoveIf(EhrmSbarReports, true);
+                    RemoveIf(EhrmAuditLog, true);
+                    RemoveIf(EhrmChecklistCatalog, true);
+                    RemoveIf(EhrmReportingPeriods, true);
+                    RemoveIf(EhrmUserRoles, true);
+                    RemoveIf(EhrmAppConfig, true);
+                    RemoveIf(colSubmissions, !StartsWith(ServiceKey_text, "SVC-DEMO"));
+                    RemoveIf(colSbarReports, !StartsWith(ServiceKey_text, "SVC-DEMO"));
+                    RemoveIf(colWorkflowChanges, !StartsWith(ServiceKey_text, "SVC-DEMO"));
+                    Set(varDataStatus, "Erased 9 lists. Click Create test data before reloading the app.")
+                Size: =0
+                Text: ="Erase SharePoint test data"
+                Width: =230
+                ZIndex: =1
+
+            btnAdmSeed As modernButton:
+                AccessibleLabel: ="Create test data in the nine SharePoint lists"
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: |-
+                    =Set(varDataStatus, "Creating test data, please wait...");
+                    // 1. Setup lists: restored from the backup taken by the erase button (only when empty)
+                    If(
+                        IsEmpty(EhrmChecklistCatalog),
+                        If(
+                            CountRows(colBakCatalog) > 0,
+                            ForAll(Sort(colBakCatalog, ID) As r, Patch(EhrmChecklistCatalog, Defaults(EhrmChecklistCatalog), {Title: r.Title, ItemKey_text: r.ItemKey_text, SectionNumber_num: r.SectionNumber_num, SectionName_text: r.SectionName_text, ItemText_mtext: r.ItemText_mtext, ValueKind_choice: r.ValueKind_choice, ValueLabel_text: r.ValueLabel_text, TargetValue_num: r.TargetValue_num, DataSourceUrl_url: r.DataSourceUrl_url, GateDate_date: r.GateDate_date, GateNote_text: r.GateNote_text, SbarTrigger_choice: r.SbarTrigger_choice, UsesWorkflowPlan_bool: r.UsesWorkflowPlan_bool, HelpText_mtext: r.HelpText_mtext, SortOrder_num: r.SortOrder_num, CatalogVersion_text: r.CatalogVersion_text, IsActive_bool: r.IsActive_bool, Instructions_hyperlink: r.Instructions_hyperlink})),
+                            ForAll(
+                                Sequence(19) As n,
+                                With(
+                                    {k: Index(["1.1", "1.2", "1.3", "1.4", "2.1", "2.3", "2.4", "2.5", "2.6", "2.7", "2.8", "2.9", "2.10", "3.1", "3.2", "3.3", "3.4", "3.5", "3.6"], n.Value).Value},
+                                    Patch(EhrmChecklistCatalog, Defaults(EhrmChecklistCatalog), {Title: k, ItemKey_text: k, SectionNumber_num: Value(Left(k, 1)), SectionName_text: Switch(Left(k, 1), "1", "Clean Up CPRS Data", "2", "Lead the Change", "Prepare Your Staff"), ItemText_mtext: "Placeholder text for item " & k & " (restore the original from the SharePoint recycle bin)", ValueKind_choice: {Value: "None"}, UsesWorkflowPlan_bool: 0, SortOrder_num: n.Value, IsActive_bool: 1})
+                                )
+                            )
+                        )
+                    );
+                    If(
+                        IsEmpty(EhrmReportingPeriods),
+                        If(
+                            CountRows(colBakPeriods) > 0,
+                            ForAll(Sort(colBakPeriods, ID) As r, Patch(EhrmReportingPeriods, Defaults(EhrmReportingPeriods), {Title: r.Title, PeriodNumber_num: r.PeriodNumber_num, PeriodLabel_text: r.PeriodLabel_text, PeriodStartDate_date: r.PeriodStartDate_date, DueDate_date: r.DueDate_date, PeriodStatus_choice: r.PeriodStatus_choice, DatesConfirmed_bool: r.DatesConfirmed_bool, Notes_mtext: r.Notes_mtext})),
+                            ForAll(Sequence(12) As n, Patch(EhrmReportingPeriods, Defaults(EhrmReportingPeriods), {Title: "2027-P" & Text(n.Value, "00"), PeriodNumber_num: n.Value, PeriodLabel_text: "TEST period " & n.Value, PeriodStartDate_date: DateAdd(Date(2026, 12, 21), (n.Value - 1) * 14, TimeUnit.Days), DueDate_date: DateAdd(Date(2027, 1, 4), (n.Value - 1) * 14, TimeUnit.Days), PeriodStatus_choice: {Value: If(n.Value = 1, "Open", "Scheduled")}, DatesConfirmed_bool: 0}))
+                        )
+                    );
+                    If(
+                        IsEmpty(EhrmUserRoles),
+                        If(
+                            CountRows(colBakRoles) > 0,
+                            ForAll(Sort(colBakRoles, ID) As r, Patch(EhrmUserRoles, Defaults(EhrmUserRoles), {Title: r.Title, UserRole_choice: r.UserRole_choice, ServiceKey_text: r.ServiceKey_text, ReceivesAlerts_bool: r.ReceivesAlerts_bool, IsActive_bool: r.IsActive_bool, Notes_mtext: r.Notes_mtext, User_person: r.User_person})),
+                            Patch(EhrmUserRoles, Defaults(EhrmUserRoles), {Title: "TEST App Owner", UserRole_choice: {Value: "App Owner"}, IsActive_bool: 1, ReceivesAlerts_bool: 0})
+                        )
+                    );
+                    If(
+                        IsEmpty(EhrmAppConfig),
+                        If(
+                            CountRows(colBakConfig) > 0,
+                            ForAll(Sort(colBakConfig, ID) As r, Patch(EhrmAppConfig, Defaults(EhrmAppConfig), {Title: r.Title, ConfigValue_mtext: r.ConfigValue_mtext, ConfigGroup_choice: r.ConfigGroup_choice, ValueType_choice: r.ValueType_choice, Description_text: r.Description_text, IsActive_bool: r.IsActive_bool})),
+                            Patch(EhrmAppConfig, Defaults(EhrmAppConfig), {Title: "GoLiveDate", ConfigValue_mtext: "2027-01-04", ConfigGroup_choice: {Value: "General"}, ValueType_choice: {Value: "Date"}, IsActive_bool: 1})
+                        )
+                    );
+                    // 2. Test rows, using the first 12 real services
+                    ClearCollect(colSeedSvc, ForAll(Sequence(Min(12, CountRows(EhrmServices))) As n, With({s: Index(FirstN(EhrmServices, 12), n.Value)}, {n: n.Value, key: s.ServiceKey_text, name: s.Title, rag: Index(["Green", "Yellow", "Red"], RandBetween(1, 3)).Value})));
+                    ForAll(
+                        colSeedSvc As s,
+                        With(
+                            {yes: Switch(s.rag, "Green", RandBetween(16, 19), "Yellow", RandBetween(11, 15), RandBetween(6, 10))},
+                            Patch(EhrmSubmissions, Defaults(EhrmSubmissions), {Title: "TEST 2027-P01 " & s.name, SubmissionKey_text: "2027-P01|" & s.key, PeriodKey_text: "2027-P01", ServiceKey_text: s.key, ServiceName_text: s.name, SubmissionStatus_choice: {Value: If(Mod(s.n, 4) = 0, "Draft", "Submitted")}, DueDate_date: Date(2027, 1, 4), SubmittedDateTime_dt: DateAdd(Now(), -RandBetween(1, 72), TimeUnit.Hours), YesCount_num: yes, InProgressCount_num: 19 - yes, NoCount_num: 0, NaCount_num: 0, ApplicableItemCount_num: 19, PercentYes_num: Round(yes / 19 * 100, 0), OverallRag_choice: {Value: s.rag}, SbarRequired_bool: If(s.rag = "Red", 1, 0), ReviewStatus_choice: {Value: "Not Reviewed"}, AppVersion_text: varAppVersion})
+                        )
+                    );
+                    ForAll(
+                        FirstN(colSeedSvc, 10) As s,
+                        Patch(EhrmSbarReports, Defaults(EhrmSbarReports), {Title: "TEST SBAR " & s.n, ServiceKey_text: s.key, ServiceName_text: s.name, PeriodKey_text: "2027-P01", SubmissionKey_text: "2027-P01|" & s.key, TriggerSource_choice: {Value: Index(["Checklist Item", "Workflow Critical Risk", "Manual"], RandBetween(1, 3)).Value}, Severity_choice: {Value: Index(["Moderate", "High", "Showstopper"], RandBetween(1, 3)).Value}, SbarStatus_choice: {Value: Index(["Submitted", "Acknowledged", "In Review", "Mitigating"], RandBetween(1, 4)).Value}, Situation_mtext: "TEST: " & Index(["Training completion is behind schedule.", "A referral queue has no named owner.", "CPRS alert backlog is not decreasing.", "Protected practice time is not scheduled."], RandBetween(1, 4)).Value, Background_mtext: "Test data generated by the app.", Assessment_mtext: "Go-live readiness is at risk.", Recommendation_mtext: "Executive follow-up requested.", SubmittedByName_text: "Test Submitter", SubmittedDateTime_dt: DateAdd(Now(), -RandBetween(1, 72), TimeUnit.Hours), EscalationLevel_num: RandBetween(0, 2)})
+                    );
+                    ForAll(
+                        colSeedSvc As s,
+                        Patch(EhrmWorkflowChanges, Defaults(EhrmWorkflowChanges), {Title: "TEST workflow " & s.n, WorkflowKey_text: s.key & "|WF-01", ServiceKey_text: s.key, ServiceName_text: s.name, WorkflowNumber_num: 1, WorkflowArea_choice: Index(["Scheduling", "Clinical Documentation", "Orders and Results", "Pharmacy", "Referrals and Consults"], RandBetween(1, 5)).Value, CurrentWorkflow_mtext: "TEST: current CPRS process.", FederalEhrWorkflow_mtext: "TEST: new Federal EHR process.", Rating_choice: Index(["Ready", "Mitigation Required", "Critical Risk"], RandBetween(1, 3)).Value, WorkflowStatus_choice: "In Progress"})
+                    );
+                    ForAll(
+                        Sort(EhrmChecklistCatalog, ID) As c,
+                        With(
+                            {s: First(colSeedSvc)},
+                            Patch(EhrmChecklistResponses, Defaults(EhrmChecklistResponses), {Title: "TEST " & s.key & " " & c.ItemKey_text, ResponseKey_text: "2027-P01|" & s.key & "|" & c.ItemKey_text, SubmissionKey_text: "2027-P01|" & s.key, PeriodKey_text: "2027-P01", ServiceKey_text: s.key, SectionNumber_num: c.SectionNumber_num, ResponseValue_choice: {Value: Index(["Yes", "Yes", "In Progress", "No", "N/A"], RandBetween(1, 5)).Value}, StatusNotes_mtext: "Test data"})
+                        )
+                    );
+                    ForAll(
+                        colSeedSvc As s,
+                        Patch(EhrmAuditLog, Defaults(EhrmAuditLog), {Title: "TEST audit " & s.n, EventDateTime_dt: Text(Now(), "yyyy-mm-dd hh:mm"), EventType_choice: {Value: "Submitted"}, EventSource_choice: {Value: "Canvas App"}, ActorName_text: varUserName})
+                    );
+                    // 3. Show the new rows in the app
+                    ClearCollect(colCatalog, EhrmChecklistCatalog);
+                    ClearCollect(colResponses, ForAll(colCatalog, {ItemKey_text: ThisRecord.ItemKey_text, ResponseValue_choice: "", NumericValue_num: If(false, 0), StatusNotes_mtext: ""}));
+                    RemoveIf(colSubmissions, !StartsWith(ServiceKey_text, "SVC-DEMO"));
+                    Collect(colSubmissions, ForAll(EhrmSubmissions As x, {SubmissionKey_text: x.SubmissionKey_text, PeriodKey_text: x.PeriodKey_text, ServiceKey_text: x.ServiceKey_text, ServiceName_text: x.ServiceName_text, SubmissionStatus_choice: x.SubmissionStatus_choice.Value, OverallRag_choice: x.OverallRag_choice.Value, PercentYes_num: x.PercentYes_num, SubmittedDateTime_dt: x.SubmittedDateTime_dt, SbarRequired_bool: x.SbarRequired_bool = 1}));
+                    RemoveIf(colSbarReports, !StartsWith(ServiceKey_text, "SVC-DEMO"));
+                    Collect(colSbarReports, ForAll(EhrmSbarReports As x, {SbarKey_text: x.Title, ServiceKey_text: x.ServiceKey_text, ServiceName_text: x.ServiceName_text, PeriodKey_text: x.PeriodKey_text, TriggerSource_choice: x.TriggerSource_choice.Value, Severity_choice: x.Severity_choice.Value, SbarStatus_choice: x.SbarStatus_choice.Value, Situation_mtext: x.Situation_mtext, Background_mtext: x.Background_mtext, Assessment_mtext: x.Assessment_mtext, Recommendation_mtext: x.Recommendation_mtext, SubmittedDateTime_dt: x.SubmittedDateTime_dt}));
+                    Set(varDataStatus, "Test data created: " & CountRows(colSeedSvc) & " submissions, " & Min(10, CountRows(colSeedSvc)) & " SBARs.")
+                Size: =0
+                Text: ="Create test data"
+                Width: =170
+                ZIndex: =2
+
+            btnAdmSyncPeople As modernButton:
+                AccessibleLabel: ="Fill the person columns in the services list from the directory"
+                Appearance: =ButtonAppearance.Secondary
+                BorderStyle: =""
+                Font: =""
+                Height: =36
+                Layout: =ButtonLayout.TextOnly
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                OnSelect: |-
+                    =Set(varDataStatus, "Looking up service leaders in the directory, please wait...");
+                    ClearCollect(colSyncSvc, EhrmServices);
+                    Clear(colSyncMissing);
+                    Clear(colSyncDone);
+                    ForAll(
+                        colSyncSvc As r,
+                        // Service chief: exact match on mail or sign-in name only
+                        With(
+                            {e: Lower(Trim(r.ServiceChiefEmail_text))},
+                            If(
+                                !IsBlank(e),
+                                With(
+                                    {u: LookUp(Office365Users.SearchUserV2({searchTerm: e, top: 5}).value, Lower(Mail) = e || Lower(UserPrincipalName) = e)},
+                                    If(
+                                        IsBlank(u.Id),
+                                        Collect(colSyncMissing, {Email: e}),
+                                        Lower(Coalesce(r.ServiceChief_person.Email, "")) <> Lower(u.Mail),
+                                        IfError(
+                                            Patch(EhrmServices, LookUp(EhrmServices, ID = r.ID), {ServiceChief_person: {Claims: "i:0#.f|membership|" & Lower(u.UserPrincipalName), DisplayName: u.DisplayName, Email: u.Mail, Department: Coalesce(u.Department, ""), JobTitle: Coalesce(u.JobTitle, ""), Picture: ""}});
+                                            Collect(colSyncDone, {ID: r.ID}),
+                                            Collect(colSyncMissing, {Email: e})
+                                        )
+                                    )
+                                )
+                            )
+                        );
+                        // Assistant managers: semicolon-separated list
+                        If(
+                            !IsBlank(r.AssistantManagerEmails_text),
+                            With(
+                                {found: ForAll(
+                                    Filter(Split(r.AssistantManagerEmails_text, ";"), !IsBlank(Trim(Value))) As p,
+                                    With(
+                                        {e: Lower(Trim(p.Value))},
+                                        With(
+                                            {u: LookUp(Office365Users.SearchUserV2({searchTerm: e, top: 5}).value, Lower(Mail) = e || Lower(UserPrincipalName) = e)},
+                                            {Ok: !IsBlank(u.Id), Sought: e, Claims: "i:0#.f|membership|" & Lower(u.UserPrincipalName), DisplayName: u.DisplayName, Email: u.Mail, Department: Coalesce(u.Department, ""), JobTitle: Coalesce(u.JobTitle, ""), Picture: ""}
+                                        )
+                                    )
+                                )},
+                                ForAll(Filter(found, !Ok) As m, Collect(colSyncMissing, {Email: m.Sought}));
+                                // Only write when every address matched, so existing people are never dropped
+                                If(
+                                    CountRows(Filter(found, !Ok)) = 0 && Concat(Sort(found, Lower(Email)), Lower(Email), ";") <> Concat(Sort(r.AssistantManager_person, Lower(Email)), Lower(Email), ";"),
+                                    IfError(
+                                        Patch(EhrmServices, LookUp(EhrmServices, ID = r.ID), {AssistantManager_person: ForAll(found As f, {Claims: f.Claims, DisplayName: f.DisplayName, Email: f.Email, Department: f.Department, JobTitle: f.JobTitle, Picture: f.Picture})});
+                                        Collect(colSyncDone, {ID: r.ID}),
+                                        ForAll(found As f, Collect(colSyncMissing, {Email: f.Sought}))
+                                    )
+                                )
+                            )
+                        )
+                    );
+                    Set(varDataStatus, "Directory sync finished: " & CountRows(Distinct(colSyncDone, ID)) & " services updated, " & CountRows(Distinct(colSyncMissing, Email)) & " addresses not matched or not saved.")
+                Size: =0
+                Text: ="Sync leaders from directory"
+                Width: =230
+                ZIndex: =3
+
+            lblAdmDataStatus As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                FillPortions: =1
+                Font: =""
+                Height: =40
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =12
+                Text: =Coalesce(varDataStatus, "Test-data tools. The services list is never changed.")
+                ZIndex: =4
+
+    conSvcOverlay As groupContainer.horizontalAutoLayoutContainer:
+        DropShadow: =DropShadow.Light
+        Fill: =RGBA(0, 0, 0, 0.55)
+        Height: =Parent.Height
+        LayoutAlignItems: =LayoutAlignItems.Center
+        LayoutDirection: =LayoutDirection.Vertical
+        LayoutGridColumnMinWidth: =0
+        LayoutGridColumns: =6
+        LayoutGridRowMinHeight: =0
+        LayoutGridRows: =6
+        LayoutJustifyContent: =LayoutJustifyContent.Center
+        LayoutMode: =LayoutMode.Auto
+        RadiusBottomLeft: =4
+        RadiusBottomRight: =4
+        RadiusTopLeft: =4
+        RadiusTopRight: =4
+        Visible: =varSvcEditOpen && (varIsOwner || varIsSuper)
+        Width: =Parent.Width
+        ZIndex: =2
+
+        conSvcCard As groupContainer.horizontalAutoLayoutContainer:
+            AlignInContainer: =AlignInContainer.Center
+            DropShadow: =DropShadow.Light
+            Fill: =RGBA(255, 255, 255, 1)
+            FillPortions: =0
+            Height: =Min(Parent.Height - 24, 760)
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =8
+            LayoutGridColumnMinWidth: =0
+            LayoutGridColumns: =6
+            LayoutGridRowMinHeight: =0
+            LayoutGridRows: =6
+            LayoutMaxHeight: =0
+            LayoutMaxWidth: =0
+            LayoutMinHeight: =100
+            LayoutMinWidth: =250
+            LayoutMode: =LayoutMode.Auto
+            PaddingBottom: =12
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =12
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Width: =Min(Parent.Width - 24, 820)
+            ZIndex: =1
+
+            lblSvcHeading As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(0, 48, 135, 1)
+                Font: =""
+                FontWeight: =FontWeight.Semibold
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =18
+                Text: =If(varSvcIsNew, "Add a service", "Edit service - " & varSvcEdit.Title)
+                Wrap: =false
+                ZIndex: =1
+
+            conSvcScroll As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                LayoutAlignItems: =LayoutAlignItems.Stretch
+                LayoutDirection: =LayoutDirection.Vertical
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                LayoutOverflowY: =LayoutOverflow.Scroll
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                ZIndex: =2
+
+                conSvcFields As groupContainer.manualLayoutContainer:
+                    DropShadow: =DropShadow.Light
+                    FillPortions: =0
+                    Height: =628
+                    LayoutGridColumnMinWidth: =0
+                    LayoutGridColumns: =6
+                    LayoutGridRowMinHeight: =0
+                    LayoutGridRows: =6
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    LayoutMinHeight: =100
+                    LayoutMinWidth: =250
+                    RadiusBottomLeft: =4
+                    RadiusBottomRight: =4
+                    RadiusTopLeft: =4
+                    RadiusTopRight: =4
+                    ZIndex: =1
+
+                    lblSvcName As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Service name (required)"
+                        Width: =(Parent.Width - 32) / 2
+                        ZIndex: =1
+
+                    txtSvcName As modernTextInput:
+                        AccessibleLabel: ="Service name"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: =varSvcEdit.Title
+                        Font: =""
+                        Placeholder: ="Enter text"
+                        Required: =false
+                        TriggerOutput: =TriggerOutput.Keypress
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =27
+                        ZIndex: =2
+
+                    lblSvcKey As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: =If(varSvcIsNew, "Service key (required, unique)", "Service key (cannot change)")
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        ZIndex: =3
+
+                    txtSvcKey As modernTextInput:
+                        AccessibleLabel: ="Service key"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: |-
+                            =//varSvcEdit.ServiceKey_text
+                            "SVC-0" & CountRows(
+                                Filter(
+                                    EhrmServices,
+                                    OrgLevel_num = 1
+                                )
+                            ) + 1
+                        DisplayMode: =If(varSvcIsNew, DisplayMode.Edit, DisplayMode.View)
+                        Font: =""
+                        Placeholder: ="Enter text"
+                        Required: =false
+                        TriggerOutput: =TriggerOutput.Keypress
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =27
+                        ZIndex: =4
+
+                    lblSvcLine As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Service line"
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =64
+                        ZIndex: =5
+
+                    cmbSvcLine As modernCombobox:
+                        AccessibleLabel: ="Service line"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        DefaultSelectedItems: =Filter(Choices(EhrmServices.ServiceLine_choice), Value = varSvcEdit.ServiceLine_choice.Value)
+                        Font: =""
+                        InputTextPlaceholder: ="Find items"
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =Choices(EhrmServices.ServiceLine_choice)
+                        Required: =false
+                        SelectMultiple: =false
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =91
+                        ZIndex: =6
+
+                    lblSvcLevel As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Organization level (number)"
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =64
+                        ZIndex: =7
+
+                    txtSvcLevel As modernTextInput:
+                        AccessibleLabel: ="Organization level"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: =Text(varSvcEdit.OrgLevel_num)
+                        Font: =""
+                        Placeholder: ="Enter text"
+                        Required: =false
+                        TriggerOutput: =TriggerOutput.Keypress
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =91
+                        ZIndex: =8
+
+                    lblSvcParent As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Reports to (parent service)"
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =128
+                        ZIndex: =9
+
+                    cmbSvcParent As modernCombobox:
+                        AccessibleLabel: ="Parent service"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        DefaultSelectedItems: |
+                            =/*Filter(
+                                Table(
+                                    {
+                                        Key: varSvcEdit.ParentServiceKey_text,
+                                        Name: Coalesce(
+                                            LookUp(
+                                                EhrmServices,
+                                                ServiceKey_text = varSvcEdit.ParentServiceKey_text
+                                            ).Title,
+                                            varSvcEdit.ParentServiceKey_text
+                                        )
+                                    }
+                                ),
+                                !IsBlank(Key)
+                            )*/
+                        Font: =""
+                        InputTextPlaceholder: ="Find items"
+                        ItemDisplayText: =ThisItem.Name
+                        Items: |-
+                            =If(
+                                Int(txtSvcLevel.Text) <= 1,
+                                With(
+                                    {
+                                        lvl: IfError(
+                                            Coalesce(
+                                                Value(Trim(txtSvcLevel.Text)),
+                                                0
+                                            ),
+                                            0
+                                        )
+                                    },
+                                    ForAll(
+                                        Sort(
+                                            Filter(
+                                                EhrmServices,
+                                                Switch(
+                                                    true,
+                                                    lvl <= 1,
+                                                    OrgLevel_num <= 2,
+                                                    lvl = 2,
+                                                    OrgLevel_num >= 2,
+                                                    OrgLevel_num >= 3
+                                                )
+                                            ),
+                                            Title,
+                                            SortOrder.Ascending
+                                        ) As s,
+                                        {
+                                            Key: s.ServiceKey_text,
+                                            Name: s.Title,
+                                            OrgLevel: s.OrgLevel_num,
+                                            ParentKey: s.ParentServiceKey_text
+                                        }
+                                    )
+                                ),
+                                Int(txtSvcLevel.Text) >= 2,
+                                Table(
+                                    {
+                                        Key: txtSvcKey.Text,
+                                        Name: txtSvcName.Text,
+                                        OrgLevel: Int(txtSvcLevel.Text),
+                                        ParentKey: Blank()
+                                    },
+                                    With(
+                                        {
+                                            lvl: IfError(
+                                                Coalesce(
+                                                    Value(Trim(txtSvcLevel.Text)),
+                                                    0
+                                                ),
+                                                0
+                                            )
+                                        },
+                                        ForAll(
+                                            Sort(
+                                                Filter(
+                                                    EhrmServices,
+                                                    Switch(
+                                                        true,
+                                                        lvl <= 1,
+                                                        OrgLevel_num <= 2,
+                                                        lvl = 2,
+                                                        OrgLevel_num >= 2,
+                                                        OrgLevel_num >= 3
+                                                    )
+                                                ),
+                                                Title,
+                                                SortOrder.Ascending
+                                            ) As s,
+                                            {
+                                                Key: s.ServiceKey_text,
+                                                Name: s.Title,
+                                                OrgLevel: s.OrgLevel_num,
+                                                ParentKey: s.ParentServiceKey_text
+                                            }
+                                        )
+                                    )
+                                )
+                            )
+                            //If(Int(txtSvcLevel.Text)<=1,Filter(ForAll(Sort(EhrmServices,Title,SortOrder.Ascending) As s,{Key:s.ServiceKey_text,Name:s.Title,OrgLevel:s.OrgLevel_num,ParentKey:s.ParentServiceKey_text}),OrgLevel<=2,ParentKey in ThisRecord.Key),Int(txtSvcLevel.Text)=2,Filter(ForAll(Sort(EhrmServices,Title,SortOrder.Ascending) As s,{Key:s.ServiceKey_text,Name:s.Title,OrgLevel:s.OrgLevel_num,ParentKey:s.ParentServiceKey_text}),OrgLevel>=2,ParentKey in ThisRecord.Key),Int(txtSvcLevel.Text)>=3,Filter(ForAll(Sort(EhrmServices,Title,SortOrder.Ascending) As s,{Key:s.ServiceKey_text,Name:s.Title,OrgLevel:s.OrgLevel_num,ParentKey:s.ParentServiceKey_text}),OrgLevel>=3,ParentKey in ThisRecord.Key),Sort(EhrmServices,Title,SortOrder.Ascending))
+                            /*Table(
+                                With(
+                                {
+                                    lvl: IfError(Coalesce(Value(Trim(txtSvcLevel.Text)), 0), 0)
+                                },
+                                ForAll(
+                                    Sort(
+                                        Filter(
+                                            EhrmServices,
+                                            Switch(
+                                                true,
+                                                lvl <= 1, OrgLevel_num <= 2,
+                                                lvl = 2, OrgLevel_num >= 2,
+                                                OrgLevel_num >= 3
+                                            )
+                                        ),
+                                        Title,
+                                        SortOrder.Ascending
+                                    ) As s,
+                                    {
+                                        Key: s.ServiceKey_text,
+                                        Name: s.Title,
+                                        OrgLevel: s.OrgLevel_num,
+                                        ParentKey: s.ParentServiceKey_text
+                                    }
+                                )
+                            ),
+                                    {
+                                        Key: Blank(),
+                                        Name: Blank(),
+                                        OrgLevel: Blank(),
+                                        ParentKey: Blank()
+                                    }
+                            )*/
+                        Required: =false
+                        SelectMultiple: =false
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =155
+                        ZIndex: =10
+
+                    lblSvcDept As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Parent department"
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =128
+                        ZIndex: =11
+
+                    txtSvcDept As modernTextInput:
+                        AccessibleLabel: ="Parent department"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: |-
+                            =//varSvcEdit.ParentDepartment_text
+                            If(
+                                Int(txtSvcLevel.Text) = 0 || IsBlankOrError(Int(txtSvcLevel.Text)),
+                                    varSvcEdit.ParentDepartment_text,
+                                Int(txtSvcLevel.Text) = 1,
+                                If(
+                                    !IsBlankOrError(cmbSvcParent.Selected.Key),
+                                    LookUp(
+                                        EhrmServices,
+                                        Lower(cmbSvcParent.Selected.Key) = ServiceKey_text
+                                    ).ServiceKey_text
+                                    & If(
+                                        CountRows(
+                                            Filter(
+                                                EhrmServices,
+                                                (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text))
+                                                && ThisRecord.OrgLevel_num = 1
+                                            )
+                                        ) < 10,
+                                        "-0" & (CountRows(
+                                            Filter(
+                                                EhrmServices,
+                                                (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text))
+                                                && ThisRecord.OrgLevel_num = 1
+                                            )
+                                        ) + 1),
+                                        CountRows(
+                                            Filter(
+                                                EhrmServices,
+                                                (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text))
+                                                && ThisRecord.OrgLevel_num = 1
+                                            )
+                                        ) >= 10,
+                                        "-" & (CountRows(
+                                            Filter(
+                                                EhrmServices,
+                                                (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text))
+                                                && ThisRecord.OrgLevel_num = 1
+                                            )
+                                        ) + 1)
+                                    ),
+                                    varSvcEdit.ParentDepartment_text
+                                ),
+                                Int(txtSvcLevel.Text) = 2,
+                                    If(
+                                        !IsBlankOrError(cmbSvcParent.Selected.Key),
+                                        //LookUp(
+                                        //    EhrmServices,
+                                        //    Lower(cmbSvcParent.Selected.Key) = ServiceKey_text
+                                        //).ServiceKey_text &
+                                        If(
+                                            CountRows(
+                                                Filter(
+                                                    EhrmServices,
+                                                    (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text) || Lower(ThisRecord.ParentServiceKey_text) in Lower(cmbSvcParent.Selected.Key))
+                                                    && ThisRecord.OrgLevel_num = 2
+                                                )
+                                            ) <= 8,
+                                            LookUp(
+                                                EhrmServices,
+                                                Lower(cmbSvcParent.Selected.Key) = ServiceKey_text
+                                                ).ParentServiceKey_text & "-0" & (CountRows(
+                                                Filter(
+                                                    EhrmServices,
+                                                    (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text) || Lower(ThisRecord.ParentServiceKey_text) in Lower(cmbSvcParent.Selected.Key))
+                                                    && ThisRecord.OrgLevel_num = 2
+                                                )
+                                            ) + 1),
+                                            CountRows(
+                                                Filter(
+                                                    EhrmServices,
+                                                    (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text) || Lower(ThisRecord.ParentServiceKey_text) in Lower(cmbSvcParent.Selected.Key))
+                                                    && ThisRecord.OrgLevel_num = 2
+                                                )
+                                            ) >= 9,
+                                            LookUp(
+                                                EhrmServices,
+                                                Lower(cmbSvcParent.Selected.Key) = ServiceKey_text
+                                                ).ParentServiceKey_text & "-" & (CountRows(
+                                                Filter(
+                                                    EhrmServices,
+                                                    (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text) || Lower(ThisRecord.ParentServiceKey_text) in Lower(cmbSvcParent.Selected.Key))
+                                                    && ThisRecord.OrgLevel_num = 2
+                                                )
+                                            ) + 1)
+                                        ),
+                                        varSvcEdit.ParentDepartment_text
+                                    ),
+                                Int(txtSvcLevel.Text) >= 3,
+                                    If(
+                                        !IsBlankOrError(cmbSvcParent.Selected.Key),
+                                        LookUp(
+                                            EhrmServices,
+                                            Lower(cmbSvcParent.Selected.Key) = ServiceKey_text
+                                        ).ServiceKey_text & If(
+                                            CountRows(
+                                                Filter(
+                                                    EhrmServices,
+                                                    (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text))
+                                                    && ThisRecord.OrgLevel_num >= 3
+                                                )
+                                            ) <= 9,
+                                            "-0" & (CountRows(
+                                                Filter(
+                                                    EhrmServices,
+                                                    (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text))
+                                                    && ThisRecord.OrgLevel_num >= 3
+                                                )
+                                            ) + 1),
+                                            CountRows(
+                                                Filter(
+                                                    EhrmServices,
+                                                    (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text))
+                                                    && ThisRecord.OrgLevel_num >= 3
+                                                )
+                                            ) >= 10,
+                                            "-" & (CountRows(
+                                                Filter(
+                                                    EhrmServices,
+                                                    (Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ServiceKey_text) || Lower(cmbSvcParent.Selected.Key) = Lower(ThisRecord.ParentServiceKey_text))
+                                                    && ThisRecord.OrgLevel_num >= 3
+                                                )
+                                            ) + 1)
+                                        ),
+                                        varSvcEdit.ParentDepartment_text
+                                    ),
+                                varSvcEdit.ParentDepartment_text
+                            )
+                        Font: =""
+                        Placeholder: ="Enter text"
+                        Required: =false
+                        TriggerOutput: =TriggerOutput.Keypress
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =155
+                        ZIndex: =12
+
+                    lblSvcReports As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Reports-to email"
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =192
+                        ZIndex: =13
+
+                    txtSvcReports As modernTextInput:
+                        AccessibleLabel: ="Reports-to email"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: =varSvcEdit.ReportsToEmail_text
+                        Font: =""
+                        Placeholder: ="Enter text"
+                        Required: =false
+                        TriggerOutput: =TriggerOutput.Keypress
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =219
+                        ZIndex: =14
+
+                    lblSvcSort As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Sort order (number)"
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =192
+                        ZIndex: =15
+
+                    txtSvcSort As modernTextInput:
+                        AccessibleLabel: ="Sort order"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: |-
+                            =Max(
+                                EhrmServices,
+                                SortOrder_num
+                                //ID
+                            ) + 10
+                        Font: =""
+                        Placeholder: ="Enter text"
+                        Required: =false
+                        TriggerOutput: =TriggerOutput.Keypress
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =219
+                        ZIndex: =16
+
+                    lblSvcChief As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: |-
+                            ="Service chief (type 3+ letters)" & If(IsBlank(varSvcEdit.ServiceChief_person.Email) && !IsBlank(varSvcEdit.ServiceChiefName_text), " - listed: " & varSvcEdit.ServiceChiefName_text, "")
+                        Width: =(Parent.Width - 32) / 2
+                        Wrap: =false
+                        Y: =256
+                        ZIndex: =17
+
+                    cmbSvcChief As modernCombobox:
+                        AccessibleLabel: ="Service chief"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        DefaultSelectedItems: |-
+                            =Filter(
+                                Table({DisplayName: varSvcEdit.ServiceChief_person.DisplayName, Mail: varSvcEdit.ServiceChief_person.Email, Claims: varSvcEdit.ServiceChief_person.Claims, Department: varSvcEdit.ServiceChief_person.Department, JobTitle: varSvcEdit.ServiceChief_person.JobTitle}),
+                                !IsBlank(Mail)
+                            )
+                        Font: =""
+                        InputTextPlaceholder: ="Find items"
+                        ItemDisplayText: =ThisItem.DisplayName & " (" & ThisItem.Mail & ")"
+                        Items: |-
+                            =If(
+                                Len(cmbSvcChief.SearchText) >= 3,
+                                ForAll(
+                                    Filter(
+                                        Office365Users.SearchUserV2(
+                                            {
+                                                searchTerm: cmbSvcChief.SearchText,
+                                                top: 15,
+                                                isSearchTermRequired: true
+                                            }
+                                        ).value,
+                                        !IsBlank(Mail)
+                                    ) As u,
+                                    {
+                                        DisplayName: u.DisplayName,
+                                        Mail: u.Mail,
+                                        Claims: "i:0#.f|membership|" & Lower(u.UserPrincipalName),
+                                        Department: u.Department,
+                                        JobTitle: u.JobTitle
+                                    }
+                                ),
+                                Table(
+                                    {
+                                        DisplayName: varSvcEdit.ServiceChief_person.DisplayName,
+                                        Mail: varSvcEdit.ServiceChief_person.Email,
+                                        Claims: varSvcEdit.ServiceChief_person.Claims,
+                                        Department: varSvcEdit.ServiceChief_person.Department,
+                                        JobTitle: varSvcEdit.ServiceChief_person.JobTitle
+                                    }
+                                )
+                            )
+                        Required: =false
+                        SelectMultiple: =false
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =283
+                        ZIndex: =18
+
+                    lblSvcChiefTitle As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Chief's position title"
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =256
+                        ZIndex: =19
+
+                    txtSvcChiefTitle As modernTextInput:
+                        AccessibleLabel: ="Chief position title"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: |-
+                            =//varSvcEdit.ServiceChiefTitle_text
+                            If(
+                                !IsBlank(cmbSvcChief.Selected),
+                                LookUp(
+                                    Office365Users.SearchUserV2(
+                                        {
+                                            searchTerm: cmbSvcChief.Selected.Mail,
+                                            top: 1,
+                                            isSearchTermRequired: true
+                                        }
+                                    ).value,
+                                    !IsBlankOrError(JobTitle),
+                                    JobTitle
+                                ),
+                                ""
+                            )
+                        Font: =""
+                        Placeholder: ="Enter text"
+                        Required: =false
+                        TriggerOutput: =TriggerOutput.Keypress
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =283
+                        ZIndex: =20
+
+                    lblSvcAsst As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: |-
+                            ="Assistant managers (type 3+ letters; several allowed)" & If(IsEmpty(varSvcEdit.AssistantManager_person) && !IsBlank(varSvcEdit.AssistantManagerNames_text), " - listed: " & varSvcEdit.AssistantManagerNames_text, "")
+                        Width: =Parent.Width - 16
+                        Wrap: =false
+                        Y: =320
+                        ZIndex: =21
+
+                    cmbSvcAsst As modernCombobox:
+                        AccessibleLabel: ="Assistant managers"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        DefaultSelectedItems: |-
+                            =ForAll(varSvcEdit.AssistantManager_person As a, {DisplayName: a.DisplayName, Mail: a.Email, Claims: a.Claims, Department: a.Department, JobTitle: a.JobTitle})
+                        Font: =""
+                        InputTextPlaceholder: ="Find items"
+                        ItemDisplayText: =ThisItem.DisplayName & " (" & ThisItem.Mail & ")"
+                        Items: |-
+                            =If(
+                                Len(cmbSvcAsst.SearchText) >= 3,
+                                ForAll(
+                                    Filter(Office365Users.SearchUserV2({searchTerm: cmbSvcAsst.SearchText, top: 15, isSearchTermRequired: true}).value, !IsBlank(Mail)) As u,
+                                    {DisplayName: u.DisplayName, Mail: u.Mail, Claims: "i:0#.f|membership|" & Lower(u.UserPrincipalName), Department: u.Department, JobTitle: u.JobTitle}
+                                ),
+                                ForAll(varSvcEdit.AssistantManager_person As a, {DisplayName: a.DisplayName, Mail: a.Email, Claims: a.Claims, Department: a.Department, JobTitle: a.JobTitle})
+                            )
+                        Required: =false
+                        ValidationState: =ValidationState.None
+                        Width: =Parent.Width - 16
+                        Y: =347
+                        ZIndex: =22
+
+                    lblSvcActing As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Chief is acting?"
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =384
+                        ZIndex: =23
+
+                    drpSvcActing As modernDropdown:
+                        AccessibleLabel: ="Chief is acting"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: |-
+                            ={Value: If(Coalesce(varSvcEdit.ChiefIsActing_bool, false), "Yes", "No")}
+                        Font: =""
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =["Yes", "No"]
+                        Required: =false
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =411
+                        ZIndex: =24
+
+                    lblSvcActive As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Active? (No = disabled)"
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =384
+                        ZIndex: =25
+
+                    drpSvcActive As modernDropdown:
+                        AccessibleLabel: ="Service is active"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: |-
+                            ={Value: If(Coalesce(varSvcEdit.IsActive_bool, 1) = 0, "No", "Yes")}
+                        Font: =""
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =["Yes", "No"]
+                        Required: =false
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =411
+                        ZIndex: =26
+
+                    lblSvcRequired As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Reporting required?"
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =448
+                        ZIndex: =27
+
+                    drpSvcRequired As modernDropdown:
+                        AccessibleLabel: ="Reporting required"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: |-
+                            ={Value: If(Coalesce(varSvcEdit.ReportingRequired_bool, 1) = 0, "No", "Yes")}
+                        Font: =""
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =["Yes", "No"]
+                        Required: =false
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        Y: =475
+                        ZIndex: =28
+
+                    lblSvcReview As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Needs review?"
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =448
+                        ZIndex: =29
+
+                    drpSvcReview As modernDropdown:
+                        AccessibleLabel: ="Needs review"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: |-
+                            ={Value: If(Coalesce(varSvcEdit.NeedsReview_bool, 0) = 0, "No", "Yes")}
+                        Font: =""
+                        ItemDisplayText: =ThisItem.Value
+                        Items: =["Yes", "No"]
+                        Required: =false
+                        ValidationState: =ValidationState.None
+                        Width: =(Parent.Width - 32) / 2
+                        X: =Parent.Width / 2
+                        Y: =475
+                        ZIndex: =30
+
+                    lblSvcNotes As modernText:
+                        AccessibleLabel: =Self.Text
+                        AutoHeight: =true
+                        BorderStyle: =""
+                        Font: =""
+                        FontWeight: =FontWeight.Semibold
+                        Height: =20
+                        Size: =12
+                        Text: ="Notes"
+                        Width: =Parent.Width - 16
+                        Y: =512
+                        ZIndex: =31
+
+                    txtSvcNotes As modernTextInput:
+                        AccessibleLabel: ="Notes"
+                        Appearance: =Appearance.FilledDarker
+                        BorderStyle: =""
+                        Default: =varSvcEdit.Notes_mtext
+                        Font: =""
+                        Height: =88
+                        Placeholder: ="Enter text"
+                        Required: =false
+                        TriggerOutput: =TriggerOutput.Keypress
+                        Type: =TextInputType.Multiline
+                        ValidationState: =ValidationState.None
+                        Width: =Parent.Width - 16
+                        Y: =539
+                        ZIndex: =32
+
+            lblSvcError As modernText:
+                AccessibleLabel: =Self.Text
+                BorderStyle: =""
+                Color: =RGBA(164, 38, 44, 1)
+                Font: =""
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                Size: =12
+                Text: =varSvcError
+                Visible: =!IsBlank(varSvcError)
+                ZIndex: =3
+
+            conSvcButtons As groupContainer.horizontalAutoLayoutContainer:
+                DropShadow: =DropShadow.Light
+                FillPortions: =0
+                Height: =40
+                LayoutAlignItems: =LayoutAlignItems.Center
+                LayoutGap: =12
+                LayoutGridColumnMinWidth: =0
+                LayoutGridColumns: =6
+                LayoutGridRowMinHeight: =0
+                LayoutGridRows: =6
+                LayoutJustifyContent: =LayoutJustifyContent.End
+                LayoutMaxHeight: =0
+                LayoutMaxWidth: =0
+                LayoutMinHeight: =100
+                LayoutMinWidth: =250
+                LayoutMode: =LayoutMode.Auto
+                RadiusBottomLeft: =4
+                RadiusBottomRight: =4
+                RadiusTopLeft: =4
+                RadiusTopRight: =4
+                ZIndex: =4
+
+                btnSvcCancel As modernButton:
+                    AccessibleLabel: ="Close without saving"
+                    Appearance: =ButtonAppearance.Secondary
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =36
+                    Layout: =ButtonLayout.TextOnly
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    OnSelect: |-
+                        =Set(varSvcEditOpen, false);
+                        Reset(txtSvcName); Reset(txtSvcKey); Reset(cmbSvcLine); Reset(txtSvcLevel); Reset(cmbSvcParent); Reset(txtSvcDept); Reset(txtSvcReports); Reset(txtSvcSort);
+                        Reset(cmbSvcChief); Reset(txtSvcChiefTitle); Reset(cmbSvcAsst); Reset(drpSvcActing); Reset(drpSvcActive); Reset(drpSvcRequired); Reset(drpSvcReview); Reset(txtSvcNotes)
+                    Size: =0
+                    Text: ="Cancel"
+                    Width: =110
+                    ZIndex: =1
+
+                btnSvcSave As modernButton:
+                    AccessibleLabel: ="Save this service to SharePoint"
+                    BorderStyle: =""
+                    Font: =""
+                    Height: =36
+                    Layout: =ButtonLayout.TextOnly
+                    LayoutMaxHeight: =0
+                    LayoutMaxWidth: =0
+                    OnSelect: |-
+                        =With(
+                            {
+                                name: Trim(txtSvcName.Text),
+                                key: Trim(txtSvcKey.Text),
+                                chief: First(cmbSvcChief.SelectedItems),
+                                hadChief: !IsBlank(varSvcEdit.ServiceChief_person.Email),
+                                hadAsst: !IsEmpty(varSvcEdit.AssistantManager_person),
+                                noAsst: IsEmpty(cmbSvcAsst.SelectedItems)
+                            },
+                            Set(
+                                varSvcError,
+                                If(
+                                    IsBlank(name) || IsBlank(key), "Service name and service key are required.",
+                                    varSvcIsNew && !IsBlank(LookUp(EhrmServices, ServiceKey_text = key)), "That service key is already in use.",
+                                    !IsBlank(txtSvcLevel.Text) && !IsNumeric(txtSvcLevel.Text), "Organization level must be a number.",
+                                    !IsBlank(txtSvcSort.Text) && !IsNumeric(txtSvcSort.Text), "Sort order must be a number.",
+                                    !varSvcIsNew && First(cmbSvcParent.SelectedItems).Key = key, "A service cannot report to itself.",
+                                    ""
+                                )
+                            );
+                            If(
+                                IsBlank(varSvcError),
+                                IfError(
+                                    Patch(
+                                        EhrmServices,
+                                        If(varSvcIsNew, Defaults(EhrmServices), LookUp(EhrmServices, ID = varSvcEdit.ID)),
+                                        {
+                                            Title: name,
+                                            ServiceKey_text: key,
+                                            ServiceLine_choice: If(IsEmpty(cmbSvcLine.SelectedItems), Blank(), {Value: First(cmbSvcLine.SelectedItems).Value}),
+                                            OrgLevel_num: If(IsBlank(txtSvcLevel.Text), Blank(), Value(txtSvcLevel.Text)),
+                                            ParentServiceKey_text: First(cmbSvcParent.SelectedItems).Key,
+                                            ParentDepartment_text: txtSvcDept.Text,
+                                            ReportsToEmail_text: Lower(Trim(txtSvcReports.Text)),
+                                            SortOrder_num: If(IsBlank(txtSvcSort.Text), Blank(), Value(txtSvcSort.Text)),
+                                            ServiceChief_person: If(IsBlank(chief.Mail), Blank(), {Claims: chief.Claims, DisplayName: chief.DisplayName, Email: chief.Mail, Department: Coalesce(chief.Department, ""), JobTitle: Coalesce(chief.JobTitle, ""), Picture: ""}),
+                                            ServiceChiefName_text: If(!IsBlank(chief.Mail), chief.DisplayName, hadChief, "", varSvcEdit.ServiceChiefName_text),
+                                            ServiceChiefEmail_text: If(!IsBlank(chief.Mail), Lower(chief.Mail), hadChief, "", varSvcEdit.ServiceChiefEmail_text),
+                                            ServiceChiefTitle_text: txtSvcChiefTitle.Text,
+                                            AssistantManager_person: ForAll(cmbSvcAsst.SelectedItems As a, {Claims: a.Claims, DisplayName: a.DisplayName, Email: a.Mail, Department: Coalesce(a.Department, ""), JobTitle: Coalesce(a.JobTitle, ""), Picture: ""}),
+                                            AssistantManagerNames_text: If(!noAsst, Concat(cmbSvcAsst.SelectedItems, DisplayName, "; "), hadAsst, "", varSvcEdit.AssistantManagerNames_text),
+                                            AssistantManagerEmails_text: If(!noAsst, Concat(cmbSvcAsst.SelectedItems, Lower(Mail), ";"), hadAsst, "", varSvcEdit.AssistantManagerEmails_text),
+                                            ChiefIsActing_bool: drpSvcActing.Selected.Value = "Yes",
+                                            IsActive_bool: If(drpSvcActive.Selected.Value = "No", 0, 1),
+                                            ReportingRequired_bool: If(drpSvcRequired.Selected.Value = "No", 0, 1),
+                                            NeedsReview_bool: If(drpSvcReview.Selected.Value = "Yes", 1, 0),
+                                            Notes_mtext: txtSvcNotes.Text
+                                        }
+                                    ),
+                                    Set(varSvcError, "Not saved: " & FirstError.Message),
+                                    Set(varSvcEditOpen, false);
+                                    Notify("Saved " & name & ".", NotificationType.Success);
+                                    Reset(txtSvcName); Reset(txtSvcKey); Reset(cmbSvcLine); Reset(txtSvcLevel); Reset(cmbSvcParent); Reset(txtSvcDept); Reset(txtSvcReports); Reset(txtSvcSort);
+                                    Reset(cmbSvcChief); Reset(txtSvcChiefTitle); Reset(cmbSvcAsst); Reset(drpSvcActing); Reset(drpSvcActive); Reset(drpSvcRequired); Reset(drpSvcReview); Reset(txtSvcNotes)
+                                )
+                            )
+                        )
+                    Size: =0
+                    Text: ="Save changes"
+                    Width: =150
+                    ZIndex: =2
+

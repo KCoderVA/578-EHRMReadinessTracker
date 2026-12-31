@@ -4,6 +4,31 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.22] - 2026-12-31
+
+_Logged 2026-12-31 00:14 -05:00 (America/New_York) - Capture v0.1.21 canvas export, archive v0.1.7 source, documentation refresh_
+
+_Repository change set only: no coauthoring push, so the canvas app stays at 0.1.21._
+
+### Added
+
+- `src/powerApps/v0.1.21/`: the v0.1.21 export, downloaded from make.gov.powerapps.us on 2026-12-30 and unpacked with `pac canvas unpack` (pac 2.12.2) into `.unpacked/layoutSourceCode`, `layoutDefault` and `layoutExperimental`; plus `README.md` and `v0.1.21_versionDifferences.md`.
+- Decision D-015: owner-approved exception to commit the owner's own work email where the v0.1.21 app formulas contain it.
+
+### Changed
+
+- `Test-RepoHygiene.ps1`: allows only the owner's own email, and only in the v0.1.21 `scrHome`/`scrAdmin` sources (D-015).
+- Updated `README.md`, `src/README.md`, `src/powerApps/README.md`, `AGENTS.md` (rule 6 exception) and the canvas build plan (section 1) for the v0.1.21 export.
+
+### Removed
+
+- `src/powerApps/v0.1.7/` moved to the local archive; git history keeps its tracked files.
+
+### Known issues (found in the v0.1.21 export)
+
+- App checker reports formula errors: `btnSbarSubmit.OnSelect` (collection columns don't match; **SBAR submit does not work**), `drpSbarService.Default` and `ItemDisplayText`, `chkAttAttest.Default` (Boolean compared with Text), and one `galSbarReports` accessible label. It also reports 7 missing TabIndex values and delegation warnings.
+- The cached list schemas show the column retyping is incomplete (see section 4 of `v0.1.21_versionDifferences.md`).
+
 ## [0.1.21] - 2026-12-30
 
 _Logged 2026-12-30 23:01 -05:00 (America/New_York) - Manual Studio changes: self-registering role lookup, live SharePoint bindings, attest progress layout_
