@@ -4,6 +4,23 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.23] - 2026-12-31
+
+_Logged 2026-12-31 01:07 -05:00 (America/New_York) - Planning documents refresh after supervisor demo feedback_
+
+### Changed
+
+_Documentation only: no coauthoring push, so the canvas app stays at 0.1.21._
+
+- Re-versioned five planning documents to v0.1.23: canvas app build plan (was v0.1.7), architecture, project plan (both were v0.1.0), open questions and decision log (both were v0.1.1). Links updated.
+- Build plan: current checklist; new sections 1.1–1.9 (purpose, To Do home, question cards by type, navigation, central RAG settings, visuals and Power BI, in-app guidance, record integrity, SharePoint reads and writes by screen); new roadmap 9.0 with a go-live minimum; required users now levels 1 and 2.
+- Project plan: milestone status, remaining schedule to go-live and updated risks.
+- Decision log: added D-016 to D-022 from the owner's and supervisor's feedback.
+- Open questions: updated 6 (RAG thresholds) and added 14–18 (derived statuses, required-reporter count, definition of delinquent, HR/privacy/records review, verification).
+- Architecture: added record integrity and accountability design.
+- README: status and current SharePoint state.
+- Release files: added `docs/release-notes/v0.1.23_{commitMessage,pullRequest,releaseNotes}.md`; moved the v0.1.22 drafts to the local archive.
+
 ## [0.1.22] - 2026-12-31
 
 _Logged 2026-12-31 00:14 -05:00 (America/New_York) - Capture v0.1.21 canvas export, archive v0.1.7 source, documentation refresh_

@@ -10,4 +10,4 @@ Each export of the app is unpacked into its own version folder (D-014):
 
 Earlier exports (v0.1.0 and v0.1.7) are in git history and in the local archive (`archive/src/powerApps/v0.1.x/`).
 
-In every version folder, only `.unpacked/` (the `pac canvas unpack` output) and the markdown files are tracked. `.msapp/` and `.zip/` stay local-only. The current version's README explains the export and unpack steps, and the [build plan](../../docs/architecture/v0.1.7_CanvasAppBuildPlan.md) describes the finished app.
+In every version folder, only `.unpacked/` (the `pac canvas unpack` output) and the markdown files are tracked. `.msapp/` and `.zip/` stay local-only. The current version's README explains the export and unpack steps, and the [build plan](../../docs/architecture/v0.1.23_CanvasAppBuildPlan.md) describes the finished app.

@@ -2,7 +2,7 @@
 
 Power Platform tool that replaces the Word-based **Hines Federal EHR Go-Live Readiness Checklist** with a self-contained submission, oversight and escalation system for the Edward Hines Jr. VA Hospital (578). About 50 service chiefs attest twice a month, starting **2027-01-04** (also the Federal EHR go-live date).
 
-**Version:** `0.1.22` | **Status:** all 8 canvas screens built and navigable (app at 0.1.21, demonstrated to the supervisor on 2026-12-30); SharePoint lists rebuilt, with some column types still to fix; role lookup reads `EhrmUserRoles`; admin test-data, people-sync and service-editor tools on `scrAdmin`; flows and Power BI not started
+**Version:** `0.1.23` | **Status:** all 8 canvas screens built (app at 0.1.21, demonstrated 2026-12-30); SharePoint column types reported fixed (to verify); **check-ins are not yet saved to SharePoint and permissions are not set**; flows and Power BI not started. Next: [usability redesign, then saving](docs/architecture/v0.1.23_CanvasAppBuildPlan.md)
 
 ## What it does
 
@@ -24,7 +24,7 @@ Power Platform tool that replaces the Word-based **Hines Federal EHR Go-Live Rea
 
 Current state (app v0.1.21):
 
-- **SharePoint:** the owner rebuilt all 10 lists and re-added them as app data sources. Retyping per the [import templates](src/sharePoint/listImports/README.md) is partly done: several Yes/No, Date, Choice and Person columns are still typed as number or text, or are missing ([details](src/powerApps/v0.1.21/v0.1.21_versionDifferences.md#4-data-sources-and-column-types)). Lists use `field_N` internal names behind their display names.
+- **SharePoint:** the owner rebuilt all 10 lists, re-added them as app data sources and reports that retyping per the [import templates](src/sharePoint/listImports/README.md) is now complete. The v0.1.21 export predates that ([what it showed](src/powerApps/v0.1.21/v0.1.21_versionDifferences.md#4-data-sources-and-column-types)); live schemas still need verifying. Lists use `field_N` internal names behind their display names.
 - **Canvas app (live, 0.1.21):** built through coauthoring (v0.1.9 to v0.1.20) plus manual Studio changes (v0.1.19, v0.1.21) in the VA GCC environment. Eight screens:
   - `scrHome`: role-aware home with navigation, go-live countdown and service cards. The role comes from `EhrmUserRoles` (first-time users are registered as Employee).
   - `scrCheckIn`: the 19-item checklist, read from `EhrmChecklistCatalog`, with answer buttons, values, notes and per-item report links.
@@ -34,9 +34,9 @@ Current state (app v0.1.21):
   - `scrOversight`: executive summary tiles, non-attestation list and services gallery.
   - `scrAdmin` (App Owner and Super User): user-role management, one-click **Erase test data** and **Seed test data**, **Sync people from directory** (Office 365 Users), and a pop-up **service editor** to add, edit and deactivate services and their leadership.
   - `scrHelp`: help and about.
-  - Some saves (check-in, SBAR submit, oversight) still write to local collections. Wiring them to SharePoint is the next phase; see the [build plan](docs/architecture/v0.1.7_CanvasAppBuildPlan.md).
+  - Some saves (check-in, SBAR submit, oversight) still write to local collections. Wiring them to SharePoint is the next phase; see the [build plan](docs/architecture/v0.1.23_CanvasAppBuildPlan.md).
   - The exported source is in [src/powerApps/v0.1.21](src/powerApps/v0.1.21/README.md). SBAR submit currently has formula errors.
-- **Design:** the [canvas app design and build plan](docs/architecture/v0.1.7_CanvasAppBuildPlan.md) defines roles, permissions, all 11 screens, the check-in lifecycle and the block-by-block roadmap.
+- **Design:** the [canvas app design and build plan](docs/architecture/v0.1.23_CanvasAppBuildPlan.md) defines roles, permissions, all 11 screens, the To Do home and question-card redesign, SharePoint interactions, record integrity and the roadmap to go-live.
 - **Not created yet:** the cloud flows and the Power BI report.
 
 ## Quick start (developers)
@@ -49,8 +49,8 @@ Current state (app v0.1.21):
 
 ## Key documents
 
-- [Project plan](docs/project/v0.1.0_ProjectPlan.md), [open questions](docs/project/v0.1.1_OpenQuestions.md), [conventions](docs/project/v0.1.1_ProjectConventions.md), [decision log](docs/project/v0.1.1_DecisionLog.md)
-- [Architecture](docs/architecture/v0.1.0_Architecture.md), [canvas app design and build plan](docs/architecture/v0.1.7_CanvasAppBuildPlan.md)
+- [Project plan](docs/project/v0.1.23_ProjectPlan.md), [open questions](docs/project/v0.1.23_OpenQuestions.md), [conventions](docs/project/v0.1.1_ProjectConventions.md), [decision log](docs/project/v0.1.23_DecisionLog.md)
+- [Architecture](docs/architecture/v0.1.23_Architecture.md), [canvas app design and build plan](docs/architecture/v0.1.23_CanvasAppBuildPlan.md)
 - [v0.1.0 release notes](https://github.com/KCoderVA/578-EHRMReadinessTracker/releases/tag/v0.1.0) (release artifacts are rotated into the local archive after each release)
 - [CHANGELOG](CHANGELOG.md), [AGENTS.md](AGENTS.md)
 
