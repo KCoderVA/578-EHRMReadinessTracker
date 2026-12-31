@@ -116,8 +116,10 @@ function Test-PrivatePath {
     }
     if ($p -match $script:ExcludedSegmentPattern) { return $true }
     $leaf = ($p -split '/')[-1]
-    # Tracked unpacked canvas source (D-011) needs its .msapr for 'pac canvas pack'.
-    if ($p.StartsWith('src/powerapps/.unpacked/') -and $leaf -match '\.msapr$') { return $false }
+    # Tracked unpacked canvas source (D-011, D-014) needs its .msapr for 'pac canvas pack'.
+    if ($p -match '^src/powerapps/(v[^/]+/)?\.unpacked/' -and $leaf -match '\.msapr$') { return $false }
+    # Per-version canvas export folders (src/powerApps/vX.Y.Z/.msapp|.zip|.unzipped/) are local-only.
+    if ($p -match '^src/powerapps/v[^/]+/\.(msapp|zip|unzipped)(/|$)') { return $true }
     if ($leaf -and $leaf -match $script:ExcludedFilePattern) { return $true }
     if ($p -match '^release-notes[^/]*\.md$') { return $true }
     return $false

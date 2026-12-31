@@ -26,7 +26,7 @@ Because the Power Platform authoring experience is environment-backed, the repo 
 1. Make changes in your Dev environment (preferably inside a Solution).
 2. Export artifacts locally to `dist/release/` (git-ignored).
 3. Unpack into reviewable source:
-   - Canvas app → save the export as `src/powerApps/.msapp/vX.Y.Z_578EHRMReadinessTracker.msapp`, then unpack it into `src/powerApps/.unpacked/layoutSourceCode/` and `layoutDefault/` (see [src/powerApps/README.md](../src/powerApps/README.md))
+   - Canvas app → save the export under `src/powerApps/vX.Y.Z/.zip/` and `.msapp/vX.Y.Z_578EHRMReadinessTracker.msapp`, then unpack it into `src/powerApps/vX.Y.Z/.unpacked/` (`layoutSourceCode/`, `layoutDefault/`, `layoutExperimental/`) (see [src/powerApps/README.md](../src/powerApps/README.md))
    - Flow / solution exports → sanitized designs under `src/powerAutomate/` (raw exports stay in `src/powerAutomate/exports/`, git-ignored)
 4. Review diffs and sanitize environment-specific values.
 5. Update documentation and release notes.
@@ -39,7 +39,7 @@ VS Code tasks for the export/unpack workflow are defined in [.vscode/tasks.json]
 Do **not** commit:
 
 - Secrets, credentials, tokens, connection strings, or PII
-- Export artifacts (`.msapp`, Solution `.zip`) — keep under `dist/` or `src/powerApps/.msapp|.zip/` (git-ignored)
+- Export artifacts (`.msapp`, Solution `.zip`) — keep under `dist/` or `src/powerApps/vX.Y.Z/.msapp|.zip/` (git-ignored)
 - Local notes/snapshots under `docs/local/` and `archive/` (git-ignored)
 - Local environment configuration or notes under any `local/` folder (git-ignored)
 - Staff names or email addresses, or internal SharePoint/tenant URLs

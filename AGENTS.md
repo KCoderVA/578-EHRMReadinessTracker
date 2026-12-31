@@ -8,7 +8,7 @@ Power Platform app (canvas app + SharePoint + Power Automate + Power BI) that di
 
 ## Layout
 
-- `src/powerApps/` canvas app: `.unpacked/` (tracked `pac canvas unpack` source, `layoutSourceCode/` + `layoutDefault/`; never hand-edit) and local-only raw exports in `.msapp/`, `.zip/`, `.unzipped/`. See `src/powerApps/README.md`.
+- `src/powerApps/` canvas app, one folder per export (`vX.Y.Z/`): `.unpacked/` (tracked `pac canvas unpack` source in `layoutSourceCode/`, `layoutDefault/`, `layoutExperimental/`; never hand-edit), the version's `README.md` and `vX.Y.Z_versionDifferences.md`, and local-only raw exports in `.msapp/` and `.zip/`. See `src/powerApps/README.md`.
 - `src/sharePoint/` generated import workbook + schema JSON
 - `src/powerAutomate/` flow designs and sanitized exports
 - `src/analytics/` Power BI and SQL

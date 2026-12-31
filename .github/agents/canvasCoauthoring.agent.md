@@ -258,17 +258,21 @@ Number the folders so history is reconstructable: `sNN_live` = pristine sync, `p
 ## 8. After the session — get the changes into source control
 
 1. The user **Saves and Publishes** in Studio.
-2. Export: Studio **File → Save as → This computer** (or `pac canvas download`) → put the `.msapp` in the
-   repo's `src/powerApps/.msapp/` with the version prefix.
-3. Unpack (never hand-edit the result):
+2. Export: on make.gov.powerapps.us **Export package** (or Studio **File → Save as → This computer**, or
+   `pac canvas download`). Put the package in `src/powerApps/vX.Y.Z/.zip/` and the `.msapp` in
+   `src/powerApps/vX.Y.Z/.msapp/vX.Y.Z_578EHRMReadinessTracker.msapp` (one folder per version, D-014).
+3. Unpack all three layouts into the new version folder (never hand-edit the result):
    ```powershell
    pac auth create --cloud UsGov --environment <environment-id>     # once; VA uses the UsGov cloud
-   pac canvas unpack --msapp <app>.msapp --sources src\powerApps\.unpacked\layoutSourceCode --layout SourceCode
-   pac canvas unpack --msapp <app>.msapp --sources src\powerApps\.unpacked\layoutDefault     # omit --layout for Default
+   $b = 'src\powerApps\vX.Y.Z'; $m = "$b\.msapp\vX.Y.Z_578EHRMReadinessTracker.msapp"
+   pac canvas unpack --msapp $m --sources "$b\.unpacked\layoutSourceCode" --layout SourceCode
+   pac canvas unpack --msapp $m --sources "$b\.unpacked\layoutDefault"     # omit --layout for Default
+   pac canvas unpack --msapp $m --sources "$b\.unpacked\layoutExperimental" --layout Experimental
    ```
-   (`pac canvas unpack` has no `--layout Default`; flags are `--sources`/`--overwrite`.) Delete both old
-   `layout*` folders first so removed screens and the old `.msapr` do not linger. The `.unpacked/` output is
-   tracked in git, but the `.msapp` is not. Full steps: `src/powerApps/README.md`.
+   (`--layout` accepts only `Experimental` or `SourceCode`; with pac 2.12.x the default equals Experimental.)
+   Move the previous version folder to the local archive (`archive/src/powerApps/v0.1.x/`), then write the
+   new folder's `README.md` and `vX.Y.Z_versionDifferences.md`. The `.unpacked/` output is tracked in git;
+   `.msapp/` and `.zip/` are not. Full steps: `src/powerApps/vX.Y.Z/README.md`.
 4. Until the export exists, keep reference copies of the synced screens (with a license header, personal
    e-mails redacted) and record every pushed version in the changelog.
 

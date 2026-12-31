@@ -4,6 +4,334 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.1.21] - 2026-12-30
+
+_Logged 2026-12-30 23:01 -05:00 (America/New_York) - Manual Studio changes: self-registering role lookup, live SharePoint bindings, attest progress layout_
+
+### Changed
+
+_Made manually in Power Apps Studio by the app owner after the v0.1.20 push; saved and published as 0.1.21. Recorded from a coauthoring re-sync on 2026-12-30 23:00 -05:00. The repo has no export of this version yet._
+
+- **`App.OnStart`** (reformatted; `varAppVersion` is now `"0.1.21"`):
+  - `varDemoMode` is now `false`, so the app runs on live SharePoint data by default.
+  - **Self-registering role lookup:** reads `Office365Users.MyProfileV2()` and looks the user up in `EhrmUserRoles` by `User_person.Email`. A returning user's row is refreshed (`Title`, `User_person`, `IsActive_bool`, `Notes_mtext`). A first-time user gets a new row with role **Employee**. `varUserRole` comes from `UserRole_choice.Value`.
+  - Role flags: `varIsOwner` (App Owner), `varIsSuper` (Super User), `varIsExec` (Executive Leadership, Executive Support, App Owner) and `varIsReporter` (Service Chief, Assistant Manager, Super User, App Owner).
+  - `colCatalog` now loads from the `EhrmChecklistCatalog` list. The hard-coded catalog table is kept as a comment, and the demo seed collections moved out of OnStart.
+- **scrHome `OnVisible`:** re-derives `varUserRole` and the role flags from `EhrmUserRoles`. In demo mode it seeds the demo collections. It still contains an owner-only demo-mode override keyed to one sign-in (see Known issues).
+- **scrAdmin `OnVisible`:** (re)builds the demo `colServices`, `colPeriods`, `colMyServices` and `colSubmissions` collections.
+- **scrCheckIn:**
+  - `OnVisible` resets `colResponses` (and `galChkItems`) when fewer than 18 items are answered.
+  - `galChkItems` is bound to `EhrmChecklistCatalog`. `btnViewExternalReport` is renamed to `btnViewReport`; it shows only when `Instructions_hyperlink` is not blank and opens that link.
+  - `Rectangle1` divider added.
+- **scrAttest:**
+  - `OnVisible` computes context variables `locYes`, `locProg`, `locNo`, `locNa`, `locOpen`, `locPct` and `locRag` (Green 90% or more, Yellow 70% or more, otherwise Red; RAG thresholds are still an open question).
+  - New progress layout: `lblAttProgress`, `Container1`–`Container3`, `Label1`, `Label1_1`, `Rectangle2`, `Button2`, `Button2_1`.
+  - `galAttItems.Items` is `SortByColumns(colCatalog, "ID", SortOrder.Ascending)`.
+- **scrSbar:**
+  - `drpSbarService.Items` falls back to `Choices(EhrmServices.ServiceLine_choice)` when `colMyServices` is empty.
+  - The SBAR list gallery reads `EhrmSbarReports` directly, sorted by `field_1`.
+  - `Rectangle3` divider added; several `AutoHeight` and `Size` adjustments.
+
+### Known issues
+
+- Default control names (`Container1`, `Label1`, `Button2`, `Rectangle1`–`3`) do not yet follow the camelCase prefix convention.
+- The demo-mode override in scrHome and the `lblHomeUser` admin shortcut hard-code a sign-in. Replace them with an `EhrmUserRoles` role check before go-live, and strip them before any export is unpacked into the repo.
+- `btnSbarSubmit` still writes to the `colSbarReports` collection, not to `EhrmSbarReports`.
+
+## [0.1.20] - 2026-12-30
+
+_Logged 2026-12-30 12:23 -05:00 (America/New_York) - scrAdmin service editor (add, edit, deactivate services and leadership)_
+
+### Added
+
+_Pushed 2026-12-30 12:26 -05:00 (America/New_York) and confirmed by re-sync. Not yet tested at runtime._
+
+- **scrAdmin service editor pop-up** (`conSvcOverlay`, `conSvcCard`, `lblSvcHeading`, `conSvcScroll`, `conSvcFields`), visible to App Owner and Super User only:
+  - Text inputs `txtSvcName`, `txtSvcKey` (read-only for existing services), `txtSvcLevel`, `txtSvcDept`, `txtSvcReports`, `txtSvcSort`, `txtSvcChiefTitle`, `txtSvcNotes`.
+  - Comboboxes `cmbSvcLine`, `cmbSvcParent`, `cmbSvcChief` and `cmbSvcAsst` (directory search with `Office365Users.SearchUserV2`, 3 or more characters).
+  - Yes/No dropdowns `drpSvcActing`, `drpSvcActive`, `drpSvcRequired`, `drpSvcReview`.
+  - `btnSvcSave` (validates, then `Patch`es `EhrmServices` and keeps the name and email text columns in step with the person columns), `btnSvcCancel`, `lblSvcError`.
+- **`btnAdmAddService`** (in new container `conAdmListBar`): opens the editor for a new service.
+
+### Changed
+
+- **`galAdmServices.OnSelect`:** opens the editor for the selected row; row labels forward clicks, and `lblAdmRowService` marks inactive services.
+- **`App.OnStart`:** `varAppVersion` is now `"0.1.20"`.
+
+Services are disabled with **Active = No**; there is no delete, so records that reference a service key are not orphaned. `ExecutiveSponsor_text` is not editable because it is a Number column in SharePoint.
+
+## [0.1.19] - 2026-12-30
+
+_Logged 2026-12-30 12:21 -05:00 (America/New_York) - Office 365 Users reconnect and admin shortcut fix (manual, in Studio)_
+
+### Changed
+
+_Made manually in Power Apps Studio; saved and published before 2026-12-30 12:19 -05:00._
+
+- **Data connection `Office365Users`:** reconnected; `btnAdmSyncPeople` now fills `ServiceChief_person` and `AssistantManager_person`.
+- **scrHome `lblHomeUser.OnSelect`:** completed the admin shortcut to `scrAdmin` (limited to the app owner's sign-in).
+- **`App.OnStart`:** `varAppVersion` is now `"0.1.19"`.
+
+## [0.1.18] - 2026-12-30
+
+_Logged 2026-12-30 11:09 -05:00 (America/New_York) - scrAdmin test-data erase and seed buttons; Choice column fix_
+
+### Added
+
+- `scrAdmin`: container `conAdmData` (visible to App Owner / Super User) with:
+  - `btnAdmErase`: deletes all rows in nine SharePoint lists (all except `EhrmServices`); first backs up the four setup lists into in-session collections `colBakCatalog`, `colBakPeriods`, `colBakRoles`, `colBakConfig`.
+  - `btnAdmSeed`: restores empty setup lists (from backup, else placeholders) and creates test submissions, SBARs, workflow changes, checklist responses and audit rows.
+  - `btnAdmSyncPeople`: looks up `ServiceChiefEmail_text` and `AssistantManagerEmails_text` with `Office365Users.SearchUserV2` (exact email/UPN match) and fills `ServiceChief_person` and `AssistantManager_person`.
+  - `lblAdmDataStatus`: progress and result text (`varDataStatus`).
+- Data source: `Office365Users` connector (added by the owner).
+
+### Fixed
+
+- `scrCheckIn.txtChkValue` (`Default`, `OnChange`, `Placeholder`, `Visible`): use `ValueKind_choice.Value` now that the column is a Choice type.
+
+### Changed
+
+- `App.OnStart`: `varAppVersion` is now `0.1.18`.
+
+### Known issues
+
+- The three new admin buttons are pushed but not yet run or tested.
+
+## [0.1.17] - 2026-12-30
+
+_Logged 2026-12-30 10:50 -05:00 (America/New_York) - Pre-demo formula fixes from full app re-check_
+
+### Fixed
+
+_Pushed 2026-12-30 10:52 -05:00 (America/New_York)._
+
+- **`scrHome.OnVisible` (new):** sets `varNavSection` to `"home"`, so the Home navigation highlight no longer stays on the previously visited section.
+- **`scrWorkflowPlan.OnVisible`:** `varNavSection` value corrected from `"checkin"` to `"checkIn"` (the comparison is case-sensitive).
+- **scrCheckIn `drpChkService.OnChange`:** `varSelectedService` and `colResponses` are reset only when a different service is actually selected.
+- **scrCheckIn `txtChkValue.OnChange`:** non-numeric input now shows a warning and stores a blank number instead of raising an error.
+
+### Changed
+
+- **`App.OnStart`:** `varAppVersion` is now `"0.1.17"`.
+
+## [0.1.16] - 2026-12-30
+
+_Logged 2026-12-30 10:40 -05:00 (America/New_York) - scrWorkflowPlan - Workflow Change Plan screen_
+
+### Added
+
+- **New screen `scrWorkflowPlan`** (after `scrAttest` in screen order), against the demo collection `colWorkflowChanges`:
+  - Header: `btnWfpBack` (to `scrCheckIn`), `lblWfpTitle`, `lblWfpVersion`.
+  - Form: `drpWfpService`, `drpWfpArea`, `txtWfpCurrent`, `txtWfpFuture`, `drpWfpRating`, `txtWfpOwner`, `dteWfpDue`, `btnWfpAdd` (disabled until both workflow descriptions are entered).
+  - List: `lblWfpSummary` (counts by rating), `galWfpRows`, `btnWfpRowReady` (marks a row Ready).
+
+### Changed
+
+- **scrCheckIn `btnChkWorkflowPlan.OnSelect`:** opens `scrWorkflowPlan` instead of showing the placeholder message.
+- **`App.OnStart`:** `varAppVersion` is now `"0.1.16"`.
+
+## [0.1.15] - 2026-12-30
+
+_Logged 2026-12-30 10:31 -05:00 (America/New_York) - scrHome role-based navigation, My services status list, current period banner_
+
+### Added
+
+- **scrHome, `MainContainer1`** (pushed 2026-12-30 10:34 ET):
+  - `lblHomeMyServicesTitle` ("My services this period").
+  - `galHomeMyServices` (`Items = colMyServices`) with `lblHomeRowService`, `lblHomeRowStatus` (submission status and RAG for the current period from `colSubmissions`, or "Not started") and `btnHomeRowOpen`.
+  - `btnHomeRowOpen.OnSelect` sets `varSelectedService`, resets `colResponses` when the service changes, and navigates to `scrCheckIn`. `Visible = varIsReporter`.
+
+### Changed
+
+- **scrHome role-based navigation:** `Visible` set on `btnHomeNavCheckIn` (`varIsReporter`), `btnHomeNavSbar` (`varIsReporter || varIsExec`), `btnHomeNavOversight` (`varIsExec`) and `btnHomeNavAdmin` (`varIsOwner || varIsSuper || varDemoMode`).
+- **scrHome `lblHomeBanner.Text`:** now shows the current reporting period (`varCurrentPeriod.PeriodLabel_text`).
+- **scrHome `lblHomeIntro`:** shortened text; `Height` 96 to 72.
+- **`App.OnStart`:** `varAppVersion` is now `"0.1.15"`.
+
+## [0.1.14] - 2026-12-30
+
+_Logged 2026-12-30 10:28 -05:00 (America/New_York) - scrAdmin demo role switcher and live service leadership list; admin navigation_
+
+### Added
+
+- **`scrAdmin`** (app administration, pushed by coauthoring).
+  - `conAdmHeader` holds `btnAdmBack`, `lblAdmTitle` and `lblAdmVersion`.
+  - `conAdmRole` holds `drpAdmRole`, a demo-only role switcher that sets `varUserRole` and the `varIsOwner`, `varIsSuper`, `varIsExec` and `varIsReporter` flags. `lblAdmRoleInfo` shows the resulting access.
+  - `galAdmServices` lists the live `EhrmServices` SharePoint list: service, service line, chief (`ServiceChief_person`) and assistants (`AssistantManager_person`).
+
+### Changed
+
+- `App.OnStart`: `Set(varAppVersion, "0.1.14")`.
+- `scrHome.btnHomeNavAdmin.OnSelect`: placeholder Notify replaced by `Navigate(scrAdmin, ScreenTransition.None)`.
+- `_EditorState` ScreensOrder is now scrHome, scrCheckIn, scrAttest, scrSbar, scrOversight, scrAdmin, scrHelp.
+
+## [0.1.13] - 2026-12-30
+
+_Logged 2026-12-30 10:22 -05:00 (America/New_York) - scrOversight executive summary (demo data); oversight navigation_
+
+### Added
+
+- **`scrOversight`** (executive oversight, pushed by coauthoring).
+  - `conOvsHeader` holds `btnOvsBack`, `lblOvsTitle` and `lblOvsVersion`.
+  - `conOvsTiles` holds `lblOvsSubmitted`, `lblOvsOutstanding`, `lblOvsGreen`, `lblOvsYellow`, `lblOvsRed` and `lblOvsSbar`, counted for the open period.
+  - `conOvsFilter` holds `drpOvsStatus` (All, Submitted, Draft, Not Started) and `btnOvsSbarQueue`, which opens `scrSbar`.
+  - `galOvsServices` lists each service with status, rating, % Yes, submitted time and an SBAR flag (demo data).
+
+### Changed
+
+- `App.OnStart`: `Set(varAppVersion, "0.1.13")`.
+- `scrHome.btnHomeNavOversight.OnSelect`: placeholder Notify replaced by `Navigate(scrOversight, ScreenTransition.None)`.
+- `_EditorState` ScreensOrder is now scrHome, scrCheckIn, scrAttest, scrSbar, scrOversight, scrHelp.
+
+## [0.1.12] - 2026-12-30
+
+_Logged 2026-12-30 10:15 -05:00 (America/New_York) - scrSbar escalation form (demo data); SBAR navigation; SharePoint checklist catalog and View Report button (user)_
+
+### Changed
+
+- `App.OnStart`: `Set(varAppVersion, "0.1.12")`.
+- `scrHome.btnHomeNavSbar.OnSelect`: placeholder Notify replaced by `Navigate(scrSbar, ScreenTransition.None)`.
+- `scrAttest.btnAttSubmit.OnSelect`: a Red submission now navigates to `scrSbar`; others still go to `scrHome`.
+- `scrAttest.galAttItems.Items`: sorts `colCatalog` by `ID` (was `SortOrder_num`), matching the check-in gallery.
+- `_EditorState` ScreensOrder is now scrHome, scrCheckIn, scrAttest, scrSbar, scrHelp.
+
+### Added
+
+- **`scrSbar`** (SBAR escalations, pushed by coauthoring).
+  - `conSbarHeader` holds `btnSbarBack`, `lblSbarTitle` and `lblSbarVersion`.
+  - `conSbarForm` holds `drpSbarService`, `drpSbarSeverity` (Moderate, High, Showstopper), `txtSbarSituation`, `txtSbarBackground`, `txtSbarAssessment`, `txtSbarRecommendation` and `btnSbarSubmit`. The button stays disabled until all four S/B/A/R fields are filled, then collects into `colSbarReports` (demo data) and resets the fields.
+  - `conSbarList` holds `lblSbarListTitle` and `galSbarReports`, newest first, with `lblSbarRowTitle`, `lblSbarRowMeta` and `lblSbarRowSituation`.
+
+### Changed by the user in Studio
+
+- `App.OnStart`: `colCatalog` is now loaded from the `EhrmChecklistCatalog` SharePoint list (`ClearCollect(colCatalog, EhrmChecklistCatalog)`). The hard-coded table is commented out.
+- `scrCheckIn.galChkItems`:
+  - `Items` sorts by `ID`.
+  - `lblChkItemKey.Text` uses `ThisItem.Title`.
+  - New `btnViewExternalReport` is visible when the list's `Instructions_hyperlink` is filled and launches that link.
+- The `EhrmServices` and `EhrmUserRoles` lists gained their new columns, including person columns.
+
+## [0.1.11] - 2026-12-30
+
+_Logged 2026-12-30 08:48 -05:00 (America/New_York) - scrAttest review and attest screen (demo data); Continue to attest navigation_
+
+### Added
+
+- **`scrAttest`** (review and attest screen, pushed by coauthoring 2026-12-30 08:49 America/New_York). Size is `Width =Max(App.Width, App.MinScreenWidth)` and `Height =Max(App.Height, App.MinScreenHeight)`.
+  - `scrAttest.OnVisible`:
+    - Sets `varNavSection` to `"checkIn"` and calls `Reset(chkAttAttest)`.
+    - Computes the context variables `locYes`, `locProg`, `locNo`, `locNa` and `locOpen` from `colResponses`.
+    - `locPct` is Yes ÷ (Yes + In Progress + No).
+    - `locRag` is Green at ≥ 90, Yellow at ≥ 70, otherwise Red, and "Not Rated" when nothing is answered. These **placeholder** thresholds wait on the RAG open question.
+  - `conAttRoot` is the AutoLayout root.
+    - `conAttHeader` holds `btnAttBack` (`Navigate(scrCheckIn)`), `lblAttTitle` and `lblAttVersion` (`varAppVersion`).
+    - `conAttSummary` holds `lblAttCounts` (answer counts and % Yes) and a `conAttRag` badge whose fill is coloured by `locRag`, with `lblAttRag` inside it.
+    - `galAttItems` lists the read-only answers with `lblAttItemKey`, `lblAttItemAnswer` and `lblAttItemText`.
+    - `conAttActions` holds `chkAttAttest` (ModernCheckbox attestation statement), `lblAttHint` and `btnAttSubmit`.
+  - `btnAttSubmit`:
+    - `DisplayMode` stays disabled until `locOpen = 0` and `chkAttAttest.Checked`.
+    - `OnSelect` patches the `colSubmissions` row for `PeriodKey|ServiceKey` with `SubmissionStatus_choice` "Submitted", `OverallRag_choice`, `PercentYes_num`, `SubmittedDateTime_dt = Now()` and `SbarRequired_bool = (locRag = "Red")`. It then shows Notify and navigates to `scrHome`.
+
+### Changed
+
+- `scrCheckIn.btnChkContinue.OnSelect`: the "coming in the next version" Notify placeholder is replaced by `Navigate(scrAttest, ScreenTransition.None)`.
+- `App.OnStart`: `Set(varAppVersion, "0.1.11")`.
+- `_EditorState` ScreensOrder is now scrHome, scrCheckIn, scrAttest, scrHelp.
+- Kept the user's own Studio edits to `scrCheckIn` that the pre-block sync picked up: a font-size tweak and a classic `Button1` in `galChkItems`.
+
+## [0.1.10] - 2026-12-30
+
+_Logged 2026-12-30 08:03 -05:00 (America/New_York) - scrCheckIn screen (demo data) and home My check-in navigation_
+
+### Added
+
+- New canvas screen `scrCheckIn` (coauthoring block, pushed 2026-12-30 ~08:05 after the owner saved in Studio). It runs against the v0.1.9 demo collections:
+  - `scrCheckIn.OnVisible` sets `varNavSection` to `"checkIn"`. The screen `Width`/`Height` use `Max(App.Width, App.MinScreenWidth)` / `Max(App.Height, App.MinScreenHeight)`.
+  - `conChkRoot` is the vertical AutoLayout root.
+  - `conChkHeader` holds `btnChkBack` (`Navigate(scrHome)`), `lblChkTitle` and `lblChkVersion`.
+  - `conChkContext` holds:
+    - `drpChkService` (ModernDropdown over `colMyServices`; `OnChange` sets `varSelectedService` and resets `colResponses`);
+    - `lblChkPeriod` (period label and due date from `varCurrentPeriod`);
+    - `lblChkProgress` ("N of 18 answered").
+  - `galChkItems` (vertical Gallery over `colCatalog`, sorted by `SortOrder_num`) shows each item's key, section and text. Its template contains:
+    - `btnChkYes`, `btnChkInProgress`, `btnChkNo` and `btnChkNa`, which `Patch` `colResponses.ResponseValue_choice`; the selected answer shows as a Primary button;
+    - `txtChkValue` (ModernTextInput; visible only for Count, Percent or Text items), which writes to `NumericValue_num` or `StatusNotes_mtext`.
+  - `conChkActions` holds:
+    - `btnChkSaveDraft`, which patches the current `colSubmissions` row to `Draft` and shows a notification;
+    - `btnChkWorkflowPlan` and `btnChkContinue`, which are placeholder notifications until their screens exist.
+- `_EditorState` `ScreensOrder` is now `scrHome`, `scrCheckIn`, `scrHelp`.
+
+### Changed
+
+- `scrHome.btnHomeNavCheckIn.OnSelect` is now `Navigate(scrCheckIn, ScreenTransition.None)`; it was a placeholder notification.
+- `App.OnStart`:
+  - `Set(varAppVersion, "0.1.10")`.
+  - `colResponses.NumericValue_num` is now seeded with `If(false, 0)`, a blank typed as a number, instead of `Blank()`. Without this the column is typed as Blank and `Patch` rejects numeric values.
+
+## [0.1.9] - 2026-12-30
+
+_Logged 2026-12-30 07:36 -05:00 (America/New_York) - App.OnStart foundation: theme, roles (demo switch), demo data collections_
+
+### Changed
+
+- Canvas app `App.OnStart` (coauthoring block; pushed after the owner saved in Studio). Builds the foundation the demo screens use, using local **demo data** until the rebuilt SharePoint lists are reconnected (build plan phase B swaps each `ClearCollect` source for its list):
+  - `Set(varAppVersion, "0.1.9")`.
+  - `varDemoMode` (true) and `varTheme`, a colour record: `navy`, `navyLight`, `background`, `surface`, `text`, `textMuted`, `border`, `green`/`greenLight`, `amber`/`amberLight`, `red`/`redLight`.
+  - User and role: `varUserEmail`, `varUserName`, `varUserRole` (demo default `"App Owner"`), and the role booleans `varIsOwner`, `varIsSuper`, `varIsExec`, `varIsReporter` (build plan section 2.2 precedence).
+  - `colCatalog`: the 18 checklist items (1.1–3.5; item 2.2 is still missing from the source form, OQ 1), with section, value kind and label, and the Workflow Change Plan flag.
+  - `colServices`: 6 demo services (`SVC-DEMO-01`–`06`, no staff names). `colMyServices` holds the first 2; `varSelectedService` is the first.
+  - `colPeriods`: 3 demo periods (closed, open, scheduled; dates are placeholders until OQ 3 is answered). `varCurrentPeriod` is the open period.
+  - `colSubmissions` (6 demo rows with mixed status and RAG), `colSbarReports` (1 demo SBAR), `colWorkflowChanges` (2 demo workflows), and a blank `colResponses` row for each catalog item.
+
+## [0.1.8] - 2026-12-30
+
+_Logged 2026-12-30 06:45 -05:00 (America/New_York) - v0.1.7 canvas export unpacked into a per-version folder; differences documented. This is documentation and tooling only, with no canvas app change. `VERSION` 0.1.8 was opened by the v0.1.7 release script; the next coauthoring block bumps to 0.1.9._
+
+### Added
+
+- `src/powerApps/v0.1.7/`: the new per-version canvas folder. The owner exported the live app on 2026-12-30 and unpacked it.
+  - `.zip/v0.1.7_578EHRMReadinessTracker_20261230105930.zip` and its extracted package, plus `.msapp/v0.1.7_578EHRMReadinessTracker.msapp`. Both stay local-only.
+  - `.unpacked/layoutSourceCode/`, `layoutDefault/` and `layoutExperimental/` (91 files), which are tracked.
+- `src/powerApps/v0.1.7/v0.1.7_versionDifferences.md`: the comparison of the v0.1.0 (blank) and v0.1.7 exports. It covers:
+  - the summary table;
+  - `App.OnStart` and `StartScreen`;
+  - `Screen1` → `scrHome` and the new `scrHelp`, with control trees (26 leaf controls, 9 containers);
+  - the 10 SharePoint data sources and the connection. A per-list column-type snapshot shows the lists still in their raw Excel-import state: only `ServiceLine_choice`, `SubmissionStatus_choice`, `OverallRag_choice` and `ReviewStatus_choice` typed as Choice, and no Person columns;
+  - app settings: logo icon, navy tile, data row limit 500 → 2000;
+  - control templates (`modernButton` 1.0.0, `modernText` 1.0.2);
+  - a file-by-file hash comparison: 75 added, 5 removed, 14 changed, 2 unchanged. `layoutExperimental` is identical to `layoutDefault`.
+- `src/powerApps/README.md` (new index): lists the version folders and links to the current one, so existing links keep working.
+- `docs/project/v0.1.1_DecisionLog.md` **D-014**: one folder per canvas export (`src/powerApps/vX.Y.Z/`), all three unpack layouts tracked, `.msapp/` and `.zip/` local-only, older versions moved to the local archive. The owner approved tracking the SharePoint site URL and list GUIDs found in `Connections/`, `DataSources/` and `pkgs/TableDefinitions/`. A scan found no emails, names, or tenant, environment or app IDs.
+- `docs/release-notes/v0.1.8_commitMessage.md`, `v0.1.8_pullRequest.md` and `v0.1.8_releaseNotes.md`: the release drafts for this change set, filled in from the templates the v0.1.7 release run created (logged 2026-12-30, America/New_York). Nothing has been committed, pushed or released yet.
+
+### Changed
+
+- `src/powerApps/v0.1.7/README.md`: rewritten for the v0.1.7 export. It covers:
+  - the per-version folder layout;
+  - what the export contains;
+  - a privacy note;
+  - the export and unpack steps for the three layouts;
+  - archiving the previous version folder;
+  - pack instructions.
+- `.gitignore`: comment describes the per-version layout; added `src/powerApps/*/.zip/` and `src/powerApps/*/.unzipped/` (exports were already covered by `*.zip`/`*.msapp`). The owner's own reordering and `!src/powerApps/**/.msapp/` line are kept.
+- `src/scripts/pwsh/ProjectTools.psm1` `Test-PrivatePath`: treats `src/powerApps/vX.Y.Z/.msapp|.zip|.unzipped/` as private, and allows the `.msapr` under `src/powerApps/vX.Y.Z/.unpacked/` (and the old flat `.unpacked/`).
+- `.vscode/tasks.json`:
+  - the unpack task now asks for the version and unpacks all three layouts into `src/powerApps/vX.Y.Z/.unpacked/`;
+  - the pack task reads the versioned `layoutSourceCode` and writes `dist/release/vX.Y.Z_578EHRMReadinessTracker.msapp`;
+  - the `msappFile` input was replaced by `appVersion`.
+- `.vscode/settings.json`, `.vscode/578_EHRMReadinessTracker.code-workspace`: the search excludes now cover `src/powerApps/**/.msapp|.zip|.unzipped/`.
+- `AGENTS.md`, `.github/CONTRIBUTING.md`, `.github/instructions/power-fx.instructions.md`, `.github/instructions/repo-governance.instructions.md`, `.github/agents/canvasCoauthoring.agent.md` (section 8), and `docs/project/v0.1.1_ProjectConventions.md`: describe the per-version export and unpack layout.
+- `docs/architecture/v0.1.7_CanvasAppBuildPlan.md`:
+  - section 1 links the v0.1.7 export and its differences document;
+  - block E10 describes the per-version export.
+- `README.md`: version `0.1.8` (in development); status line, components table and current state describe the v0.1.7 export and the column-type work in progress.
+- `src/README.md`: `powerApps/` row describes the per-version folders.
+
+### Removed
+
+- `src/powerApps/.unpacked/` (the tracked v0.1.0 blank-app source) and the old `src/powerApps/README.md`. The owner moved them, with the v0.1.0 `.msapp`, `.zip` and `.unzipped` artifacts, to the local archive (`archive/src/powerApps/v0.1.x/v0.1.0/`). Git history keeps them.
+- `docs/release-notes/v0.1.7_commitMessage.md`, `v0.1.7_pullRequest.md` and `v0.1.7_releaseNotes.md`: removed by the post-release rotation (`postEnterpriseCommitArchival.ps1`) at the end of the v0.1.7 release run. Copies are in the local `archive/docs/release-notes/`, and the content is published on the v0.1.7 release. v0.1.0 went through the same rotation.
+
 ## [0.1.7] - 2026-12-22
 
 _Logged 2026-12-22 18:33 -05:00 (America/New_York) - Release v0.1.7 preparation (documentation and release artifacts only; no app change, no version bump)_

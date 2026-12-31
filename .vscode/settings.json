@@ -9,9 +9,9 @@
   "editor.rulers": [100],
   "search.exclude": {
     "archive/**": true,
-    "src/powerApps/.msapp/**": true,
-    "src/powerApps/.unzipped/**": true,
-    "src/powerApps/.zip/**": true
+    "src/powerApps/**/.msapp/**": true,
+    "src/powerApps/**/.unzipped/**": true,
+    "src/powerApps/**/.zip/**": true
   },
   "chat.useAgentsMdFile": true,
   "github.copilot.chat.codeGeneration.useInstructionFiles": true,
